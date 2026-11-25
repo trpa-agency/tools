@@ -534,6 +534,18 @@
       "beta": true
     },
     {
+      "id": "opendatacatalog",
+      "title": "Tahoe Open Data Catalog",
+      "category": "data",
+      "url": "qa/data/open-data.html",
+      "description": "Proof of concept for a tahoeopendata.org replacement: every layer and table in the Open Data group is its own searchable dataset with downloads, fields, and API links. Rebuilt weekly from ArcGIS Online.",
+      "tags": [
+        "Open Data",
+        "Search"
+      ],
+      "beta": true
+    },
+    {
       "id": "opendatapolicy",
       "title": "Open Data Policy and Developer Guide",
       "category": "data",

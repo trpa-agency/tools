@@ -1,0 +1,17 @@
+{
+  "_comment": "Config for scripts/build_open_data_catalog.py. The catalog is every item shared to the ArcGIS Online group below, expanded to one entry per layer and table. Exclusions use item ids or itemId_layerId ids as shown in the catalog.",
+  "group_id": "bfbac53ad2ff446695f57d48460427e4",
+  "group_title": "Open Data",
+  "publisher": "Tahoe Regional Planning Agency",
+  "contact_name": "TRPA GIS",
+  "contact_email": "gis@trpa.gov",
+  "page_url": "https://trpa-agency.github.io/tools/qa/data/open-data.html",
+  "_collection_themes": "Item id to theme, applied to every layer in that item. Wins over keyword matching on layer names. Per-layer overrides go in theme_overrides.",
+  "collection_themes": {
+    "6e9473c48af64549b4de8004b6a98928": "Demographics",
+    "42f213f96b5d485395c9a1a0b6adb923": "Air & Climate"
+  },
+  "exclude_items": [],
+  "exclude_layers": [],
+  "theme_overrides": {}
+}

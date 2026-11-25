@@ -222,3 +222,6 @@ __marimo__/
 
 # Build artifact from scripts/build_inventory.py (used as the PR body in CI)
 inventory_summary.md
+
+# Build artifact from scripts/build_open_data_catalog.py (PR body in CI)
+open_data_summary.md

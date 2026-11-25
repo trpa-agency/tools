@@ -1,0 +1,46 @@
+name: Refresh open data catalog
+
+on:
+  schedule:
+    - cron: "0 14 * * 1"   # Mondays, 06:00 Pacific (14:00 UTC)
+  workflow_dispatch:        # manual "Run workflow" button
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild catalog from the AGOL Open Data group
+        run: python scripts/build_open_data_catalog.py
+
+      - name: Open PR if the catalog changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          FILES="qa/data/open-data-catalog.json qa/data/open-data-dcat.json"
+          # The catalog's first line holds only the build timestamp; ignore it.
+          # Record counts and edit dates count as changes.
+          if git diff -I '^{"generated' --quiet qa/data/open-data-catalog.json; then
+            echo "Catalog unchanged, nothing to do."
+            git checkout -- $FILES
+            exit 0
+          fi
+          BRANCH="open-data-refresh-$(date -u +%G-W%V)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add $FILES
+          git commit -m "Refresh open data catalog ($(date -u '+%Y-%m-%d'))"
+          git push -u origin "$BRANCH" --force
+          gh pr create --title "Refresh open data catalog (week of $(date -u '+%b %-d, %Y'))" \
+            --body-file open_data_summary.md --base main --head "$BRANCH" \
+            || echo "PR already open, branch updated."
