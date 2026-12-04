@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="robots" content="noindex" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- QA gate: asks for the shared password before showing the page -->
+  <script src="../../assets/qa-gate.js"></script>
   <title>TRPA Design System</title>
   <meta name="description" content="Colors, type, components, and page patterns for TRPA web tools. One system, three brands: agency, Environmental Improvement Program, and Tahoe Living." />
   <link rel="icon" type="image/x-icon" href="../../assets/favicon.ico" />
@@ -15,6 +17,12 @@
   <!-- UMD libraries first, then Calcite (ESM) -->
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ag-grid-community@33.3.2/dist/ag-grid-community.min.js"></script>
+  <!-- Monitoring Dashboard stack (section 19): Leaflet maps, Vega-Lite charts -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega@5.30.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.21.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.26.0"></script>
   <script type="module" src="https://js.arcgis.com/calcite-components/5.0"></script>
 
   <!-- Design tokens: the file this page documents -->
@@ -286,29 +294,64 @@
     }
     @media (max-width: 400px) { .beta-chip { display: none; } }
 
-    /* ── LT Info Monitoring section ──
-       The kit stylesheet styles everything inside .lti. These rules only stop this page's
-       section typography (section.ds h3, p, ul) from leaking into the specimen. */
-    #ltinfo-monitoring .lti-spec-frame { background: #f7f7f7; }
-    #ltinfo-monitoring .lti h2, #ltinfo-monitoring .lti h3 { margin: 0; font-weight: 600; letter-spacing: 0; text-transform: none; }
-    #ltinfo-monitoring .lti h2 { font-size: 1.125rem; color: #3d3d3d; }
-    #ltinfo-monitoring .lti .card-head h3 { font-size: 1rem; color: #3d3d3d; }
-    #ltinfo-monitoring .lti p { max-width: none; }
-    #ltinfo-monitoring .lti .section-head p { max-width: 780px; margin: 0.25rem 0 0; }
-    #ltinfo-monitoring .lti .card .caption { margin: 0.5rem 1rem 0; }
-    #ltinfo-monitoring .lti .card .source { margin: 0.3rem 1rem 0; }
-    #ltinfo-monitoring .lti .empty ul { margin: 0.35rem 0 0 1.1rem; }
-    #ltinfo-monitoring .lti .seg { margin-left: auto; min-width: 150px; border-color: #789440; }
-    #ltinfo-monitoring .lti .seg button { font-family: 'Lexend Deca', sans-serif; min-height: 26px; padding: 0.2rem 0.6rem; }
-    #ltinfo-monitoring .lti .seg button.active { background: var(--lti-accent, #789440); }
-    #ltinfo-monitoring .lti table.ds td, #ltinfo-monitoring .lti table.ds th { font-family: 'Lexend Deca', sans-serif; }
-    #ltinfo-monitoring .lti-popup-mock { font-family: 'Lexend Deca', sans-serif; background: #fff; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,0.3); width: 300px; max-width: 100%; margin-left: auto; padding: 0.7rem 0.9rem 0.8rem; color: #333; }
-    #ltinfo-monitoring .lti-popup-mock .pm-title { font-weight: 600; font-size: 0.95rem; color: #323232; margin-bottom: 0.35rem; }
-    #ltinfo-monitoring .lti-popup-mock p { font-size: 0.82rem; line-height: 1.45; margin: 0 0 0.6rem; max-width: none; }
-    #ltinfo-monitoring .lti-popup-mock .pm-chart-title { font-size: 0.78rem; font-weight: 600; color: #323232; margin-bottom: 0.3rem; }
-    #ltinfo-monitoring .lti-popup-mock .pm-chart { width: 100%; height: auto; display: block; }
-    #ltinfo-monitoring .lti-popup-mock .pm-axis { display: flex; justify-content: space-between; font-size: 0.68rem; color: #6a6a6a; margin-top: 0.15rem; }
-    #ltinfo-monitoring .lti-popup-mock .pm-cap { font-size: 0.7rem; color: #6a6a6a; margin-top: 0.25rem; }
+    /* ── LT Info Monitoring Dashboard section ── */
+    .mon-spec { background: #f7f7f7; font-family: 'Lexend Deca', sans-serif; color: #333; }
+    .mon-label { color: #789440; font-weight: 700; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.04em; margin: 0.2rem 0 0.5rem; }
+    .mon-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.7rem; margin-bottom: 1.1rem; }
+    .mon-tile { background: #fff; border: 1px solid #efefef; border-top: 3px solid #789440; border-radius: 4px; padding: 0.6rem 0.75rem; }
+    .mon-tile .v { font-size: 1.6rem; font-weight: 600; line-height: 1.15; }
+    .mon-tile .v small { font-size: 0.85rem; font-weight: 400; }
+    .mon-tile .l { font-size: 0.85rem; margin-top: 0.2rem; }
+    .mon-card { background: #fff; border: 1px solid #efefef; border-radius: 4px; overflow: hidden; padding-bottom: 0.6rem; }
+    .mon-card-head { background: #efefef; color: #3d3d3d; font-weight: 600; padding: 0.5rem 1rem; display: flex; align-items: center; gap: 0.6rem; }
+    .mon-seg { margin-left: auto; display: inline-flex; border: 1px solid #789440; border-radius: 4px; overflow: hidden; }
+    .mon-seg button { font: inherit; font-size: 0.75rem; font-weight: 400; border: 0; background: #fff; color: #333; padding: 0.15rem 0.6rem; cursor: pointer; }
+    .mon-seg button.active { background: #789440; color: #fff; }
+    .mon-cap { font-size: 0.8rem; color: #6a6a6a; margin: 0.35rem 1rem 0; max-width: none; }
+    #monSpecTable { padding: 0.6rem 1rem 0; }
+    .mon-type td { vertical-align: middle; font-family: 'Lexend Deca', sans-serif; }
+    .lti-popup-mock { font-family: 'Lexend Deca', sans-serif; background: #fff; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,0.3); width: 300px; max-width: 100%; margin-left: auto; padding: 0.7rem 0.9rem 0.8rem; color: #333; }
+    .lti-popup-mock .pm-title { font-weight: 600; font-size: 0.95rem; color: #323232; margin-bottom: 0.35rem; }
+    .lti-popup-mock p { font-size: 0.82rem; line-height: 1.45; margin: 0 0 0.6rem; max-width: none; }
+    .lti-popup-mock .pm-chart-title { font-size: 0.78rem; font-weight: 600; color: #323232; margin-bottom: 0.3rem; }
+    .lti-popup-mock .pm-chart { width: 100%; height: auto; display: block; }
+    .lti-popup-mock .pm-axis { display: flex; justify-content: space-between; font-size: 0.68rem; color: #6a6a6a; margin-top: 0.15rem; }
+    .lti-popup-mock .pm-cap { font-size: 0.7rem; color: #6a6a6a; margin-top: 0.25rem; }
+    /* LT Info module cards (section 18) */
+    .mods { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin: 0.8rem 0 1.2rem; }
+    .mod { border: 1px solid var(--gray-border); border-radius: 8px; overflow: hidden; background: #fff; font-size: 0.8rem; display: flex; flex-direction: column; }
+    .mod-nav { background: #0b1f41; color: #fff; font-family: 'Lexend Deca', sans-serif; font-size: 0.78rem; padding: 0.45rem 0.7rem; display: flex; gap: 0.6rem; align-items: baseline; }
+    .mod-nav b { font-weight: 600; }
+    .mod-nav span { opacity: 0.7; font-size: 0.7rem; }
+    .mod-crumb { font-family: 'Lexend Deca', sans-serif; font-size: 0.66rem; font-weight: 700; text-transform: uppercase; padding: 0.3rem 0.7rem; color: #fff; }
+    .mod-stage { font-family: 'Lexend Deca', sans-serif; padding: 0.6rem 0.7rem; color: #333; }
+    .mod-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.45rem; }
+    .mod-card { border-radius: 4px; overflow: hidden; border: 1px solid #efefef; }
+    .mod-ch { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 0.35rem 0.6rem; }
+    .mod-cb { background: #f7f7f7; padding: 0.5rem 0.6rem; display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
+    .mod-btn { color: #fff; border-radius: 6px; padding: 0.2rem 0.6rem; font-size: 0.7rem; }
+    .mod-chips { display: flex; height: 22px; margin-top: 0.55rem; border-radius: 4px; overflow: hidden; border: 1px solid #e3e3e3; }
+    .mod-chips i { flex: 1; cursor: copy; }
+    .mod-meta { padding: 0.55rem 0.7rem 0.7rem; border-top: 1px solid var(--gray-border); color: var(--brand-text); line-height: 1.45; margin-top: auto; }
+    .mod-meta p { margin: 0 0 0.3rem; max-width: none; }
+    .mod-meta code { font-size: 0.72rem; }
+    .pal-group { margin: 0.9rem 0 0.4rem; }
+    .pal-group h4 { margin: 0 0 0.3rem; }
+    .pal-row { cursor: copy; }
+    .pal-row:hover .ramp { outline: 2px solid var(--brand-primary); outline-offset: 1px; }
+    .pal-row.copied span::after { content: ' copied'; color: var(--status-success); font-weight: 600; }
+    .biv-wrap { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 0.4rem 0; }
+    .biv { display: grid; grid-template-columns: auto repeat(3, 34px); grid-template-rows: repeat(3, 34px) auto; gap: 2px; font-size: 0.7rem; cursor: copy; }
+    .biv i { display: block; border-radius: 2px; }
+    .biv .ax-y { grid-row: 1 / 4; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; color: var(--gray-text); padding-right: 0.25rem; }
+    .biv .ax-x { grid-column: 2 / 5; text-align: center; color: var(--gray-text); padding-top: 0.2rem; }
+    .biv-name { font-weight: 600; font-size: 0.8rem; margin-bottom: 0.3rem; }
+    #ltiEmbedSpec[data-brand="ltinfo"] .kpi:first-child { border-top-color: var(--lti-accent); }
+    #ltiEmbedSpec[data-brand="ltinfo"] .sec-title { color: var(--lti-accent); }
+    .site-pick { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.8rem 0 0.9rem; }
+    .site-pick button { font: inherit; font-size: 0.75rem; border: 1px solid var(--gray-border); background: #fff; border-radius: 999px; padding: 0.2rem 0.7rem 0.2rem 0.45rem; cursor: pointer; display: inline-flex; gap: 0.35rem; align-items: center; color: var(--brand-text); }
+    .site-pick button i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+    .site-pick button.active { border-color: var(--c); box-shadow: inset 0 0 0 1px var(--c); font-weight: 600; }
   </style>
 </head>
 <body>
@@ -363,7 +406,7 @@
     <a href="#shell">App shell</a>
     <a href="#pages">Page types</a>
     <a href="#ltinfo">Lake Tahoe Info embeds</a>
-    <a href="#ltinfo-monitoring">LT Info Monitoring</a>
+    <a href="#ltinfo-monitoring">LT Info Monitoring Dashboard</a>
     <a href="#maps">Map conventions</a>
     <a href="#states">States</a>
     <a href="#a11y">Accessibility</a>
@@ -963,17 +1006,48 @@ const PLOT_CONFIG = { displayModeBar: false, responsive: true };</code></pre>
       <p>Sampled from the live sites on Oct. 13, 2026. The full token set, the API routes, and each dashboard's page anatomy live in the skills listed under <a href="#tokens">Tokens and snippets</a>: <code>ltinfo-platform</code> plus one skill per dashboard. The token file carries the same values as a preview layer, <code>data-brand="ltinfo"</code>, which the brand switcher uses.</p>
       <h3>Platform palette</h3>
       <div class="swatches" data-palette="ltinfo"></div>
-      <h4>Card header color by dashboard</h4>
-      <p>Each dashboard overrides the card header. An embed that draws its own section bars uses its host's color.</p>
-      <div class="cat-row">
-        <span class="cat-pill" style="--c:#6c91a4">Threshold Dashboard<code>#6c91a4</code></span>
-        <span class="cat-pill" style="--c:#789440">Monitoring Dashboard<code>#789440</code></span>
-        <span class="cat-pill" style="--c:#2c5282">Transportation Tracker<code>#2c5282</code></span>
-        <span class="cat-pill" style="--c:#A9BCB0">Climate, goal colors instead<code>#A9BCB0 #E88670 #384960 #4C7D60</code></span>
-      </div>
+      <h3 id="ltinfo-modules">Modules</h3>
+      <p>Every module shares the shell: a header photo with the white LT Info logo, the dashboard nav bar in <code>#0b1f41</code>, Lexend Deca, white page, <code>#f7f7f7</code> card bodies, and the navy footer. What changes per module is the accent: card headers, breadcrumb, buttons, and the module's own data colors. Sampled from each live site on Nov. 18, 2026; colors that survived from the May 2019 LT Info Style Guide are marked. The 2019 fonts (Open Sans and Montserrat) and Bootstrap 3 layout are gone.</p>
+      <p>Set the module with <code>data-site</code> next to <code>data-brand="ltinfo"</code>. That sets <code>--lti-accent</code> and, for climate, EIP, and stormwater, the <code>--chart-*</code> sequence.</p>
+      <div class="mods" id="ltiModules"></div>
       <h4>Threshold category theme colors</h4>
       <div class="ramp-row"><span>Ten categories</span><div class="ramp" data-ramp="#9CC3EA,#B94F41,#F78814,#B0A843,#9A5710,#415414,#0F3F6F,#9E2220,#675EA1,#DB5B00"></div></div>
       <p class="note">Air Quality, Fisheries, Recreation, Scenic Resources, Soil Conservation, Vegetation Preservation, Water Quality, Wildlife, Noise, Transportation and Sustainable Communities. Use a category's color for its series in a cross-category chart.</p>
+      <h3 id="ltinfo-climate">Climate Resilience Dashboard</h3>
+      <p>The climate site is built differently from the other modules: outcome pages have no colored card headers. The four goal colors carry the home page, section titles are <code>#656565</code> on <code>#efefef</code> bars, the outcome nav is <code>#384960</code>, and each outcome opens with an italic intro callout on <code>#f5f5f5</code>. Charts and maps are iframes from <code>trpa-agency/ClimateResilienceDashboard</code> on GitHub Pages, classed <code>primary-chart</code>, <code>map</code>, and <code>secondary-chart</code>.</p>
+      <div class="cat-row">
+        <span class="cat-pill" style="--c:#a9bcb0">Goal 1, Track Changing Climate Conditions<code>#a9bcb0</code></span>
+        <span class="cat-pill" style="--c:#e88670">Goal 2, Support a Resilient Environment<code>#e88670</code></span>
+        <span class="cat-pill" style="--c:#384960">Goal 3, Promote a Resilient Built Environment<code>#384960</code></span>
+        <span class="cat-pill" style="--c:#4c7d60">Goal 4, Increase Community Resilience<code>#4c7d60</code></span>
+      </div>
+      <h4>Chart colors in use</h4>
+      <p>The 2024 climate style guide document does not describe what shipped: its example palette appears in no chart. The values below come from the Python that writes every chart (<code>*_systems.py</code> in the repo), counted by use. The token layer's climate <code>--chart-*</code> order puts the strong colors first.</p>
+      <div class="ramp-row"><span>Climate sequence</span><div class="ramp" data-ramp="#023f64,#208385,#fc9a62,#632e5a,#a48352,#b83f5d,#7ebfb5,#f9c63e"></div></div>
+      <table class="ds">
+        <tr><th>Color</th><th>Token</th><th>Where the charts use it</th></tr>
+        <tr><td><span class="status-dot"><i style="background:#023f64"></i>#023f64</span></td><td><code>--lti-cl-water</code></td><td>Most used, 27 times: single-series default, lake and water series, first of <code>water, seafoam, umber</code></td></tr>
+        <tr><td><span class="status-dot"><i style="background:#208385"></i>#208385</span></td><td><code>--lti-cl-forest</code></td><td>Forest and fuel treatment series; first of <code>forest, peach, plum</code></td></tr>
+        <tr><td><span class="status-dot"><i style="background:#fc9a62"></i>#fc9a62</span></td><td><code>--lti-cl-peach</code></td><td>Second series beside forest</td></tr>
+        <tr><td><span class="status-dot"><i style="background:#632e5a"></i>#632e5a</span></td><td><code>--lti-cl-plum</code></td><td>Third series; management zones</td></tr>
+        <tr><td><span class="status-dot"><i style="background:#a48352"></i>#a48352</span></td><td><code>--lti-cl-umber</code></td><td>Third series beside water</td></tr>
+        <tr><td><span class="status-dot"><i style="background:#7ebfb5"></i>#7ebfb5</span></td><td><code>--lti-cl-seafoam</code></td><td>Second series beside water. 1.9 to 1 on white, so fill only</td></tr>
+        <tr><td><span class="status-dot"><i style="background:#b83f5d"></i>#b83f5d</span></td><td><code>--lti-cl-rose</code></td><td>Sixth series in long sequences</td></tr>
+        <tr><td><span class="status-dot"><i style="background:#f9c63e"></i>#f9c63e</span> <span class="status-dot"><i style="background:#bcedb8"></i>#bcedb8</span></td><td><code>--lti-cl-gold</code>, <code>--lti-cl-mint</code></td><td>Management zones. Fill only</td></tr>
+        <tr><td><span class="status-dot"><i style="background:#fcb42c"></i>#fcb42c</span></td><td><code>--lti-cl-risk</code></td><td>Risk highlight beside forest</td></tr>
+        <tr><td><span class="status-dot"><i style="background:#bfd7ed"></i>#bfd7ed</span> <span class="status-dot"><i style="background:#60a3d9"></i>#60a3d9</span></td><td><code>--lti-cl-precip-*</code></td><td>Precipitation, light then dark</td></tr>
+      </table>
+      <p class="note">The shipped charts use Plotly's <code>plotly_white</code> template with no font set, so they render in Open Sans, not the host's Lexend Deca, and each weighs 3 to 4 MB because Plotly is inlined. A rebuilt climate chart keeps these colors and fixes both: Lexend Deca in the layout and Plotly from a CDN. Maps are ArcGIS Maps SDK 4.28 and 4.29 pages with Calcite 1.9.2.</p>
+      <pre><code><span class="cmt">// Plotly layout for a climate.laketahoeinfo.org chart</span>
+const CLIMATE_COLORS = ['#023f64', '#208385', '#fc9a62', '#632e5a', '#a48352', '#b83f5d', '#7ebfb5', '#f9c63e'];
+const CLIMATE_LAYOUT = {
+  font: { family: 'Lexend Deca, sans-serif', color: '#333333', size: 13 },
+  paper_bgcolor: 'white', plot_bgcolor: 'white', colorway: CLIMATE_COLORS,
+  xaxis: { showgrid: false, linecolor: '#dcdcdc' }, yaxis: { gridcolor: '#dcdcdc', zeroline: false },
+  hovermode: 'x unified', dragmode: false, legend: { orientation: 'h', y: -0.2, title: null }
+};
+<span class="cmt">// Hover text pattern the shipped charts use</span>
+hovertemplate: '&lt;b&gt;%{y:,.1f}&lt;/b&gt; acres of forest fuel treatment&lt;br&gt;in the &lt;em&gt;%{customdata[0]}&lt;/em&gt; zone&lt;extra&gt;&lt;/extra&gt;'</code></pre>
       <h3>Three kinds of embed, one contract</h3>
       <table class="ds">
         <tr><th>Kind</th><th>Host slot</th><th>What it is</th><th>Size it lives in</th></tr>
@@ -990,7 +1064,8 @@ const PLOT_CONFIG = { displayModeBar: false, responsive: true };</code></pre>
         <li><b>Every chart has a table view and a CSV download.</b> Load Plotly from a CDN, never the 3.6 MB inlined export.</li>
         <li><b>Status colors</b> are the platform scale on both the threshold and climate sites: on track <code>#188c16</code>, caution <code>#efd13d</code>, off track <code>#be4c4c</code>, no target <code>#3e72b0</code>.</li>
       </ul>
-      <div class="brand-scope frame" data-label="Embed specimen on the monitoring card body" data-brand="ltinfo">
+      <div class="site-pick" role="radiogroup" aria-label="Host module for the specimen" id="ltiSitePick"></div>
+      <div class="brand-scope frame" data-label="Embed specimen on the card body" data-brand="ltinfo" id="ltiEmbedSpec" data-site="monitoring">
         <div class="two">
           <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
             <div class="kpi"><div class="v">13,350</div><div class="l">Acres of subalpine conifer</div></div>
@@ -1014,117 +1089,120 @@ const LTI_LAYOUT = {
   colorway: LTI_COLORS, hovermode: 'x unified', legend: { orientation: 'h', y: -0.2 }
 };</code></pre>
       <p class="note">The anonymous API at <code>internalapi.laketahoeinfo.org</code> serves everything the public pages show. Routes and JSON shapes are in the dashboard skills.</p>
-      <p class="note">Building for monitoring.laketahoeinfo.org? The monitoring kit, its fragments, and the inline rendering target are in <a href="#ltinfo-monitoring">LT Info Monitoring</a>.</p>
+      <p class="note">Building for monitoring.laketahoeinfo.org? Color roles, type, and the chart and map palettes are in <a href="#ltinfo-monitoring">LT Info Monitoring Dashboard</a>.</p>
     </section>
 
     <section class="ds" id="ltinfo-monitoring">
-      <h2><span class="num">19</span>LT Info Monitoring</h2>
-      <p class="lead">Pages and sections that TRPA builds for monitoring.laketahoeinfo.org. They are written as fragments: a piece of markup with its own config and snapshot that renders inline inside an LT Info page, so the platform's header, navigation, and program cards surround it with no iframe in between.</p>
-      <p>The destination is ESA's framework, where staff will author these pages in ESA's repository. Until that lands, TRPA builds the prototypes in <a href="https://github.com/trpa-agency/Monitoring/tree/main/ltinfo" target="_blank" rel="noopener noreferrer">trpa-agency/Monitoring, folder ltinfo</a> in the same shape, so the port is a move and not a rewrite. Today's Dashboard card is still an iframe, and every fragment also runs there. Everything in <a href="#ltinfo">Lake Tahoe Info embeds</a> still applies; this section adds the monitoring kit, its fragments, and the rules that came out of building the first pages.</p>
-      <div class="callout blue" id="ltiKitNote" hidden>The kit stylesheet did not load, so the specimens below are unstyled. It is served from the Monitoring repo's GitHub Pages site, which carries <code>ltinfo/</code> once the MTB-Edits branch is merged and deployed. For local review, open this page with <code>?ltinfo=http://localhost:8766/ltinfo/</code> while the Monitoring preview server runs.</div>
+      <h2><span class="num">19</span>LT Info Monitoring Dashboard</h2>
+      <p class="lead">The look of monitoring.laketahoeinfo.org and of every chart, map, and dashboard on it. Lake Tahoe Info sets the frame: Lexend Deca, white pages, light gray cards, and the Monitoring Dashboard's green. Everything on a monitoring page follows it, never a TRPA, EIP, or Tahoe Living brand.</p>
+      <p>Maps are Leaflet on the Esri Light Gray basemap with terrain. Charts are Vega-Lite, styled by one shared config that carries the type and the palettes below.</p>
 
-      <h3>Where it lives</h3>
-      <table class="ds">
-        <tr><th style="width:240px">File</th><th>What it is</th></tr>
-        <tr><td><code>kit/ltinfo-embed.css</code></td><td>Host tokens and every style, scoped under <code>.lti</code> so it can sit in ESA's cascade, or in this page, without touching anything outside a fragment. Per-site accents and chart palettes keyed on <code>data-site</code>.</td></tr>
-        <tr><td><code>kit/ltinfo-embed.js</code></td><td>The <code>LTI</code> global: <code>define</code>, <code>mount</code>, <code>include</code>, the query helper with snapshot fallback, <code>LTI.plot</code>, the Chart/Table toggle, AG Grid with CSV, skeletons, deep links, and the interim iframe messages.</td></tr>
-        <tr><td><code>kit/ltinfo-map.js</code></td><td><code>LTI.map</code> and friends: the Human Geography basemap with a terrain switch, the docked story popup, client-side layers, one-click select with hover.</td></tr>
-        <tr><td><code>kit/fragments/</code></td><td>One module per generic fragment kind: <code>section-embed.js</code>, <code>sites-timeseries.js</code>. A program dashboard's module sits next to its page.</td></tr>
-        <tr><td><code>kit/popups/</code></td><td>Arcade files, a story and a chart per layer, fetched at mount. The same files run in ArcGIS Pro and Portal web maps.</td></tr>
-        <tr><td><code>templates/</code></td><td>The four templates and the review frame, each a harness page around one fragment.</td></tr>
-        <tr><td><code>pages/</code></td><td>The first real pages: Bike Ped, Noise, Forest Health.</td></tr>
-        <tr><td><code>CONTRACT.md</code>, <code>PLAN.md</code></td><td>The fragment contract written for ESA, and the plan with the data table and open items.</td></tr>
-      </table>
-
-      <h3>Color</h3>
-      <p>Every chart on a Monitoring Dashboard page leads with the monitoring card header green and takes its second series from the host navy. The palette is set per <code>data-site</code> in the kit stylesheet and read with <code>LTI.colors(root)</code>, so the same fragment placed on the Threshold Dashboard or the Transportation Tracker leads with that site's accent instead. Popup charts in Arcade use the same green.</p>
-      <div class="ramp-row"><span>Monitoring series</span><div class="ramp" data-ramp="#789440,#2f3f56,#b5a64c,#5a9cb0,#e49937,#4e6230,#89cad7,#9c3e27"></div></div>
-      <div class="ramp-row"><span>Thresholds series</span><div class="ramp" data-ramp="#6c91a4,#2f3f56,#e49937,#89bf40,#be4c4c,#646820,#89cad7,#2c5f72"></div></div>
-      <div class="ramp-row"><span>Transportation series</span><div class="ramp" data-ramp="#2c5282,#e49937,#89bf40,#5a9cb0,#be4c4c,#646820,#89cad7,#2c5f72"></div></div>
+      <h3>Color roles</h3>
       <table class="ds">
         <tr><th>Role</th><th>Value</th><th>Where</th></tr>
-        <tr><td>Accent</td><td><span class="status-dot"><i style="background:#789440"></i>#789440</span></td><td>Section labels, tile bars, Calcite controls, first series, popup chart bars</td></tr>
-        <tr><td>Accent hover and press</td><td><span class="status-dot"><i style="background:#61783a"></i>#61783a</span> <span class="status-dot"><i style="background:#4e6230"></i>#4e6230</span></td><td>Calcite brand hover and press states</td></tr>
-        <tr><td>Card body and label bar</td><td><span class="status-dot"><i style="background:#f7f7f7;outline:1px solid #dcdcdc"></i>#f7f7f7</span> <span class="status-dot"><i style="background:#efefef;outline:1px solid #dcdcdc"></i>#efefef</span></td><td>Dashboard card slot background; card header bar inside a fragment</td></tr>
+        <tr><td>Accent</td><td><span class="status-dot"><i style="background:#789440"></i>#789440</span></td><td>Card headers, breadcrumb, buttons, section labels, tile bars, the first chart series, popup chart bars</td></tr>
+        <tr><td>Accent hover and press</td><td><span class="status-dot"><i style="background:#61783a"></i>#61783a</span> <span class="status-dot"><i style="background:#4e6230"></i>#4e6230</span></td><td>Buttons and controls when hovered or pressed</td></tr>
+        <tr><td>Current page</td><td><span class="status-dot"><i style="background:#616049"></i>#616049</span></td><td>The current item in the breadcrumb</td></tr>
+        <tr><td>Nav bar</td><td><span class="status-dot"><i style="background:#0b1f41"></i>#0b1f41</span></td><td>The dashboard nav bar under the header photo</td></tr>
+        <tr><td>Card body and title bar</td><td><span class="status-dot"><i style="background:#f7f7f7;outline:1px solid #dcdcdc"></i>#f7f7f7</span> <span class="status-dot"><i style="background:#efefef;outline:1px solid #dcdcdc"></i>#efefef</span></td><td>The card body and the page behind a dashboard; the gray title bar on a card inside it</td></tr>
+        <tr><td>Text</td><td><span class="status-dot"><i style="background:#333333"></i>#333333</span> <span class="status-dot"><i style="background:#3d3d3d"></i>#3d3d3d</span> <span class="status-dot"><i style="background:#6a6a6a"></i>#6a6a6a</span></td><td>Body text; card and section titles; captions and source lines</td></tr>
+        <tr><td>Links</td><td><span class="status-dot"><i style="background:#337ab7"></i>#337ab7</span></td><td>Links in text</td></tr>
         <tr><td>Selection ring</td><td><span class="status-dot"><i style="background:#e49937"></i>#e49937</span></td><td>The selected site on a map, one at a time</td></tr>
         <tr><td>Standard or target</td><td><span class="status-dot"><i style="background:#4e4e4e"></i>#4e4e4e dashed</span></td><td>A labeled dashed line on the chart, never a legend entry alone</td></tr>
+        <tr><td>Status</td><td><span class="status-dot"><i style="background:#188c16"></i>#188c16</span> <span class="status-dot"><i style="background:#efd13d"></i>#efd13d</span> <span class="status-dot"><i style="background:#be4c4c"></i>#be4c4c</span></td><td>On track, caution, off track. Reserved for status and always paired with a word or icon; never a chart series</td></tr>
       </table>
 
-      <h3>Specimen: a fragment, styled by the kit</h3>
-      <p>The block below is plain markup inside <code>&lt;section class="lti" data-site="monitoring"&gt;</code>, styled by the real kit stylesheet loaded into this page. Switch the site to see the accent and the chart palette follow <code>data-site</code>. The numbers are Tahoe yellow cress, from the program dashboard template's snapshot.</p>
-      <div class="row" style="margin:0.4rem 0 0.2rem">
-        <span class="rl">data-site</span>
-        <div class="seg" id="ltiSiteSeg" role="radiogroup" aria-label="Host dashboard for the specimen" style="max-width:420px">
-          <button type="button" class="active" data-site="monitoring" role="radio" aria-checked="true">Monitoring</button>
-          <button type="button" data-site="thresholds" role="radio" aria-checked="false">Thresholds</button>
-          <button type="button" data-site="transportation" role="radio" aria-checked="false">Transportation</button>
+      <h3>Type</h3>
+      <table class="ds mon-type">
+        <tr><th>Element</th><th>Specimen</th><th>Size and weight</th></tr>
+        <tr><td>Card header</td><td><span style="background:#789440;color:#fff;font-weight:700;text-transform:uppercase;font-size:16px;padding:0.2rem 0.6rem;border-radius:4px 4px 0 0">Program overview</span></td><td>16 px, 700, uppercase, white on the accent</td></tr>
+        <tr><td>Section label</td><td><span style="color:#789440;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:0.04em">At a glance</span></td><td>14 px, 700, uppercase, accent</td></tr>
+        <tr><td>Card or section title</td><td><span style="color:#3d3d3d;font-weight:600;font-size:18px">Occupied sites by year</span></td><td>16 to 18 px, 600, #3d3d3d</td></tr>
+        <tr><td>Tile number</td><td><span style="color:#333;font-weight:600;font-size:28px">45 <small style="font-size:14px;font-weight:400">of 65</small></span></td><td>28 px, 600; unit 14 px, 400</td></tr>
+        <tr><td>Body</td><td><span style="color:#333;font-size:16px">Sites surveyed in 2025</span></td><td>16 px, 400, #333</td></tr>
+        <tr><td>Caption and source</td><td><span style="color:#6a6a6a;font-size:13px">Source: TRPA monitoring data, 2025.</span></td><td>13 px, 400, #6a6a6a</td></tr>
+      </table>
+      <p class="note">One family, Lexend Deca, in every element, including chart labels, hover text, and tables.</p>
+
+      <h3 id="ltinfo-monitoring-palettes">Chart and map palettes</h3>
+      <p>The colors for every chart and map on the Monitoring Dashboard: qualitative, sequential, and diverging palettes in 3, 5, 7, and 10 classes, plus two 3 by 3 bivariate grids. Every palette starts from the dashboard's own colors (the <code>#789440</code> card header green, the host blue scale, and the LT Info orange). The ramps are interpolated in OKLab with the lightness straightened, which is the method behind Joshua Stevens' <a href="https://www.joshuastevens.net/phosphor/" target="_blank" rel="noopener">Phosphor</a>. Every palette is checked for red-green colorblind readers on the <code>#f7f7f7</code> card body. Click a row to copy its hex list; the full set is also in <code>assets/ltinfo-monitoring-palettes.json</code>.</p>
+      <div id="monPalettes"></div>
+      <table class="ds">
+        <tr><th>Palette</th><th>Use it for</th><th>Checks</th></tr>
+        <tr><td><b>Qualitative</b></td><td>Named groups with no order: species, programs, sites, land ownership. Take the first N in order and never skip a slot. More than 10 groups fold into Other or become small multiples.</td><td>3, 5, 7, 10 all pass. Neighboring colors differ by ΔE 12.6 or more for protanopia and deuteranopia (target 8) and 17.3 or more for full color vision. The first three also pass for every pair, so a map can use them without labels. Maps with 5 or more categories need labels or a table. Orange <code>#d4862a</code> and gold <code>#b09a1e</code> sit below 3 to 1 on <code>#f7f7f7</code>; keep the table view.</td></tr>
+        <tr><td><b>Sequential green</b></td><td>Vegetation and forest amounts: canopy cover, density, acres treated</td><td rowspan="3">One hue each, lightness linear from light to dark. The lightest class is nearly the card body color, so give choropleth polygons a <code>#bdbdbd</code> outline.</td></tr>
+        <tr><td><b>Sequential blue</b></td><td>Water: clarity, depth, discharge, precipitation. Built on the host's own <code>--blue-50</code> to <code>--blue-950</code> scale.</td></tr>
+        <tr><td><b>Sequential orange</b></td><td>Heat, fire, and risk: burn severity, fire probability, temperature</td></tr>
+        <tr><td><b>Diverging blue to orange</b></td><td>Change from a baseline or departure from a standard: gain against loss, above against below</td><td rowspan="2">Two hues around a neutral <code>#ededed</code> midpoint, equal steps per arm. Odd class counts keep the midpoint; 10 classes split at zero. The 3 and 5 class versions use shorter arms.</td></tr>
+        <tr><td><b>Diverging teal to brown</b></td><td>Wet against dry, and gain against loss when blue and orange are already in use on the page</td></tr>
+        <tr><td><b>Bivariate</b></td><td>Two measures at once on a map, such as canopy cover by soil moisture. Always show the 3 by 3 legend with both axis labels.</td><td>The corners follow Stevens' layout: gray low corner, two pure hues, a dark both-high corner. Blue and gold-purple stay apart for red-green colorblind readers.</td></tr>
+      </table>
+      
+      <h3>Specimen</h3>
+      <p>A section of a monitoring dashboard on the card body: a label, tiles, and a chart card with a table view, caption, and source. Values are Tahoe yellow cress occupied sites.</p>
+      <div class="frame mon-spec" data-label="On the Monitoring Dashboard card body">
+        <div class="mon-label">At a glance</div>
+        <div class="mon-tiles">
+          <div class="mon-tile"><div class="v">65 <small>sites</small></div><div class="l">Known sites tracked around the lake</div></div>
+          <div class="mon-tile"><div class="v">45 <small>of 65</small></div><div class="l">Sites surveyed in 2025</div></div>
+          <div class="mon-tile"><div class="v">20 <small>sites</small></div><div class="l">Occupied in 2023</div></div>
+          <div class="mon-tile"><div class="v">26 <small>sites</small></div><div class="l">Standard: occupied sites</div></div>
+        </div>
+        <div class="mon-label">The record</div>
+        <div class="mon-card">
+          <div class="mon-card-head"><span>Occupied sites by year</span>
+            <div class="mon-seg" id="monSpecSeg" role="radiogroup" aria-label="Chart or table"><button type="button" class="active" data-view="chart" role="radio" aria-checked="true">Chart</button><button type="button" data-view="table" role="radio" aria-checked="false">Table</button></div></div>
+          <div style="padding:0.6rem 1rem 0"><div id="monSpecPlot" style="width:100%"></div></div>
+          <div id="monSpecTable" hidden></div>
+          <p class="mon-cap">Bars are sites where plants were found. The dashed line is the standard.</p>
+          <p class="mon-cap">Source: TRPA monitoring data, Tahoe yellow cress surveys.</p>
         </div>
       </div>
-      <div class="frame lti-spec-frame" data-label="Fragment on the Dashboard card body">
-        <section class="lti" data-site="monitoring" id="ltiSpec" aria-label="Fragment specimen">
-          <div class="section">
-            <div class="section-label">At a glance</div>
-            <div class="section-head">
-              <h2>Tahoe yellow cress on the shores of Lake Tahoe</h2>
-              <p>Tiles answer the headline question at a glance, each with a direction line where the data supports one.</p>
-            </div>
-            <div class="tiles">
-              <div class="tile"><div class="v">65 <small>sites</small></div><div class="l">Known sites tracked around the lake</div><div class="d">first recorded 1978</div></div>
-              <div class="tile"><div class="v">45 <small>of 65</small></div><div class="l">Sites surveyed in 2025</div><div class="d">down from 51 in 2024</div></div>
-              <div class="tile"><div class="v">20 <small>sites</small></div><div class="l">Occupied in 2023</div><div class="d">down from 30 in 2022</div></div>
-              <div class="tile"><div class="v">26 <small>sites</small></div><div class="l">Standard: occupied sites</div><div class="d">6 short in 2023</div></div>
-              <div class="tile pending"><div class="v">Not yet shown</div><div class="l">Plants counted per site</div><div class="d">count field under review</div></div>
-            </div>
-          </div>
-          <div class="section">
-            <div class="section-label">The record</div>
-            <div class="grid-2">
-              <div class="card span-2">
-                <div class="card-head">
-                  <h3>Occupied sites by year</h3>
-                  <div class="seg lti-spec-toggle" role="radiogroup" aria-label="Chart or table">
-                    <button type="button" class="active" data-view="chart" role="radio" aria-checked="true">Chart</button>
-                    <button type="button" data-view="table" role="radio" aria-checked="false">Table</button>
-                  </div>
-                </div>
-                <div class="plot" id="ltiSpecPlot" style="height:300px"></div>
-                <div class="hidden" id="ltiSpecTable"></div>
-                <div class="chart-legend" id="ltiSpecLegend"></div>
-                <p class="caption">Bars are sites where plants were found. The line is lake level on the right axis. The dashed line is the standard.</p>
-                <p class="source">Source: TRPA LTInfo_Monitoring map service, Occupied Sites by Year table, snapshot captured Oct. 26, 2026.</p>
-              </div>
-              <div class="card">
-                <div class="card-head"><h3>While queries run</h3></div>
-                <div class="tiles" aria-hidden="true">
-                  <div class="tile skeleton"><div class="v">&nbsp;</div><div class="l">&nbsp;</div></div>
-                  <div class="tile skeleton"><div class="v">&nbsp;</div><div class="l">&nbsp;</div></div>
-                </div>
-                <div class="plot skeleton" style="height:150px;min-height:150px;margin-top:0.6rem" aria-hidden="true"></div>
-                <p class="caption">Skeletons hold the shape of what is coming. If the live query is slow, the snapshot shows within a second and the live numbers replace it.</p>
-              </div>
-              <div class="card">
-                <div class="card-head"><h3>Before the data exists</h3></div>
-                <div class="empty"><calcite-icon icon="information" scale="m" aria-hidden="true"></calcite-icon><div><strong>Per-site plant counts are not shown yet. When they are, this section will show:</strong><ul><li>Plants counted at each site in the latest survey, with CSV download.</li><li>Sites that changed from occupied to unoccupied, and back.</li></ul></div></div>
-                <p class="caption">Say what will appear. Never draw a chart from placeholder numbers.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
+
+      <h3>Charts</h3>
+      <p>Every chart is Vega-Lite with the config below. It sets Lexend Deca, the text and grid grays, the accent green as the default mark color, and the palettes as Vega-Lite's named ranges, so a spec only says what kind of color it needs: <code>category</code> for named groups, <code>ramp</code> for amounts, <code>diverging</code> for change. The specimen above is drawn with it.</p>
+      <pre><code><span class="cmt">// Vega-Lite config for the Monitoring Dashboard</span>
+const MON_VL_CONFIG = {
+  font: 'Lexend Deca', background: '#ffffff', view: { stroke: null },
+  title:  { color: '#3d3d3d', fontSize: 16, fontWeight: 600, anchor: 'start' },
+  axis:   { labelColor: '#333333', titleColor: '#3d3d3d', labelFontSize: 12, titleFontSize: 12, titleFontWeight: 600,
+            gridColor: '#dcdcdc', domainColor: '#bdbdbd', tickColor: '#bdbdbd' },
+  axisX:  { grid: false },
+  legend: { orient: 'bottom', labelColor: '#333333', titleColor: '#3d3d3d', labelFontSize: 12, titleFontSize: 12 },
+  mark:   { color: '#789440' },
+  bar:    { color: '#789440', cornerRadiusEnd: 2 },
+  line:   { color: '#789440', strokeWidth: 2 },
+  point:  { color: '#789440', filled: true, size: 60 },
+  rule:   { color: '#4e4e4e' },
+  range: {
+    category:  ['#789440', '#6a4c9c', '#3592c7', '#d4862a', '#2f5f9e', '#b09a1e', '#c2627a', '#87520a', '#a8458f', '#4e7d2f'],
+    ramp:      ['#e4ecca', '#bad08a', '#95b05c', '#75903f', '#596f34', '#3f5023', '#26330f'],
+    heatmap:   ['#e4ecca', '#bad08a', '#95b05c', '#75903f', '#596f34', '#3f5023', '#26330f'],
+    diverging: ['#1f3d63', '#4274b1', '#96b0d2', '#ededed', '#e9a95d', '#b57426', '#7a4610']
+  }
+};
+vegaEmbed('#chart', spec, { config: MON_VL_CONFIG, actions: false, renderer: 'svg' });
+
+<span class="cmt">// A standard or target: a dashed rule with its label, in a layer</span>
+{ mark: { type: 'rule', strokeDash: [6, 4], strokeWidth: 1.5 }, encoding: { y: { datum: 26 } } }</code></pre>
+      <p class="note">For a different sequential hue or class count, set it on the scale: <code>scale: { range: [...] }</code> with a list from the palettes above.</p>
 
       <h3>Maps and popups</h3>
-      <p>Monitoring fragments depart from the agency <a href="#maps">Map conventions</a> in two places, because they sit inside the host's pages rather than a TRPA tool: the basemap is Esri Human Geography instead of gray vector, and the popup docks in the top right corner of the map with a story and a chart.</p>
+      <div class="frame" data-label="Basemap: Esri Light Gray with hillshade" style="padding:0;overflow:hidden">
+        <div id="monMap" style="height:360px;border-radius:10px" role="img" aria-label="Map of Lake Tahoe on the Esri Light Gray basemap with hillshade terrain, with one selected site at Baldwin Beach"></div>
+      </div>
       <div class="two">
         <ul style="margin-left:1.25rem">
-          <li><b>Basemap.</b> Human Geography, built from Esri's three public vector tile items so no key is needed. All three are base layers, so the data points draw above the roads and labels.</li>
-          <li><b>Terrain.</b> A switch under the zoom controls adds a hillshade between the base and the detail layer, multiply blend, off by default.</li>
-          <li><b>One click.</b> Clicking a point selects the site, opens its story, and the tiles, chart, and table follow. The site list does the same. Hover highlights.</li>
-          <li><b>Selection.</b> One orange ring, <code>#e49937</code>, on the selected site.</li>
-          <li><b>Legend.</b> Bottom left on wide screens, a drawer on phones. The top right belongs to the popup.</li>
-          <li><b>Popup content.</b> Arcade files under <code>kit/popups/</code>: a text element that leads with the sentence a reader wants, then the record; then a media element with a column chart in the accent. No field lists.</li>
-          <li><b>Story numbers.</b> The service's fields rarely carry the story, so the fragment builds a client-side layer with the numbers it computed (rank, trend, the past 12 months) and the Arcade reads those.</li>
+          <li><b>Library.</b> Leaflet.</li>
+          <li><b>Basemap.</b> Esri Light Gray Canvas with the World Hillshade blended over it for terrain, on by default. The light gray reference layer, with the place names, sits above the data. All three are public Esri tile services, no key needed.</li>
+          <li><b>Layer order.</b> Light gray base, hillshade at 60 percent opacity with a multiply blend, the data, then the labels.</li>
+          <li><b>Scroll.</b> Wheel zoom off until the map is clicked, so the page scrolls past it.</li>
+          <li><b>Selection.</b> One orange ring, <code>#e49937</code>, on the selected site. Hover highlights.</li>
+          <li><b>Legend.</b> Bottom left. The top right belongs to the popup.</li>
+          <li><b>Popup.</b> Docked top right. It leads with the sentence a reader wants, then the record, then a small column chart in the accent green. No field lists.</li>
+          <li><b>Map colors.</b> The palettes above: qualitative for named groups, sequential for amounts, diverging for change. Outline light polygons in <code>#bdbdbd</code>.</li>
         </ul>
-        <div class="frame" data-label="Docked popup, as rendered">
+        <div class="frame" data-label="Docked popup">
           <div class="lti-popup-mock" role="img" aria-label="A docked popup for Baldwin Beach: the story text above a column chart of plants counted over ten survey years">
             <div class="pm-title">Baldwin Beach</div>
             <p><b>Surveyed in 2025</b>. Land owner: U.S. Forest Service. Plants counted that year: 42. Tracked since 1978 across 32 survey years; plants were found in 26 of them, most recently in 2025.</p>
@@ -1137,108 +1215,53 @@ const LTI_LAYOUT = {
               <line x1="0" y1="85.5" x2="250" y2="85.5" stroke="#bdbdbd"/>
             </svg>
             <div class="pm-axis"><span>2014</span><span>2025</span></div>
-            <div class="pm-cap">Count field under review.</div>
           </div>
         </div>
       </div>
-      <pre><code><span class="cmt">// kit/popups/yellow-cress-site-chart.arcade: returns one popup element</span>
-var attrs = {}; var fields = [];
-for (var i = 1; i &lt;= 10; i++) {
-  var label = $feature['y' + Text(i, '00')];
-  if (IsEmpty(label)) { continue; }
-  attrs[label] = DefaultValue($feature['c' + Text(i, '00')], 0);
-  Push(fields, label);
-}
-return { type: 'media', title: 'Plants counted', attributes: attrs,
-  mediaInfos: [{ type: 'columnchart', value: { fields: fields, colors: ['#789440'] } }] };</code></pre>
+      <pre><code><span class="cmt">// Leaflet basemap for the Monitoring Dashboard: light gray, hillshade, data, labels</span>
+const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+const tile = (path, opts) =&gt; L.tileLayer(ESRI + path + '/MapServer/tile/{z}/{y}/{x}',
+  { maxNativeZoom: 16, maxZoom: 18, attribution: 'Esri, HERE, Garmin, USGS', ...opts });
 
-      <h3>Fragment anatomy</h3>
-      <p>A fragment has no element ids, loads no script of its own, and never reaches outside its root, so two can share a page. Elements carry <code>data-ref</code>; the module finds them inside its own root. Config and snapshot are JSON blocks the CMS, or ESA's repository, can edit without touching code.</p>
-      <pre><code>&lt;section class="lti" data-site="monitoring" data-kind="section-embed"&gt;
-  &lt;div class="card"&gt;
-    &lt;div class="card-head"&gt;&lt;h3 data-ref="title"&gt;&lt;/h3&gt; ...Chart/Table control data-ref="toggle"... &lt;/div&gt;
-    &lt;div class="plot" data-ref="plot"&gt;&lt;/div&gt;
-    &lt;div class="hidden" data-ref="grid"&gt;&lt;/div&gt;
-    &lt;p class="caption" data-ref="caption"&gt;&lt;/p&gt;  &lt;p class="source" data-ref="source"&gt;&lt;/p&gt;
-  &lt;/div&gt;
-  &lt;script type="application/json" data-lti="config"&gt;{ "service": "...MapServer/78", "xField": "Year", ... }&lt;/script&gt;
-  &lt;script type="application/json" data-lti="snapshot"&gt;{ "captured": "Oct. 26, 2026", "rows": [ ... ] }&lt;/script&gt;
-&lt;/section&gt;</code></pre>
-      <pre><code><span class="cmt">// kit/fragments/section-embed.js: the kit mounts every fragment on DOMContentLoaded</span>
-LTI.define('section-embed', async function (root, CONFIG, SNAPSHOT) {
-  const $ = (name) => LTI.ref(root, name);
-  const C = LTI.colors(root);                       <span class="cmt">// the site's palette, green first on Monitoring</span>
-  LTI.skeleton($('plot'), 340);
-  const { data, live } = await LTI.load(queryLive, SNAPSHOT, showSnapshotFirst);
-  LTI.plot($('plot'), traces, LTI.layout({ height: 340 }, root));   <span class="cmt">// never Plotly.newPlot</span>
-  LTI.toggle($('toggle'), { chart: ..., table: () => LTI.grid($('grid'), columns, rows, 'export-name') });
-});</code></pre>
-      <p>A topic page pulls a fragment in with <code>&lt;div data-lti-include="plan-area-noise.html"&gt;</code>: the kit fetches that harness page, lifts the fragment, and mounts it inline. The placeholder's own children are the fallback if the fetch fails. In ESA's framework this becomes however their framework renders a section.</p>
+const map = L.map('map', { scrollWheelZoom: false }).setView([39.09, -120.04], 10);
+map.on('click', () =&gt; map.scrollWheelZoom.enable());
+map.createPane('hillshade').style.zIndex = 250;   <span class="cmt">// above the base, below the data</span>
+map.getPane('hillshade').style.mixBlendMode = 'multiply';
+map.createPane('labels').style.zIndex = 650;      <span class="cmt">// above the data</span>
+map.getPane('labels').style.pointerEvents = 'none';
 
-      <h3>Live fragments</h3>
-      <p>The frame below runs the real shoreline noise section from the Monitoring repo, with its own libraries. A frame is used here only to keep its Calcite 2.13 build, which the ArcGIS Maps SDK 4.31 needs, apart from this page's Calcite 5. On Lake Tahoe Info the fragment renders inline.</p>
-      <div class="frame" data-label="Section fragment: shoreline noise, table 78" style="padding:0;overflow:hidden">
-        <iframe class="lti-live" title="Live section fragment: shoreline noise exceedances per day" data-path="pages/noise/shoreline-exceedances.html" loading="lazy" style="display:block;width:100%;height:560px;border:0;border-radius:10px;background:#f7f7f7"></iframe>
-      </div>
-      <p class="note" id="ltiLiveNote">Sized by the fragment's interim height message.</p>
+tile('Canvas/World_Light_Gray_Base').addTo(map);
+tile('Elevation/World_Hillshade', { pane: 'hillshade', opacity: 0.6 }).addTo(map);
+tile('Canvas/World_Light_Gray_Reference', { pane: 'labels' }).addTo(map);
 
-      <h3>Templates and pages</h3>
-      <table class="ds">
-        <tr><th>Template</th><th>What it is</th><th>Default data</th><th>Open</th></tr>
-        <tr><td><b>Program dashboard</b></td><td>A complete dashboard for a program's Dashboard card: tiles, map with story popups, charts with tables, measurement cards, an empty section, footer. The Forest Health section pattern.</td><td>Tahoe Yellow Cress, layer 9 and table 86</td><td><a class="lti-link" data-path="templates/program-dashboard.html" href="#" target="_blank" rel="noopener noreferrer">Template</a></td></tr>
-        <tr><td><b>Section</b></td><td>One chart with title, Chart/Table control, CSV, caption, and source. Config-driven: any table with x, y, series, and standard fields.</td><td>Plan area noise, table 74</td><td><a class="lti-link" data-path="templates/section-embed.html" href="#" target="_blank" rel="noopener noreferrer">Template</a></td></tr>
-        <tr><td><b>Sites and time series</b></td><td>Map, site picker, tiles, and the selected site's monthly record against what is typical there, with a table. Deep link with <code>?site=</code>.</td><td>Bike ped counters, layer 5 and table 1</td><td><a class="lti-link" data-path="templates/sites-timeseries.html" href="#" target="_blank" rel="noopener noreferrer">Template</a></td></tr>
-        <tr><td><b>Topic page</b></td><td>Narrative blocks with sections included inline, a jump list, related links. For a staff page at a vanity URL.</td><td>A short noise page</td><td><a class="lti-link" data-path="templates/topic-page.html" href="#" target="_blank" rel="noopener noreferrer">Template</a></td></tr>
-        <tr><td><b>Review frame</b></td><td>A mock of a monitoring.laketahoeinfo.org page around any template or page, in Dashboard card, section, or topic mode. Only the framed content ships.</td><td>Any of the above</td><td><a class="lti-link" data-path="templates/_frame.html" href="#" target="_blank" rel="noopener noreferrer">Frame</a></td></tr>
-      </table>
-      <div class="row">
-        <span class="rl">Pages</span>
-        <calcite-button class="lti-link" data-path="pages/bike-ped/" appearance="outline" kind="brand" scale="s" icon-end="launch" target="_blank" rel="noopener noreferrer">Bicycle and Pedestrian</calcite-button>
-        <calcite-button class="lti-link" data-path="pages/noise/" appearance="outline" kind="brand" scale="s" icon-end="launch" target="_blank" rel="noopener noreferrer">Noise</calcite-button>
-        <calcite-button class="lti-link" data-path="pages/forest-health/" appearance="outline" kind="brand" scale="s" icon-end="launch" target="_blank" rel="noopener noreferrer">Forest Health</calcite-button>
-      </div>
+<span class="cmt">// Selected site: one orange ring</span>
+L.circleMarker([38.943, -120.067], { radius: 9, color: '#e49937', weight: 3, fill: false }).addTo(map);</code></pre>
 
       <h3>Rules</h3>
       <div class="do-dont">
         <div class="do"><b>Do</b><ul>
-          <li>Scope every style under <code>.lti</code> and every lookup under the fragment's root.</li>
-          <li>Draw charts with <code>LTI.plot</code> and a layout height, so a container resize cannot collapse them.</li>
-          <li>Take series colors from <code>LTI.colors(root)</code>.</li>
-          <li>Show skeletons, then the snapshot within a second, then live.</li>
-          <li>Give every chart a table and a CSV, and every card a source line.</li>
-          <li>Pin libraries: Plotly 2.35.2, ag-grid-community 36.2.0, Calcite 2.13.2 with ArcGIS Maps SDK 4.31.</li>
+          <li>Draw charts in Vega-Lite with the shared config and maps in Leaflet on light gray with terrain.</li>
+          <li>Lead with the accent green, then take colors from the palettes above in order.</li>
+          <li>Use Lexend Deca everywhere, including charts and tables.</li>
+          <li>Put dashboards on <code>#f7f7f7</code>, and cards on white with a <code>#efefef</code> title bar.</li>
+          <li>Give every chart a table view and a source line with the data year.</li>
+          <li>Label a standard or target on the chart itself.</li>
+          <li>Say plainly when data is not available yet.</li>
         </ul></div>
         <div class="dont"><b>Don't</b><ul>
-          <li>Use element ids, inline scripts inside the fragment, or global styles.</li>
-          <li>Repeat what the host shows: program name, partners, documents, indicators.</li>
-          <li>Use TRPA, EIP, or Tahoe Living brand colors inside a fragment.</li>
-          <li>Hide the story behind a second click or a "view details" button.</li>
+          <li>Use TRPA, EIP, or Tahoe Living brand colors on a monitoring page.</li>
+          <li>Repeat what the page already shows: program name, partners, documents.</li>
+          <li>Use status green, yellow, or red as an ordinary chart series.</li>
+          <li>Hide the story behind a second click.</li>
           <li>Draw a chart from placeholder numbers.</li>
-          <li>Call the LT Info internal API from the browser.</li>
         </ul></div>
       </div>
-
-      <h3>Checklist before a fragment goes to ESA or the LT Info admin</h3>
-      <ol>
-        <li>Renders at the slot width and at 375 px with no horizontal scroll, on the right background.</li>
-        <li>Lexend Deca everywhere, including Plotly and AG Grid.</li>
-        <li>No console errors on mount, alone and with a second fragment on the same page.</li>
-        <li>Live query succeeds, and the snapshot renders with <code>?lti-snapshot=1</code>.</li>
-        <li>Every chart has a working Table toggle and CSV download. Sources and vintage are stated.</li>
-        <li>No element ids, no styles outside <code>.lti</code>, no executable script inside the fragment.</li>
-        <li>Map on Human Geography with the points above its labels, terrain switch works, the popup docks top right with its story and chart, and one click selects.</li>
-        <li>Skeletons show while loading; nothing renders blank.</li>
-        <li>Height message observed in the review frame, for today's Dashboard card.</li>
-        <li>Committed, pushed, and the GitHub Pages URL returns the page.</li>
-        <li><code>trpa-dashboard-qa</code> run and passed.</li>
-      </ol>
-      <p class="note">The full contract is <a class="lti-link" data-path="CONTRACT.md" href="https://github.com/trpa-agency/Monitoring/blob/main/ltinfo/CONTRACT.md" target="_blank" rel="noopener noreferrer">CONTRACT.md</a>; the skill is <code>trpa-monitoring-dashboard</code>.</p>
     </section>
 
-    <section class="ds" id="maps">
+<section class="ds" id="maps">
       <h2><span class="num">20</span>Map conventions</h2>
       <ul>
-        <li><b>Basemap</b> <code>gray-vector</code>. Imagery only on explicit toggle. LT Info Monitoring fragments use Human Geography with a terrain switch instead; see <a href="#ltinfo-monitoring">LT Info Monitoring</a>.</li>
+        <li><b>Basemap</b> <code>gray-vector</code>. Imagery only on explicit toggle. Monitoring Dashboard maps use Leaflet on Esri Light Gray with hillshade terrain instead; see <a href="#ltinfo-monitoring">LT Info Monitoring Dashboard</a>.</li>
         <li><b>Initial view</b> centered on the lake, <code>[-120.04, 39.09]</code>, zoom 10, unless the tool opens on a feature.</li>
         <li><b>Widgets</b> Home always. Legend when more than one symbol is on the map. Attribution stays on. No Zoom widget on phones.</li>
         <li><b>Selection</b> brand primary, 28 percent fill, 2px outline. <b>Subject</b> accent, 50 percent fill, 3px outline. <b>Buffers</b> dashed accent, no fill.</li>
@@ -1354,7 +1377,7 @@ const BUFFER  = { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: "#
         <div class="res"><b>tahoe-living-brand</b>Sage and terracotta palette, Montserrat, warm neutrals, housing semantic colors, bilingual notes.</div>
         <div class="res"><b>trpa-dashboard-stack</b>Calcite, ArcGIS SDK, Plotly, AG Grid: load order, page template, fetch pagination, conventions.</div>
         <div class="res"><b>trpa-dashboard-qa</b>Pre-deploy checklist: data, brand, stack, accessibility, mobile, and copy checks before a tool goes live.</div>
-        <div class="res"><b>ltinfo-platform</b>Lake Tahoe Info shell, tokens sampled from the live site, embed contract, and API conventions. LT Info embeds use the platform's styling, not this page's brands; the <code>ltinfo</code> token layer mirrors it. See <a href="#ltinfo">Lake Tahoe Info embeds</a> and <a href="#ltinfo-monitoring">LT Info Monitoring</a>.</div>
+        <div class="res"><b>ltinfo-platform</b>Lake Tahoe Info shell, tokens sampled from the live site, embed contract, and API conventions. LT Info embeds use the platform's styling, not this page's brands; the <code>ltinfo</code> token layer mirrors it. See <a href="#ltinfo">Lake Tahoe Info embeds</a> and <a href="#ltinfo-monitoring">LT Info Monitoring Dashboard</a>.</div>
         <div class="res"><b>trpa-threshold-dashboard, trpa-monitoring-dashboard, trpa-transportation-tracker, trpa-climate-dashboard</b>One skill per LT Info dashboard: framework, page anatomy, API routes, and file conventions for the charts and maps TRPA embeds.</div>
       </div>
       <h4>How they load</h4>
@@ -1451,7 +1474,9 @@ const BUFFER  = { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: "#
     ],
     'ltinfo': [
       { name: 'Primary', hex: '#3e72b0', tok: '--primary', role: 'Page titles, links in nav, first chart series.' },
-      { name: 'Navy', hex: '#2f3f56', tok: '--ltinfo-blue', role: 'Header, footer, primary buttons.' },
+      { name: 'Nav bar', hex: '#0b1f41', tok: '--lti-nav', role: 'Dashboard nav bar on every module; EIP primary buttons.' },
+      { name: 'Navy', hex: '#2f3f56', tok: '--ltinfo-blue', role: 'Primary buttons (hover #305d8e). Was the 2019 header navy.' },
+      { name: 'Slate', hex: '#6680a8', tok: '--lti-slate', role: 'Home page body band. Carried over from the 2019 palette.' },
       { name: 'Green', hex: '#89bf40', tok: '--ltinfo-green', role: 'Platform green; Monitoring card headers use #789440.' },
       { name: 'Orange', hex: '#e49937', tok: '--ltinfo-orange', role: 'Highlights, second series, warning.' },
       { name: 'Teal', hex: '#5a9cb0', tok: '--secondary', role: 'Secondary series.' },
@@ -1485,6 +1510,121 @@ const BUFFER  = { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: "#
   }
   document.querySelectorAll('.swatches[data-palette]').forEach(el => { el.innerHTML = PALETTES[el.dataset.palette].map(swatch).join(''); });
   document.querySelectorAll('.ramp[data-ramp]').forEach(el => { el.innerHTML = el.dataset.ramp.split(',').map(h => `<i style="background:${h}" title="${h}"></i>`).join(''); });
+
+  /* ── LT Info modules: sampled from the live sites Nov. 18, 2026. carry = 2019 style guide colors still in use. ── */
+  const LTI_MODULES = [
+    { site: 'monitoring', name: 'Monitoring Dashboard', host: 'monitoring', crumb: '#789440', crumbText: 'Monitoring programs', title: 'Air Quality', titleColor: '#3d3d3d',
+      ch: '#789440', chText: '#fff', chLabel: 'Program overview', btn: '#789440', chips: ['#789440', '#616049', '#5b7031', '#f7f7f7', '#efefef'],
+      carry: '#789440 card headers and buttons, #616049 current breadcrumb item', embed: 'Dashboard card on a program page: one full dashboard, about 980 px, on #f7f7f7. Style and palettes in <a href="#ltinfo-monitoring">LT Info Monitoring Dashboard</a>.' },
+    { site: 'thresholds', name: 'Threshold Dashboard', host: 'thresholds', crumb: '#6c91a4', crumbText: 'Threshold category', title: 'WATER QUALITY', titleColor: '#666',
+      ch: '#6c91a4', chText: '#fff', chLabel: 'Status', btn: '#7a8190', chips: ['#6c91a4', '#6298cb', '#8a7121', '#f0f8ff', '#eeeeee', '#7a8190'],
+      carry: '#8a7121 tile overlay, #f0f8ff evaluation tree, #337ab7 links, #333 text', embed: 'Status panel chart about 400 by 400 px, Evaluation Map about 435 by 300 px, on white. Category colors below.' },
+    { site: 'transportation', name: 'Transportation Tracker', host: 'transportation', crumb: '#2c5282', crumbText: 'Data trends', title: 'Transportation Tracker', titleColor: '#2c5282',
+      ch: '#2c5282', chText: '#fff', chLabel: 'Transportation projects', btn: '#817dae', chips: ['#2c5282', '#817dae', '#324a5e', '#4cdbc4', '#ff7058', '#7a8190'],
+      carry: '#817dae primary button, #324a5e Funding tile; 2019 aqua #49cfbb is now #4cdbc4', embed: 'Data Trends take an EmbedUrl like a monitoring dashboard: full card width.' },
+    { site: 'climate', name: 'Climate Resilience Dashboard', host: 'climate', crumb: '#384960', crumbText: 'Goal 2 > Outcome 2.1', title: 'Forest Resilience and Wildfire Risk', titleColor: '#656565',
+      ch: '#efefef', chText: '#656565', chLabel: 'Acres of forest fuels treatment', btn: '#384960', chips: ['#a9bcb0', '#e88670', '#384960', '#4c7d60', '#023f64', '#208385', '#fc9a62', '#632e5a'],
+      carry: 'none. The 2019 Sustainability Dashboard palette (#a37c00, #5f7600) and FF Meta Serif are gone', embed: 'One chart or map per iframe, full column, on white. See <a href="#ltinfo-climate">Climate Resilience Dashboard</a>.' },
+    { site: 'eip', name: 'EIP Project Tracker', host: 'eip', crumb: '#007dc3', crumbText: 'EIP overview | Basin-wide', title: 'EIP OVERVIEW', titleColor: '#007dc3',
+      ch: '#eaeaea', chText: '#007dc3', chLabel: 'EIP projects', btn: '#0b1f41', chips: ['#007dc3', '#6ebe44', '#f16022', '#0b1f41', '#eaeaea'],
+      carry: 'none. 2019 EIP blue #0069bc is now #007dc3, the EIP brand blue; the 2026 EIP outreach brand is a separate layer', embed: 'No TRPA embeds today. Project data reaches TRPA tools through the EIP snapshot on GitHub Pages.' },
+    { site: 'clarity', name: 'Lake Clarity Tracker', host: 'clarity', crumb: '#405d74', crumbText: 'Lake Tahoe TMDL program', title: 'Lake Clarity Tracker', titleColor: '#405d74',
+      ch: '#f5f5f5', chText: '#333', chLabel: 'News and announcements', btn: '#7e8d98', chips: ['#7e8d98', '#679ab8', '#405d74', '#f5f5f5'],
+      carry: '#7e8d98 buttons; #679ab8 and #405d74 kept as the accent pair', embed: 'No TRPA embeds today. Card headers are light gray with dark text, not a color bar.' },
+    { site: 'parcels', name: 'Parcel Tracker', host: 'parcels', crumb: '#1a3d5c', crumbText: 'Find a parcel', title: 'PARCEL TRACKER', titleColor: '#1a3d5c',
+      ch: '#1a3d5c', chText: '#fff', chLabel: 'Find a parcel', btn: '#7e9852', chips: ['#1a3d5c', '#7e9852', '#f1eee1', '#f7f7f7'],
+      carry: 'only the #f1eee1 sand tint; the 2019 olive and brown set is gone', embed: 'No TRPA embeds today. Titles and section labels are #1a3d5c uppercase.' },
+    { site: 'stormwater', name: 'Stormwater Tools', host: 'stormwater', crumb: '#405d74', crumbText: 'Stormwater tools', title: 'Stormwater Tools', titleColor: '#405d74',
+      ch: '#405d74', chText: '#fff', chLabel: 'Catchments', btn: '#935f59', chips: ['#405d74', '#b09763', '#935f59', '#679ab8', '#8e8971', '#ce7451', '#44455b', '#7e8d98'],
+      carry: 'all of it: every module still ships the 2019 stormwater set as --sw-color-*', embed: 'Map feature colors: BMP, catchment, road, parcel, jurisdiction. Site chrome not resampled.' }
+  ];
+  $('ltiModules').innerHTML = LTI_MODULES.map(m => `<article class="mod">
+      <div class="mod-nav"><b>${m.name}</b><span>${m.host}.laketahoeinfo.org</span></div>
+      <div class="mod-crumb" style="background:${m.crumb}">${m.crumbText}</div>
+      <div class="mod-stage">
+        <div class="mod-title" style="color:${m.titleColor}">${m.title}</div>
+        <div class="mod-card"><div class="mod-ch" style="background:${m.ch};color:${m.chText}">${m.chLabel}</div>
+          <div class="mod-cb"><span class="mod-btn" style="background:${m.btn}">Button</span><span style="color:#337ab7">Link</span></div></div>
+        <div class="mod-chips">${m.chips.map(h => `<i style="background:${h}" title="${h}" data-hex="${h}"></i>`).join('')}</div>
+      </div>
+      <div class="mod-meta"><p><code>data-site="${m.site}"</code></p><p><b>From 2019:</b> ${m.carry}.</p><p>${m.embed}</p></div>
+    </article>`).join('');
+  $('ltiModules').addEventListener('click', e => { const h = e.target.dataset && e.target.dataset.hex; if (h && navigator.clipboard) navigator.clipboard.writeText(h).catch(() => {}); });
+  /* ── Monitoring chart and map palettes (section 19), from assets/ltinfo-monitoring-palettes.json ── */
+  fetch('../../assets/ltinfo-monitoring-palettes.json').then(r => r.json()).then(P => {
+    const row = (label, hexes) => `<div class="ramp-row pal-row" data-copy='${JSON.stringify(hexes)}' title="Copy ${hexes.length} colors"><span>${label}</span><div class="ramp">${hexes.map(h => `<i style="background:${h}" title="${h}"></i>`).join('')}</div></div>`;
+    const group = (title, obj) => `<div class="pal-group"><h4>${title}</h4>${Object.entries(obj).map(([n, h]) => row(n + ' classes', h)).join('')}</div>`;
+    const NAMES = { green: 'Sequential green', blue: 'Sequential blue', orange: 'Sequential orange', blueOrange: 'Diverging blue to orange', tealBrown: 'Diverging teal to brown' };
+    let html = group('Qualitative', P.qualitative);
+    for (const [k, v] of Object.entries(P.sequential)) html += group(NAMES[k], v);
+    for (const [k, v] of Object.entries(P.diverging)) html += group(NAMES[k], v);
+    html += `<div class="pal-group"><h4>Bivariate, 3 by 3</h4><div class="biv-wrap">${Object.entries(P.bivariate).map(([k, b]) =>
+      `<div><div class="biv-name">${k === 'greenBlue' ? 'Green and blue' : 'Gold and purple'}</div><div class="biv pal-row" data-copy='${JSON.stringify(b.grid)}' title="Copy grid, rows low to high">
+        <span class="ax-y">${b.y.split(' ')[0]} &rarr;</span>${b.grid.slice().reverse().map(r => r.map(h => `<i style="background:${h}" title="${h}"></i>`).join('')).join('')}<span></span><span class="ax-x">${b.x.split(' ')[0]} &rarr;</span></div></div>`).join('')}</div></div>`;
+    $('monPalettes').innerHTML = html;
+    $('monPalettes').addEventListener('click', e => { const r = e.target.closest('.pal-row'); if (!r) return;
+      if (navigator.clipboard) navigator.clipboard.writeText(r.dataset.copy).catch(() => {});
+      r.classList.add('copied'); setTimeout(() => r.classList.remove('copied'), 1200); });
+  }).catch(() => { $('monPalettes').innerHTML = '<p class="note">Palettes could not load. They are in assets/ltinfo-monitoring-palettes.json.</p>'; });
+
+  /* ── Monitoring Dashboard specimen chart (section 19) ── */
+  (function monSpec() {
+    const YEARS = ['2009', '2011', '2012', '2014', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023'];
+    const OCC = [44, 23, 29, 39, 41, 21, 24, 22, 17, 8, 30, 20];
+    const QUAL = ['#789440', '#6a4c9c', '#3592c7', '#d4862a', '#2f5f9e', '#b09a1e', '#c2627a', '#87520a', '#a8458f', '#4e7d2f'];
+    const RAMP = ['#e4ecca', '#bad08a', '#95b05c', '#75903f', '#596f34', '#3f5023', '#26330f'];
+    const MON_VL_CONFIG = {
+      font: 'Lexend Deca', background: '#ffffff', view: { stroke: null },
+      title: { color: '#3d3d3d', fontSize: 16, fontWeight: 600, anchor: 'start' },
+      axis: { labelColor: '#333333', titleColor: '#3d3d3d', labelFontSize: 12, titleFontSize: 12, titleFontWeight: 600, gridColor: '#dcdcdc', domainColor: '#bdbdbd', tickColor: '#bdbdbd' },
+      axisX: { grid: false },
+      legend: { orient: 'bottom', labelColor: '#333333', titleColor: '#3d3d3d', labelFontSize: 12, titleFontSize: 12 },
+      mark: { color: '#789440' }, bar: { color: '#789440', cornerRadiusEnd: 2 }, line: { color: '#789440', strokeWidth: 2 },
+      point: { color: '#789440', filled: true, size: 60 }, rule: { color: '#4e4e4e' },
+      range: { category: QUAL, ramp: RAMP, heatmap: RAMP, diverging: ['#1f3d63', '#4274b1', '#96b0d2', '#ededed', '#e9a95d', '#b57426', '#7a4610'] }
+    };
+    const spec = {
+      $schema: 'https://vega.github.io/schema/vega-lite/v5.json', width: 'container', height: 250, autosize: { type: 'fit', contains: 'padding' },
+      data: { values: YEARS.map((y, i) => ({ year: y, sites: OCC[i] })) },
+      layer: [
+        { mark: { type: 'bar', width: { band: 0.65 } }, encoding: {
+            x: { field: 'year', type: 'ordinal', title: null, axis: { labelAngle: 0, labelOverlap: 'parity' } },
+            y: { field: 'sites', type: 'quantitative', title: 'Occupied sites' },
+            tooltip: [{ field: 'year', title: 'Year' }, { field: 'sites', title: 'Occupied sites' }] } },
+        { mark: { type: 'rule', strokeDash: [6, 4], strokeWidth: 1.5 }, encoding: { y: { datum: 26 } } },
+        { mark: { type: 'text', align: 'right', baseline: 'bottom', dy: -4, dx: -2, color: '#4e4e4e', fontSize: 11 },
+          encoding: { x: { value: { expr: 'width' } }, y: { datum: 26 }, text: { value: 'Standard: 26' } } }
+      ]
+    };
+    if (window.vegaEmbed) vegaEmbed('#monSpecPlot', spec, { config: MON_VL_CONFIG, actions: false, renderer: 'svg' }).catch(err => console.error(err));
+
+    /* Leaflet basemap specimen: light gray, hillshade, labels, one selected site */
+    if (window.L) {
+      const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+      const tile = (path, opts) => L.tileLayer(ESRI + path + '/MapServer/tile/{z}/{y}/{x}', Object.assign({ maxNativeZoom: 16, maxZoom: 18, attribution: 'Esri, HERE, Garmin, USGS' }, opts));
+      const map = L.map('monMap', { scrollWheelZoom: false }).setView([39.09, -120.04], 10);
+      map.on('click', () => map.scrollWheelZoom.enable());
+      map.createPane('hillshade').style.zIndex = 250; map.getPane('hillshade').style.mixBlendMode = 'multiply';
+      map.createPane('labels').style.zIndex = 650; map.getPane('labels').style.pointerEvents = 'none';
+      tile('Canvas/World_Light_Gray_Base').addTo(map);
+      tile('Elevation/World_Hillshade', { pane: 'hillshade', opacity: 0.6 }).addTo(map);
+      tile('Canvas/World_Light_Gray_Reference', { pane: 'labels' }).addTo(map);
+      L.circleMarker([38.943, -120.067], { radius: 9, color: '#e49937', weight: 3, fill: false }).bindTooltip('Baldwin Beach, selected site').addTo(map);
+    }
+    $('monSpecTable').innerHTML = `<table class="ds" style="margin:0"><tr><th>Year</th><th>Occupied sites</th><th>Standard</th></tr>${YEARS.map((y, i) => `<tr><td>${y}</td><td>${OCC[i]}</td><td>26</td></tr>`).join('')}</table>`;
+    const seg = $('monSpecSeg');
+    seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+      seg.querySelectorAll('button').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-checked', x === b); });
+      const table = b.dataset.view === 'table';
+      $('monSpecPlot').hidden = table; $('monSpecTable').hidden = !table;
+      if (!table) window.dispatchEvent(new Event('resize')); });
+  })();
+
+  const sitePick = $('ltiSitePick');
+  sitePick.innerHTML = LTI_MODULES.map((m, i) => `<button type="button" role="radio" aria-checked="${i === 0}" class="${i === 0 ? 'active' : ''}" data-site="${m.site}" style="--c:${m.site === 'climate' ? '#384960' : m.ch === '#f5f5f5' || m.ch === '#eaeaea' ? m.crumb : m.ch}"><i></i>${m.name}</button>`).join('');
+  sitePick.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    sitePick.querySelectorAll('button').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-checked', x === b); });
+    $('ltiEmbedSpec').dataset.site = b.dataset.site; });
 
   function flash(el, text) { const old = el.dataset.flash || el.textContent; el.dataset.flash = old; el.textContent = text; setTimeout(() => { el.textContent = old; }, 1200); }
   document.addEventListener('click', (e) => {
@@ -1598,105 +1738,6 @@ const BUFFER  = { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: "#
     entries.forEach(en => { if (en.isIntersecting) { links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id)); } });
   }, { rootMargin: '-80px 0px -70% 0px', threshold: 0 });
   secs.forEach(s => io.observe(s));
-})();
-</script>
-<script>
-/* ── LT Info Monitoring section: the kit stylesheet, the specimen chart, live links ──
-   The kit is served from the Monitoring repo's GitHub Pages site. ?ltinfo=<base> points the
-   section at another copy (the local preview server) when the host is on the allowlist. */
-(function () {
-  'use strict';
-  const DEFAULT_BASE = 'https://trpa-agency.github.io/Monitoring/ltinfo/';
-  const ALLOWED = ['trpa-agency.github.io', 'data.trpa.gov', 'tools.trpa.gov', 'localhost', '127.0.0.1'];
-  let base = DEFAULT_BASE;
-  try {
-    const q = new URLSearchParams(location.search).get('ltinfo');
-    if (q) { const u = new URL(q); if (/^https?:$/.test(u.protocol) && ALLOWED.includes(u.hostname)) base = u.href.endsWith('/') ? u.href : u.href + '/'; }
-  } catch (e) { /* keep the default */ }
-  const at = (p) => new URL(p, base).href;
-
-  const section = document.getElementById('ltinfo-monitoring');
-  if (!section) return;
-  const spec = document.getElementById('ltiSpec');
-
-  /* Links and the live frame follow the base. */
-  section.querySelectorAll('.lti-link[data-path]').forEach(a => {
-    if (a.dataset.path.endsWith('.md') && base === DEFAULT_BASE) return;   // the Markdown reads better on GitHub
-    a.setAttribute('href', at(a.dataset.path));
-  });
-  const frames = [...section.querySelectorAll('iframe.lti-live')];
-  frames.forEach(f => { f.src = at(f.dataset.path); });
-  window.addEventListener('message', (e) => {
-    const m = e.data;
-    if (!m || m.type !== 'ltinfo-embed:height') return;
-    const f = frames.find(fr => fr.contentWindow === e.source);
-    if (!f) return;
-    f.style.height = Math.ceil(m.height) + 'px';
-    const note = document.getElementById('ltiLiveNote');
-    if (note) note.textContent = `Sized by the fragment's interim height message: ${Math.ceil(m.height)} px from "${m.source}".`;
-  });
-
-  /* The kit stylesheet, loaded once into this page. Everything in it is scoped under .lti. */
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = at('kit/ltinfo-embed.css');
-  let kitLoaded = false;   // this page's own tokens also define --chart-1, so only trust it once the kit is in
-  link.onload = () => { kitLoaded = true; draw(); };
-  link.onerror = () => { document.getElementById('ltiKitNote').hidden = false; draw(); };
-  document.head.append(link);
-
-  /* Specimen chart: occupied sites by year, colored from the specimen root's palette. */
-  const YEARS = [2009, 2011, 2012, 2014, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023];
-  const OCC = [44, 23, 29, 39, 41, 21, 24, 22, 17, 8, 30, 20];
-  const LAKE = [6223, 6228, 6226, 6223, 6223, 6228, 6228, 6228, 6227, 6224, 6224, 6228];
-  const FALLBACK = { monitoring: ['#789440', '#2f3f56'], thresholds: ['#6c91a4', '#2f3f56'], transportation: ['#2c5282', '#e49937'] };
-  function palette() {
-    const cs = getComputedStyle(spec);
-    const c1 = cs.getPropertyValue('--chart-1').trim(), c2 = cs.getPropertyValue('--chart-2').trim();
-    return kitLoaded && c1 && c2 ? [c1, c2] : FALLBACK[spec.dataset.site] || FALLBACK.monitoring;
-  }
-  function draw() {
-    if (!window.Plotly) return;
-    const [c1, c2] = palette();
-    const el = document.getElementById('ltiSpecPlot');
-    const font = { family: 'Lexend Deca, sans-serif', color: '#333333', size: 12 };
-    Plotly.react(el, [
-      { type: 'bar', name: 'Occupied sites', x: YEARS.map(String), y: OCC, marker: { color: c1 }, hovertemplate: '%{x}: %{y} occupied sites<extra></extra>' },
-      { type: 'scatter', mode: 'lines+markers', name: 'Lake level', x: YEARS.map(String), y: LAKE, yaxis: 'y2', line: { color: c2, width: 2 }, marker: { size: 5 }, hovertemplate: '%{x}: %{y:,.0f} ft<extra></extra>' },
-    ], {
-      height: 300, font, paper_bgcolor: 'transparent', plot_bgcolor: 'transparent', showlegend: false, hovermode: 'x unified',
-      margin: { t: 8, r: 50, b: 36, l: 46 },
-      xaxis: { type: 'category', gridcolor: '#dcdcdc', linecolor: '#bdbdbd' },
-      yaxis: { title: { text: 'Occupied sites', font: { size: 11 } }, gridcolor: '#dcdcdc', zeroline: false, rangemode: 'tozero' },
-      yaxis2: { title: { text: 'Lake level (ft)', font: { size: 11 } }, overlaying: 'y', side: 'right', showgrid: false, range: [6218, 6232] },
-      shapes: [{ type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 26, y1: 26, line: { color: '#4e4e4e', width: 1.5, dash: 'dash' } }],
-      annotations: [{ xref: 'paper', x: 1, y: 26, text: 'Standard: 26 sites', showarrow: false, xanchor: 'right', yanchor: 'bottom', font: { size: 10, color: '#4e4e4e' } }],
-      hoverlabel: { font: { family: 'Lexend Deca, sans-serif' }, bgcolor: '#fff', bordercolor: '#bdbdbd' },
-    }, { displayModeBar: false, responsive: true });
-    document.getElementById('ltiSpecLegend').innerHTML = `<span><i style="background:${c1}"></i>Occupied sites</span><span><i style="background:${c2}"></i>Lake level, right axis</span><span><i style="background:#4e4e4e;height:2px"></i>Standard</span>`;
-    document.getElementById('ltiSpecTable').innerHTML = `<table class="ds" style="margin:0"><tr><th>Year</th><th>Occupied sites</th><th>Standard</th><th>Lake level (ft)</th></tr>${YEARS.map((y, i) => `<tr><td>${y}</td><td>${OCC[i]}</td><td>26</td><td>${LAKE[i].toLocaleString('en-US')}</td></tr>`).join('')}</table>`;
-  }
-
-  /* data-site switch for the specimen. */
-  const seg = document.getElementById('ltiSiteSeg');
-  seg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
-    seg.querySelectorAll('button').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-checked', x === b); });
-    spec.dataset.site = b.dataset.site;
-    draw();
-  }));
-
-  /* Chart/Table control inside the specimen card. */
-  const tog = section.querySelector('.lti-spec-toggle');
-  tog.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
-    tog.querySelectorAll('button').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-checked', x === b); });
-    const table = b.dataset.view === 'table';
-    document.getElementById('ltiSpecPlot').classList.toggle('hidden', table);
-    document.getElementById('ltiSpecLegend').classList.toggle('hidden', table);
-    document.getElementById('ltiSpecTable').classList.toggle('hidden', !table);
-    if (!table && window.Plotly) Plotly.Plots.resize('ltiSpecPlot');
-  }));
-
-  draw();
 })();
 </script>
 </body>
