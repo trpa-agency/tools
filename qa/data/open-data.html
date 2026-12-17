@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- QA gate: asks for the shared password before showing the page -->
+  <script src="../../assets/qa-gate.js"></script>
+  <title>Tahoe Open Data - TRPA</title>
+  <meta name="description" content="Search every TRPA open data layer and table, with downloads, field lists, and API links for each one." />
+  <link rel="icon" type="image/x-icon" href="../../assets/favicon.ico" />
+
+  <script type="module" src="https://js.arcgis.com/calcite-components/5.0"></script>
+  <!-- MiniSearch: client-side full-text search over the catalog -->
+  <script src="https://cdn.jsdelivr.net/npm/minisearch@7.1.0/dist/umd/index.min.js"></script>
+  <!-- The ArcGIS Maps SDK loads on demand when a layer page opens (see loadSdk). -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/trpa-tokens.css" />
+
+  <style>
+    html, body { margin: 0; padding: 0; font-family: var(--brand-font); color: var(--brand-text); background: var(--brand-page); }
+    a { color: var(--brand-primary-text); }
+
+    .app-header { background: var(--brand-dark); color: #fff; padding: 0.9rem 1.5rem; display: flex; align-items: center; gap: 1rem; }
+    .app-header img.logo { height: 44px; }
+    .app-header h1 { font-size: 1.3rem; font-weight: 700; margin: 0; }
+    .app-header h1 a { color: #fff; text-decoration: none; }
+    .app-header .subtitle { font-size: 0.8rem; opacity: 0.75; }
+    .beta-chip { margin-left: auto; background: var(--brand-accent); color: #fff; border-radius: var(--brand-radius-pill); padding: 0.2rem 0.7rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; }
+
+    .hero { background: var(--brand-primary); color: #fff; padding: 1.6rem 1.5rem 1.8rem; }
+    .hero-inner { max-width: 1180px; margin: 0 auto; }
+    .hero p { margin: 0 0 0.9rem; font-size: 0.95rem; opacity: 0.92; max-width: 760px; }
+    .search-box { position: relative; max-width: 760px; }
+    .search-box input {
+      width: 100%; box-sizing: border-box; font: inherit; font-size: 1.05rem; padding: 0.8rem 1rem 0.8rem 2.7rem;
+      border: 0; border-radius: var(--brand-radius-control); color: var(--brand-text); background: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .search-box input:focus { outline: 3px solid var(--brand-accent); outline-offset: 1px; }
+    .search-box calcite-icon { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--gray-text); }
+    .hero .stats { margin-top: 0.8rem; font-size: 0.82rem; opacity: 0.9; }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 1.25rem 1.5rem 2rem; }
+    .layout { display: grid; grid-template-columns: 240px 1fr; gap: 1.5rem; align-items: start; }
+
+    .facets { position: sticky; top: 1rem; }
+    .facet { background: var(--brand-surface); border-radius: var(--brand-radius); box-shadow: var(--brand-shadow-sm); padding: 0.8rem 0.9rem; margin-bottom: 0.9rem; }
+    .facet h3 { margin: 0 0 0.5rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gray-text); }
+    .facet label { display: flex; align-items: center; gap: 0.45rem; font-size: 0.86rem; padding: 0.18rem 0; cursor: pointer; }
+    .facet label .n { margin-left: auto; color: var(--gray-text); font-size: 0.78rem; }
+    .facet label.zero { opacity: 0.45; }
+    .facet input { accent-color: var(--brand-primary); margin: 0; }
+    .facet .scroll { max-height: 240px; overflow-y: auto; }
+    .clear-link { background: none; border: 0; padding: 0; font: inherit; font-size: 0.82rem; color: var(--brand-primary-text); cursor: pointer; text-decoration: underline; }
+
+    .result-bar { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; font-size: 0.88rem; color: var(--gray-text); flex-wrap: wrap; }
+    .result-bar select { font: inherit; font-size: 0.85rem; padding: 0.25rem 0.4rem; border: 1px solid var(--brand-border); border-radius: var(--brand-radius-control); margin-left: auto; background: var(--brand-surface); color: var(--brand-text); }
+
+    .card { display: block; text-decoration: none; color: inherit; background: var(--brand-surface); border-radius: var(--brand-radius); box-shadow: var(--brand-shadow-sm); padding: 0.9rem 1.1rem; margin-bottom: 0.7rem; border-left: 4px solid transparent; }
+    .card:hover, .card:focus-visible { border-left-color: var(--brand-primary); box-shadow: var(--brand-shadow); outline: none; }
+    .card h2 { margin: 0; font-size: 1.02rem; font-weight: 600; color: var(--brand-primary-text); }
+    .card .in { font-size: 0.8rem; color: var(--gray-text); margin-top: 0.1rem; }
+    .card p { margin: 0.45rem 0 0.5rem; font-size: 0.86rem; line-height: 1.45; }
+    .card p.empty { color: var(--gray-text); font-style: italic; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; font-size: 0.78rem; color: var(--gray-text); align-items: center; }
+    .badge { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 0.1rem 0.5rem; border-radius: var(--brand-radius-pill); background: var(--brand-primary-light); color: var(--brand-primary-text); }
+    .badge.table { background: var(--brand-accent-light); color: var(--brand-accent-text); }
+    .badge.imagery, .badge.file, .badge.service { background: var(--gray-bg); color: var(--brand-text); }
+    mark { background: #fff1c2; color: inherit; padding: 0 1px; }
+    .more-btn { display: block; margin: 0.5rem auto 0; }
+    .empty-state { text-align: center; padding: 2.5rem 1rem; color: var(--gray-text); }
+
+    /* Detail page */
+    .crumb { font-size: 0.85rem; margin-bottom: 0.75rem; }
+    .detail-head h2 { font-size: 1.6rem; margin: 0.2rem 0 0.3rem; }
+    .detail-head .in { color: var(--gray-text); font-size: 0.9rem; }
+    .detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1.25rem; margin-top: 1rem; align-items: start; }
+    .panel { background: var(--brand-surface); border-radius: var(--brand-radius); box-shadow: var(--brand-shadow-sm); padding: 1.1rem; margin-bottom: 1rem; }
+    .panel h3 { margin: 0 0 0.6rem; font-size: 1rem; font-weight: 600; }
+    .desc { white-space: pre-line; font-size: 0.92rem; line-height: 1.55; }
+    .notice-missing { background: var(--status-warning-light); color: var(--status-warning-text); border-radius: var(--brand-radius-control); padding: 0.6rem 0.8rem; font-size: 0.85rem; line-height: 1.45; }
+    .dl-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .dl-note { font-size: 0.78rem; color: var(--gray-text); margin-top: 0.6rem; line-height: 1.4; }
+    #preview-map { height: 340px; border-radius: var(--brand-radius); overflow: hidden; background: var(--gray-bg); }
+    dl.kv { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 0.8rem; margin: 0; font-size: 0.85rem; }
+    dl.kv dt { color: var(--gray-text); }
+    dl.kv dd { margin: 0; word-break: break-word; }
+    .api-url { display: flex; gap: 0.4rem; align-items: center; margin-bottom: 0.5rem; }
+    .api-url code { flex: 1; font-size: 0.75rem; background: var(--gray-bg); padding: 0.35rem 0.5rem; border-radius: 4px; overflow-x: auto; white-space: nowrap; }
+    .api-label { font-size: 0.78rem; color: var(--gray-text); margin-bottom: 0.15rem; }
+    table.fields, table.rows { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    table.fields th, table.fields td, table.rows th, table.rows td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--brand-border); vertical-align: top; }
+    table.fields th, table.rows th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gray-text); }
+    table.fields td:first-child { font-family: Consolas, monospace; font-size: 0.78rem; }
+    .rows-wrap { overflow-x: auto; }
+    .siblings a { display: block; font-size: 0.85rem; padding: 0.25rem 0; text-decoration: none; }
+    .siblings a:hover { text-decoration: underline; }
+    .siblings .k { color: var(--gray-text); font-size: 0.74rem; }
+
+    .app-footer { padding: 1rem 1.5rem 1.5rem; font-size: 0.78rem; color: var(--gray-text); max-width: 1180px; margin: 0 auto; }
+
+    @media (max-width: 860px) {
+      .layout, .detail-grid { grid-template-columns: 1fr; }
+      .facets { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+      .facet { margin-bottom: 0; }
+    }
+    @media (max-width: 480px) {
+      .app-header { flex-wrap: wrap; }
+      .hero, .wrap { padding-left: 1rem; padding-right: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <a href="https://www.trpa.gov" title="Tahoe Regional Planning Agency">
+      <img class="logo" src="../../assets/TRPALogo_WHITE.png" alt="Tahoe Regional Planning Agency logo" />
+    </a>
+    <div>
+      <div class="subtitle">Tahoe Regional Planning Agency</div>
+      <h1><a href="#/">Tahoe Open Data</a></h1>
+    </div>
+    <span class="beta-chip">BETA</span>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <p>Every layer and table TRPA publishes as open data, searchable one by one. Download CSV, shapefile, GeoJSON, or KML, or connect to the live service.</p>
+      <div class="search-box">
+        <calcite-icon icon="search" scale="m"></calcite-icon>
+        <input id="q" type="search" autocomplete="off" placeholder="Search layers, tables, and fields, for example parcels, secchi, or APN" aria-label="Search the catalog" />
+      </div>
+      <div class="stats" id="stats">Loading the catalog...</div>
+    </div>
+  </section>
+
+  <main class="wrap" id="main"></main>
+
+  <footer class="app-footer">
+    Tahoe Regional Planning Agency &middot; <a href="https://www.trpa.gov">trpa.gov</a> &middot;
+    <a href="../../">TRPA Tools</a> &middot; <a href="open-data-dcat.json">DCAT-US feed</a> &middot;
+    <span id="generated"></span>
+  </footer>
+
+  <script>
+    // ── App config ──
+    const APP = {
+      catalogUrl: 'open-data-catalog.json',
+      pageSize: 30,
+      sdkUrl: 'https://js.arcgis.com/4.31/',
+      sdkCss: 'https://js.arcgis.com/4.31/esri/themes/light/main.css',
+      previewRows: 10,
+    };
+    const KIND_LABEL = { layer: 'Map layer', table: 'Table', imagery: 'Imagery', file: 'File download', service: 'Service' };
+    const FORMAT_LABEL = { csv: 'CSV', shapefile: 'Shapefile', geojson: 'GeoJSON', kml: 'KML' };
+    const GEOM_LABEL = { Polygon: 'Polygons', Polyline: 'Lines', Point: 'Points', Multipoint: 'Points' };
+
+    let CATALOG = [], BY_ID = new Map(), INDEX = null;
+    const state = { q: '', category: new Set(), kind: new Set(), collection: new Set(), sort: 'relevance', shown: APP.pageSize };
+
+    const $ = (s, el = document) => el.querySelector(s);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fmtNum = n => n == null ? '' : n.toLocaleString('en-US');
+    const fmtDate = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+
+    function highlight(text, terms) {
+      let out = esc(text);
+      if (!terms.length) return out;
+      const re = new RegExp('(' + terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+      return out.replace(re, '<mark>$1</mark>');
+    }
+    function snippet(e, len = 220) {
+      const d = e.description || '';
+      return d.length > len ? d.slice(0, len).replace(/\s+\S*$/, '') + '...' : d;
+    }
+
+    // ── Search ──
+    function buildIndex() {
+      INDEX = new MiniSearch({
+        idField: 'id',
+        fields: ['title', 'collectionTitle', 'description', 'tags', 'fieldNames', 'theme'],
+        storeFields: [],
+        searchOptions: { boost: { title: 4, collectionTitle: 1.5, fieldNames: 1.2, tags: 1.5 }, prefix: true, fuzzy: 0.15, combineWith: 'AND' },
+      });
+      INDEX.addAll(CATALOG.map(e => ({
+        id: e.id, title: e.title, collectionTitle: e.collection.title, description: e.description,
+        tags: e.tags.join(' '), theme: e.theme,
+        fieldNames: e.fields.map(f => f[0] + ' ' + f[1]).join(' '),
+      })));
+    }
+
+    function results() {
+      let list, scores = new Map();
+      const q = state.q.trim();
+      if (q) {
+        let hits = INDEX.search(q);
+        if (!hits.length) hits = INDEX.search(q, { combineWith: 'OR' });
+        hits.forEach(h => scores.set(h.id, h.score));
+        list = hits.map(h => BY_ID.get(h.id));
+      } else {
+        list = CATALOG.slice();
+      }
+      const pass = (e, skip) =>
+        (skip === 'category' || !state.category.size || state.category.has(e.category)) &&
+        (skip === 'kind' || !state.kind.size || state.kind.has(e.kind)) &&
+        (skip === 'collection' || !state.collection.size || state.collection.has(e.collection.id));
+      const filtered = list.filter(e => pass(e));
+      const sorters = {
+        relevance: q ? null : (a, b) => a.title.localeCompare(b.title),
+        az: (a, b) => a.title.localeCompare(b.title),
+        updated: (a, b) => (b.modified || '').localeCompare(a.modified || ''),
+        records: (a, b) => (b.count || 0) - (a.count || 0),
+      };
+      if (sorters[state.sort]) filtered.sort(sorters[state.sort]);
+      // Facet counts ignore their own selection so options stay visible.
+      const counts = { category: new Map(), kind: new Map(), collection: new Map() };
+      for (const e of list) {
+        if (pass(e, 'category')) counts.category.set(e.category, (counts.category.get(e.category) || 0) + 1);
+        if (pass(e, 'kind')) counts.kind.set(e.kind, (counts.kind.get(e.kind) || 0) + 1);
+        if (pass(e, 'collection')) counts.collection.set(e.collection.id, (counts.collection.get(e.collection.id) || 0) + 1);
+      }
+      return { filtered, counts, terms: q ? q.toLowerCase().split(/\s+/).filter(t => t.length > 1) : [] };
+    }
+
+    // ── List view ──
+    function facetHtml(key, title, options, counts) {
+      return `<div class="facet"><h3>${title}</h3><div class="${options.length > 8 ? 'scroll' : ''}">` +
+        options.map(([val, label]) => {
+          const n = counts.get(val) || 0, on = state[key].has(val);
+          return `<label class="${n || on ? '' : 'zero'}"><input type="checkbox" data-facet="${key}" value="${esc(val)}" ${on ? 'checked' : ''}/>${esc(label)}<span class="n">${n}</span></label>`;
+        }).join('') + `</div></div>`;
+    }
+
+    function renderList() {
+      document.title = 'Tahoe Open Data - TRPA';
+      const { filtered, counts, terms } = results();
+      const cats = [...new Set(CATALOG.map(e => e.category))].sort().map(c => [c, c]);
+      const kinds = Object.keys(KIND_LABEL).filter(k => CATALOG.some(e => e.kind === k)).map(k => [k, KIND_LABEL[k]]);
+      const cols = [...new Map(CATALOG.map(e => [e.collection.id, e.collection.title]))].sort((a, b) => a[1].localeCompare(b[1]));
+      const anyFilter = state.category.size || state.kind.size || state.collection.size;
+
+      const cards = filtered.slice(0, state.shown).map(e => {
+        const kindBadge = `<span class="badge ${e.kind}">${KIND_LABEL[e.kind]}</span>`;
+        const geom = e.geometry ? `<span>${GEOM_LABEL[e.geometry] || e.geometry}</span>` : '';
+        const count = e.count != null ? `<span>${fmtNum(e.count)} records</span>` : '';
+        const upd = e.modified ? `<span>Updated ${fmtDate(e.modified)}</span>` : '';
+        const sameAsCollection = e.kind === 'imagery' || e.kind === 'file' || e.kind === 'service';
+        const desc = e.description
+          ? `<p>${highlight(snippet(e), terms)}</p>`
+          : `<p class="empty">No layer description yet.</p>`;
+        return `<a class="card" href="#/d/${e.id}">
+          <h2>${highlight(e.title, terms)}</h2>
+          ${sameAsCollection ? '' : `<div class="in">in ${highlight(e.collection.title, terms)}</div>`}
+          ${desc}
+          <div class="meta">${kindBadge}${geom}${count}${upd}<span>${esc(e.theme)}</span></div>
+        </a>`;
+      }).join('');
+
+      $('#main').innerHTML = `<div class="layout">
+        <aside class="facets" aria-label="Filters">
+          ${facetHtml('category', 'Category', cats, counts.category)}
+          ${facetHtml('kind', 'Type', kinds, counts.kind)}
+          ${facetHtml('collection', 'Collection', cols, counts.collection)}
+          ${anyFilter ? '<button class="clear-link" id="clear">Clear filters</button>' : ''}
+        </aside>
+        <section aria-live="polite">
+          <div class="result-bar">
+            <span><strong>${filtered.length}</strong> of ${CATALOG.length} datasets</span>
+            <select id="sort" aria-label="Sort results">
+              <option value="relevance">${state.q ? 'Best match' : 'A to Z'}</option>
+              <option value="updated">Recently updated</option>
+              <option value="records">Most records</option>
+              <option value="az">A to Z</option>
+            </select>
+          </div>
+          ${cards || `<div class="empty-state">Nothing matches that search. Try fewer words or clear the filters.</div>`}
+          ${filtered.length > state.shown ? `<calcite-button class="more-btn" id="more" appearance="outline">Show ${Math.min(APP.pageSize, filtered.length - state.shown)} more</calcite-button>` : ''}
+        </section>
+      </div>`;
+      $('#sort').value = state.sort;
+      $('#sort').addEventListener('change', ev => { state.sort = ev.target.value; renderList(); });
+      $('#main').querySelectorAll('input[data-facet]').forEach(cb => cb.addEventListener('change', () => {
+        const set = state[cb.dataset.facet];
+        cb.checked ? set.add(cb.value) : set.delete(cb.value);
+        state.shown = APP.pageSize; renderList();
+      }));
+      $('#clear')?.addEventListener('click', () => { state.category.clear(); state.kind.clear(); state.collection.clear(); renderList(); });
+      $('#more')?.addEventListener('click', () => { state.shown += APP.pageSize; renderList(); });
+    }
+
+    // ── Detail view ──
+    function geojsonUrl(e) {
+      return `${e.url}/query?` + new URLSearchParams({ where: '1=1', outFields: '*', outSR: '4326', f: 'geojson' });
+    }
+    function copyRow(label, url) {
+      return `<div class="api-label">${label}</div><div class="api-url"><code>${esc(url)}</code>
+        <calcite-button scale="s" appearance="transparent" icon-start="copy" data-copy="${esc(url)}" label="Copy ${label}"></calcite-button></div>`;
+    }
+
+    function renderDetail(id) {
+      const e = BY_ID.get(id);
+      if (!e) { $('#main').innerHTML = `<div class="empty-state">That dataset is not in the catalog. <a href="#/">Back to search</a></div>`; return; }
+      document.title = `${e.title} - Tahoe Open Data`;
+      const queryable = e.kind === 'layer' || e.kind === 'table';
+      const siblings = CATALOG.filter(s => s.collection.id === e.collection.id && s.id !== e.id);
+
+      const description = e.description
+        ? `<div class="desc">${esc(e.description)}</div>`
+        : `<div class="notice-missing">This ${e.kind === 'table' ? 'table' : 'layer'} has no description in its map service yet.
+           ${e.collectionSummary ? `It is part of <strong>${esc(e.collection.title)}</strong>: ${esc(e.collectionSummary)}` : ''}</div>`;
+
+      const downloads = Object.keys(e.downloads).length
+        ? `<div class="dl-row">${Object.entries(e.downloads).map(([f, url]) =>
+            `<calcite-button href="${esc(url)}" icon-start="download" ${f === 'csv' ? '' : 'appearance="outline"'}>${FORMAT_LABEL[f] || f}</calcite-button>`).join('')}</div>
+           <div class="dl-note">Files are generated by the ArcGIS Hub download service from the live layer. Large layers can take a minute the first time.</div>`
+        : e.kind === 'file'
+          ? `<calcite-button href="${esc(e.url)}" target="_blank" icon-start="launch">Open the file</calcite-button><div class="dl-note">${esc(e.note || '')}</div>`
+          : `<div class="dl-note">${esc(e.note || 'No file downloads for this service.')}</div>`;
+
+      const api = queryable
+        ? copyRow('REST endpoint', e.url) + copyRow('GeoJSON query (first ' + '2,000 records per request)', geojsonUrl(e))
+        : e.kind !== 'file' ? copyRow('Service URL', e.url) : '';
+
+      const kv = [
+        ['Type', KIND_LABEL[e.kind] + (e.geometry ? ` (${GEOM_LABEL[e.geometry] || e.geometry})` : '')],
+        ['Records', fmtNum(e.count)],
+        ['Updated', fmtDate(e.modified)],
+        ['Theme', e.theme],
+        ['Collection', e.collection.title],
+        ['Credits', e.credits || e.copyright],
+        ['Tags', e.tags.join(', ')],
+      ].filter(([, v]) => v);
+
+      const fields = e.fields.length ? `<div class="panel"><h3>Fields (${e.fields.length})</h3><div class="rows-wrap"><table class="fields">
+          <thead><tr><th>Name</th><th>Alias</th><th>Type</th></tr></thead>
+          <tbody>${e.fields.map(([n, a, t]) => `<tr><td>${esc(n)}</td><td>${a !== n ? esc(a) : ''}</td><td>${esc(t)}</td></tr>`).join('')}</tbody>
+        </table></div></div>` : '';
+
+      $('#main').innerHTML = `
+        <div class="crumb"><a href="#/">Tahoe Open Data</a> &rsaquo; ${esc(e.collection.title)}</div>
+        <div class="detail-head">
+          <span class="badge ${e.kind}">${KIND_LABEL[e.kind]}</span>
+          <h2>${esc(e.title)}</h2>
+          ${e.kind === 'layer' || e.kind === 'table' ? `<div class="in">Part of ${esc(e.collection.title)}</div>` : ''}
+        </div>
+        <div class="detail-grid">
+          <div>
+            <div class="panel"><h3>About</h3>${description}</div>
+            ${e.kind === 'layer' ? `<div class="panel"><h3>Preview</h3><div id="preview-map"></div></div>` : ''}
+            ${e.kind === 'table' ? `<div class="panel"><h3>First ${APP.previewRows} rows</h3><div class="rows-wrap" id="preview-rows">Loading...</div></div>` : ''}
+            ${fields}
+          </div>
+          <div>
+            <div class="panel"><h3>Download</h3>${downloads}</div>
+            ${api ? `<div class="panel"><h3>Connect</h3>${api}</div>` : ''}
+            <div class="panel"><h3>Details</h3><dl class="kv">${kv.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+              <div class="dl-note"><a href="${esc(e.item)}" target="_blank" rel="noopener">ArcGIS Online item</a>${e.license ? ` &middot; ${esc(e.license)}` : ''}</div></div>
+            ${siblings.length ? `<div class="panel siblings"><h3>More in ${esc(e.collection.title)} (${siblings.length})</h3>
+              ${siblings.slice(0, 25).map(s => `<a href="#/d/${s.id}">${esc(s.title)} <span class="k">${KIND_LABEL[s.kind]}</span></a>`).join('')}
+              ${siblings.length > 25 ? `<a href="#/" data-collection="${e.collection.id}">See all ${siblings.length + 1}</a>` : ''}</div>` : ''}
+          </div>
+        </div>`;
+
+      $('#main').querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(b.dataset.copy); b.setAttribute('icon-start', 'check'); setTimeout(() => b.setAttribute('icon-start', 'copy'), 1500); } catch (_) {}
+      }));
+      $('#main').querySelector('[data-collection]')?.addEventListener('click', ev => {
+        state.collection = new Set([ev.currentTarget.dataset.collection]); state.q = ''; $('#q').value = '';
+      });
+      setJsonLd(e);
+      if (e.kind === 'layer') previewMap(e);
+      if (e.kind === 'table') previewRows(e);
+      window.scrollTo(0, 0);
+    }
+
+    // schema.org Dataset markup for search engines, one per detail view.
+    function setJsonLd(e) {
+      document.getElementById('jsonld')?.remove();
+      const s = document.createElement('script');
+      s.type = 'application/ld+json'; s.id = 'jsonld';
+      s.textContent = JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'Dataset',
+        name: e.title, description: e.description || e.collectionSummary || e.title,
+        url: location.href, keywords: e.tags, dateModified: e.modified || undefined,
+        creator: { '@type': 'Organization', name: 'Tahoe Regional Planning Agency', url: 'https://www.trpa.gov' },
+        isPartOf: e.collection.title,
+        spatialCoverage: e.extent ? { '@type': 'Place', geo: { '@type': 'GeoShape', box: `${e.extent[1]} ${e.extent[0]} ${e.extent[3]} ${e.extent[2]}` } } : undefined,
+        distribution: Object.entries(e.downloads).map(([f, url]) => ({ '@type': 'DataDownload', encodingFormat: FORMAT_LABEL[f], contentUrl: url })),
+      });
+      document.head.appendChild(s);
+    }
+
+    // ── Previews ──
+    let sdkPromise = null;
+    function loadSdk() {
+      if (!sdkPromise) sdkPromise = new Promise((resolve, reject) => {
+        const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = APP.sdkCss; document.head.appendChild(css);
+        const s = document.createElement('script'); s.src = APP.sdkUrl; s.onload = resolve; s.onerror = reject; document.head.appendChild(s);
+      });
+      return sdkPromise;
+    }
+    async function previewMap(e) {
+      try { await loadSdk(); } catch (_) { $('#preview-map').textContent = 'Map preview unavailable.'; return; }
+      require(['esri/Map', 'esri/views/MapView', 'esri/layers/FeatureLayer', 'esri/layers/MapImageLayer', 'esri/geometry/Extent'], (Map, MapView, FeatureLayer, MapImageLayer, Extent) => {
+        const el = $('#preview-map'); if (!el) return;
+        // Many maps.trpa.org MapServer layers hide the Shape field, so a client-side
+        // FeatureLayer gets no geometry. Let the server draw MapServer sublayers.
+        const m = e.url.match(/^(.*\/MapServer)\/(\d+)$/);
+        const layer = m
+          ? new MapImageLayer({ url: m[1], sublayers: [{ id: +m[2], visible: true, minScale: 0, maxScale: 0 }] })
+          : new FeatureLayer({ url: e.url, outFields: ['*'], popupTemplate: { title: e.title, content: [{ type: 'fields' }] } });
+        const view = new MapView({ container: el, map: new Map({ basemap: 'gray-vector', layers: [layer] }), center: [-120.04, 39.09], zoom: 9, constraints: { snapToZoom: false } });
+        layer.load().catch(err => console.warn('Preview layer failed to load', err));
+        if (e.extent) view.when(() => view.goTo(new Extent({ xmin: e.extent[0], ymin: e.extent[1], xmax: e.extent[2], ymax: e.extent[3], spatialReference: { wkid: 4326 } }).expand(1.1)).catch(err => console.warn('goTo failed', err)));
+      });
+    }
+    async function previewRows(e) {
+      const el = $('#preview-rows');
+      try {
+        const p = new URLSearchParams({ where: '1=1', outFields: '*', returnGeometry: 'false', resultRecordCount: APP.previewRows, f: 'json' });
+        const json = await (await fetch(`${e.url}/query?${p}`)).json();
+        const rows = (json.features || []).map(f => f.attributes);
+        if (!rows.length) { el.textContent = 'No rows returned.'; return; }
+        const cols = Object.keys(rows[0]);
+        el.innerHTML = `<table class="rows"><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead>
+          <tbody>${rows.map(r => `<tr>${cols.map(c => `<td>${esc(r[c])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+      } catch (_) { el.textContent = 'Preview unavailable from this network. Downloads still work.'; }
+    }
+
+    // ── Routing ──
+    function route() {
+      const m = location.hash.match(/^#\/d\/([\w]+)/);
+      $('#hero').hidden = !!m;
+      m ? renderDetail(m[1]) : renderList();
+    }
+
+    let qTimer;
+    $('#q').addEventListener('input', ev => {
+      clearTimeout(qTimer);
+      qTimer = setTimeout(() => {
+        state.q = ev.target.value; state.shown = APP.pageSize;
+        state.sort = 'relevance';
+        if (location.hash.startsWith('#/d/')) location.hash = '#/'; else renderList();
+      }, 120);
+    });
+    window.addEventListener('hashchange', route);
+
+    (async () => {
+      try {
+        const data = await (await fetch(APP.catalogUrl)).json();
+        CATALOG = data.entries;
+        CATALOG.forEach(e => BY_ID.set(e.id, e));
+        buildIndex();
+        const collections = new Set(CATALOG.map(e => e.collection.id)).size;
+        $('#stats').textContent = `${CATALOG.length} datasets from ${collections} collections in the TRPA Open Data group.`;
+        $('#generated').textContent = 'Catalog built ' + new Date(data.generated).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        route();
+      } catch (err) {
+        $('#stats').textContent = 'The catalog did not load.';
+        console.error(err);
+      }
+    })();
+  </script>
+</body>
+</html>

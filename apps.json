@@ -423,15 +423,14 @@
       "id": "publicnotice",
       "title": "Public Notice List",
       "category": "permitting",
-      "url": "qa/permitting/public-notice.html",
+      "url": "permitting/public-notice.html",
       "thumbnail": "assets/thumbs/public-notice.svg",
       "description": "Build the owner mailing list for a public notice. Pick the subject parcels, set a notice distance, review who is inside it, and export a CSV, Avery mailing labels, and a map of the notice area.",
       "tags": [
         "Permitting",
         "Parcels",
         "Mailing Labels"
-      ],
-      "beta": true
+      ]
     },
     {
       "id": "eiplocator",
@@ -530,6 +529,18 @@
       "tags": [
         "Open Data",
         "Inventory"
+      ],
+      "beta": true
+    },
+    {
+      "id": "opendatacatalog",
+      "title": "Tahoe Open Data Catalog",
+      "category": "data",
+      "url": "qa/data/open-data.html",
+      "description": "Proof of concept for a tahoeopendata.org replacement: every layer and table in the Open Data group is its own searchable dataset with downloads, fields, and API links. Rebuilt weekly from ArcGIS Online.",
+      "tags": [
+        "Open Data",
+        "Search"
       ],
       "beta": true
     },

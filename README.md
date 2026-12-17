@@ -31,7 +31,7 @@ tools/
 └── docs/               # Planning documents
 ```
 
-Each category folder has an `index.html` landing page that lists only its apps. Apps built here live inside their category, as a single file (`qa/permitting/public-notice.html`) or a subfolder for multi-file apps (`planning/localplans/` to `tools.trpa.gov/planning/localplans/`). There is no top-level `tools/` folder; on tools.trpa.gov that path would read twice.
+Each category folder has an `index.html` landing page that lists only its apps. Apps built here live inside their category, as a single file (`permitting/public-notice.html`) or a subfolder for multi-file apps (`planning/localplans/` to `tools.trpa.gov/planning/localplans/`). There is no top-level `tools/` folder; on tools.trpa.gov that path would read twice.
 
 ## Production and QA
 
