@@ -69,7 +69,9 @@
     });
   }
 
-  fetch(base + 'apps.json')
+  // no-cache revalidates with the server on every load (a 304 when unchanged), so
+  // registry edits show at once instead of after GitHub Pages' 10-minute max-age
+  fetch(base + 'apps.json', { cache: 'no-cache' })
     .then(r => r.json())
     .then(data => {
       const target = document.getElementById('gallery');
