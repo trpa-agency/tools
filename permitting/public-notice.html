@@ -48,7 +48,7 @@
     .htitle { display: flex; flex-direction: column; line-height: 1.15; }
     .hagency { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--trpa-blue); }
     .hname { font-size: 0.98rem; font-weight: 700; color: var(--trpa-navy); }
-    .hdr-back { font-size: 0.72rem; font-weight: 600; color: var(--gray-muted); text-decoration: none;
+    .hdr-back { font-size: 0.72rem; font-weight: 600; color: var(--gray-text); text-decoration: none;
       border-left: 1px solid var(--gray-border); padding-left: 0.7rem; white-space: nowrap; }
     .hdr-back:hover { color: var(--trpa-blue); }
     .hdr-links { display: flex; align-items: center; gap: 0.2rem; }
@@ -89,7 +89,7 @@
       font-family: var(--font); font-size: 0.8rem; color: var(--trpa-navy); background: #fff;
       border: 1.5px solid var(--gray-border); border-radius: 7px; padding: 0.3rem 0.5rem; width: 100%;
     }
-    select:focus, input:focus { outline: none; border-color: var(--trpa-blue); }
+    select:focus, input:focus { border-color: var(--trpa-blue); }
     .seg { display: flex; border-radius: 7px; overflow: hidden; border: 1px solid var(--gray-border); }
     .seg button { flex: 1; border: none; background: #fff; cursor: pointer; font-family: var(--font);
       font-size: 0.74rem; font-weight: 600; color: var(--gray-text); padding: 0.35rem 0.4rem; transition: all 120ms; }
@@ -141,7 +141,7 @@
     .drawer-head .spacer { flex: 1; }
     #drawerTools { display: flex; align-items: center; gap: 0.4rem; }
     #quickFilter { width: 180px; font-family: var(--font); font-size: 0.76rem; border: 1.5px solid var(--gray-border); border-radius: 7px; padding: 0.22rem 0.5rem; }
-    #quickFilter:focus { outline: none; border-color: var(--trpa-blue); }
+    #quickFilter:focus { border-color: var(--trpa-blue); }
     .d-btn { border: none; background: transparent; cursor: pointer; color: var(--gray-text); padding: 0.15rem 0.3rem; border-radius: 5px; line-height: 0; }
     .d-btn:hover { color: var(--trpa-blue); background: var(--gray-bg); }
     #gridWrap { flex: 1 1 auto; min-height: 0; }
@@ -207,7 +207,7 @@
       <a href="index.html" class="hdr-back">&larr; Permitting</a>
       <div class="htitle">
         <span class="hagency">Tahoe Regional Planning Agency</span>
-        <span class="hname">Public Notice List</span>
+        <h1 class="hname">Public Notice List</h1>
       </div>
     </div>
     <div class="hdr-links">
@@ -230,7 +230,7 @@
     </div>
   </header>
 
-  <div id="appBody">
+  <div id="appBody" role="main">
     <aside id="sidePanel" aria-label="Notice list controls">
     <div id="panelScroll">
       <div class="staff-note" id="staffNote" hidden>
@@ -278,7 +278,7 @@
           </select>
         </div>
         <label class="toggle">
-          <calcite-switch id="includeSubject" checked scale="s"></calcite-switch>
+          <calcite-switch label="Include the subject parcels" id="includeSubject" checked scale="s"></calcite-switch>
           <span>Include the subject parcels <span class="t-help">(off if the applicant is noticed separately)</span></span>
         </label>
         <calcite-button id="findBtn" icon-start="search" appearance="solid" kind="brand" scale="m" width="full" disabled>Find parcels</calcite-button>
@@ -289,11 +289,11 @@
         <p class="sec-help">The table under the map lists each parcel. Untick <em>Include</em> to drop one, or turn
           on the orange arrow on the map to add and remove parcels by clicking them. Click a row to see it on the map.</p>
         <label class="toggle">
-          <calcite-switch id="dedupeSwitch" checked scale="s"></calcite-switch>
+          <calcite-switch label="One label per mailing address" id="dedupeSwitch" checked scale="s"></calcite-switch>
           <span>One label per mailing address <span class="t-help">(owners of several parcels get one envelope)</span></span>
         </label>
         <label class="toggle">
-          <calcite-switch id="occupantSwitch" scale="s"></calcite-switch>
+          <calcite-switch label="Also notice occupants at the property address" id="occupantSwitch" scale="s"></calcite-switch>
           <span>Also notice occupants at the property address <span class="t-help">(adds a “Current Resident” label for
             each parcel whose owner mails elsewhere)</span></span>
         </label>

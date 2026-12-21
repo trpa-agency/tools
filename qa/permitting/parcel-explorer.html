@@ -176,14 +176,14 @@
     .dr-count { font-size: 0.72rem; color: var(--gray-text); }
     .dr-spacer { flex: 1 1 auto; }
     .dr-head input { font-family: var(--font); font-size: 0.78rem; border: 1.5px solid var(--gray-border); border-radius: 6px; padding: 0.25rem 0.5rem; width: 170px; }
-    .dr-head input:focus { outline: none; border-color: var(--trpa-blue); }
+    .dr-head input:focus { border-color: var(--trpa-blue); }
     .dr-head calcite-label { --calcite-label-margin-bottom: 0; font-size: 0.74rem; }
     #grid { flex: 1 1 auto; min-height: 0; }
 
     /* About dialog */
     .about p, .about li { font-size: 0.86rem; line-height: 1.55; }
     .about ul { padding-left: 1.2rem; }
-    .about h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-text); margin: 0.9rem 0 0.3rem; }
+    .about h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-text); margin: 0.9rem 0 0.3rem; }
 
     @media (max-width: 860px) {
       #appBody { flex-direction: column; }
@@ -207,7 +207,7 @@
       <a href="index.html" class="hdr-back">&larr; Permitting</a>
       <div class="htitle">
         <span class="hagency">Tahoe Regional Planning Agency</span>
-        <span class="hname">Parcel Change Explorer</span>
+        <h1 class="hname">Parcel Change Explorer</h1>
       </div>
     </div>
     <div class="hdr-links">
@@ -220,7 +220,7 @@
     </div>
   </header>
 
-  <div id="appBody">
+  <div id="appBody" role="main">
     <aside id="sidePanel" aria-label="Parcel history controls">
       <div class="search-wrap">
         <div class="search-box">
@@ -290,15 +290,15 @@
             <div class="sec-title">Compare two years</div>
             <div class="sec-help">Builds a parcel-by-parcel table of what changed between two snapshot years: units, floor area, zoning, plan, land use, and town center location. Filter to an area first for a faster run.</div>
             <div class="grid2">
-              <label class="field">From year <calcite-select id="cmpFrom" scale="s"></calcite-select></label>
-              <label class="field">To year <calcite-select id="cmpTo" scale="s"></calcite-select></label>
+              <label class="field">From year <calcite-select label="From year" id="cmpFrom" scale="s"></calcite-select></label>
+              <label class="field">To year <calcite-select label="To year" id="cmpTo" scale="s"></calcite-select></label>
             </div>
-            <label class="field">Jurisdiction <calcite-select id="cmpJuris" scale="s"></calcite-select></label>
+            <label class="field">Jurisdiction <calcite-select label="Jurisdiction" id="cmpJuris" scale="s"></calcite-select></label>
             <div class="grid2">
-              <label class="field">Regional land use <calcite-select id="cmpLu" scale="s"></calcite-select></label>
-              <label class="field">Town center location <calcite-select id="cmpLoc" scale="s"></calcite-select></label>
+              <label class="field">Regional land use <calcite-select label="Regional land use" id="cmpLu" scale="s"></calcite-select></label>
+              <label class="field">Town center location <calcite-select label="Town center location" id="cmpLoc" scale="s"></calcite-select></label>
             </div>
-            <calcite-label layout="inline" scale="s"><calcite-switch id="cmpBndy" scale="s"></calcite-switch> Within TRPA boundary only</calcite-label>
+            <calcite-label layout="inline" scale="s"><calcite-switch label="Within TRPA boundary only" id="cmpBndy" scale="s"></calcite-switch> Within TRPA boundary only</calcite-label>
             <calcite-button id="cmpRun" icon-start="play" width="full" scale="m">Run comparison</calcite-button>
             <div class="progress-wrap" id="cmpProgressWrap" hidden>
               <span id="cmpProgressText">Loading</span>
@@ -317,18 +317,18 @@
                 <calcite-button id="cmpTable" icon-start="table" scale="s">Open change table</calcite-button>
                 <calcite-button id="cmpCsv" icon-start="download" scale="s" appearance="outline">Download CSV</calcite-button>
               </div>
-              <calcite-label layout="inline" scale="s"><calcite-switch id="cmpHighlight" scale="s"></calcite-switch> Show only changed parcels on the map</calcite-label>
+              <calcite-label layout="inline" scale="s"><calcite-switch label="Show only changed parcels on the map" id="cmpHighlight" scale="s"></calcite-switch> Show only changed parcels on the map</calcite-label>
               <div class="note">Switches the map to the "to" year and hides parcels with no change. Retired parcels draw in brick outline from the "from" year.</div>
             </div>
             <div class="sec">
               <div class="sec-title">Net change by
-                <calcite-select id="cmpGroup" scale="s" style="width:auto; margin-left:0.3rem">
+                <calcite-select label="Net change by" id="cmpGroup" scale="s" style="width:auto; margin-left:0.3rem">
                   <calcite-option value="JURISDICTION" selected>jurisdiction</calcite-option>
                   <calcite-option value="LU_to">land use</calcite-option>
                   <calcite-option value="LOC_to">town center location</calcite-option>
                 </calcite-select>
               </div>
-              <calcite-select id="cmpMetric" scale="s">
+              <calcite-select label="Net change metric" id="cmpMetric" scale="s">
                 <calcite-option value="RU" selected>Residential units</calcite-option>
                 <calcite-option value="TAU">Tourist accommodation units</calcite-option>
                 <calcite-option value="CFA">Commercial floor area (sq ft)</calcite-option>
@@ -341,7 +341,7 @@
             <div class="sec-title">Download a year snapshot</div>
             <div class="sec-help">Every parcel record for one year, using the area filters above.</div>
             <div class="row">
-              <calcite-select id="snapYear" scale="s"></calcite-select>
+              <calcite-select label="Snapshot year" id="snapYear" scale="s"></calcite-select>
               <calcite-button id="snapCsv" icon-start="download" scale="s" appearance="outline">Download CSV</calcite-button>
             </div>
             <div class="progress-wrap" id="snapProgressWrap" hidden>
@@ -358,7 +358,7 @@
             <div class="sec-help">Sums of the annual parcel snapshots. Small year-to-year wobble reflects assessor roll updates and parcel splits and merges, not only construction.</div>
             <div class="grid2">
               <label class="field">Metric
-                <calcite-select id="trMetric" scale="s">
+                <calcite-select label="Metric" id="trMetric" scale="s">
                   <calcite-option value="RU" selected>Residential units</calcite-option>
                   <calcite-option value="TAU">Tourist accommodation units</calcite-option>
                   <calcite-option value="CFA">Commercial floor area (sq ft)</calcite-option>
@@ -366,7 +366,7 @@
                 </calcite-select>
               </label>
               <label class="field">Group by
-                <calcite-select id="trGroup" scale="s">
+                <calcite-select label="Group by" id="trGroup" scale="s">
                   <calcite-option value="" selected>Region total</calcite-option>
                   <calcite-option value="JURISDICTION">Jurisdiction</calcite-option>
                   <calcite-option value="REGIONAL_LANDUSE">Regional land use</calcite-option>
@@ -374,7 +374,7 @@
                 </calcite-select>
               </label>
             </div>
-            <label class="field">Jurisdiction <calcite-select id="trJuris" scale="s"></calcite-select></label>
+            <label class="field">Jurisdiction <calcite-select label="Jurisdiction" id="trJuris" scale="s"></calcite-select></label>
             <div class="kpis" id="trKpis"></div>
             <div class="chart tall" id="trChart"></div>
             <div class="note" id="trNote"></div>
@@ -393,7 +393,7 @@
           <span class="dr-title" id="drTitle">Table</span>
           <span class="dr-count" id="drCount"></span>
           <span class="dr-spacer"></span>
-          <calcite-label layout="inline" scale="s" id="drChangedWrap" hidden><calcite-switch id="drChanged" scale="s" checked></calcite-switch> Changed only</calcite-label>
+          <calcite-label layout="inline" scale="s" id="drChangedWrap" hidden><calcite-switch label="Changed only" id="drChanged" scale="s" checked></calcite-switch> Changed only</calcite-label>
           <input id="drFilter" type="text" placeholder="Filter rows" aria-label="Filter rows" />
           <calcite-button id="drCsv" icon-start="download" scale="s" appearance="outline">CSV</calcite-button>
           <calcite-button id="drClose" icon-start="x" scale="s" appearance="transparent" kind="neutral" label="Close table"></calcite-button>
@@ -406,9 +406,9 @@
   <!-- Year and theme control, moved into the map UI on load -->
   <div id="yearCard" class="map-card" hidden>
     <div class="yc-row"><span class="yc-label">Snapshot year</span><span class="yc-year" id="yearVal">2025</span></div>
-    <calcite-slider id="yearSlider" min="2012" max="2025" step="1" value="2025" snap ticks="1" scale="s" min-label="2012" max-label="2025"></calcite-slider>
+    <calcite-slider label="Snapshot year" id="yearSlider" min="2012" max="2025" step="1" value="2025" snap ticks="1" scale="s" min-label="2012" max-label="2025"></calcite-slider>
     <label class="field" style="margin-top:0.35rem">Color parcels by
-      <calcite-select id="themeSel" scale="s">
+      <calcite-select label="Color parcels by" id="themeSel" scale="s">
         <calcite-option value="landuse" selected>Regional land use</calcite-option>
         <calcite-option value="ru">Residential units</calcite-option>
         <calcite-option value="tau">Tourist accommodation units</calcite-option>
@@ -423,13 +423,13 @@
   <calcite-dialog id="aboutDialog" modal heading="About the Parcel Change Explorer" width-scale="m">
     <div class="about">
       <p>Each year TRPA snapshots every parcel in the Lake Tahoe Region with its development, zoning, and land use attributes. Stacked together, those snapshots let you follow one parcel, or thousands, across the years of the 2012 Regional Plan.</p>
-      <h3>Data</h3>
+      <h2>Data</h2>
       <ul>
         <li><a href="https://maps.trpa.org/server/rest/services/Cumulative_Accounting/MapServer/0" target="_blank" rel="noopener">Parcel Development History</a> (Cumulative Accounting service): one polygon per parcel per year, 2012 to present, with residential units, tourist accommodation units, commercial floor area, regional land use, plan and zoning, and town center location.</li>
         <li><a href="https://maps.trpa.org/server/rest/services/Cumulative_Accounting/MapServer/1" target="_blank" rel="noopener">Tahoe APN Genealogy</a>: splits, merges, and renumbering events that link old and new parcel numbers.</li>
         <li><a href="https://maps.trpa.org/server/rest/services/Parcels/FeatureServer/0" target="_blank" rel="noopener">Parcels</a>: the live parcel layer, used for address search and the current assessor record (assessed and taxable values, year built, ownership, existing land use).</li>
       </ul>
-      <h3>Notes</h3>
+      <h2>Notes</h2>
       <ul>
         <li>El Dorado County renumbered every parcel in 2018, adding a leading zero to the last segment (023-141-11 became 023-141-011). This tool joins the two formats so a South Shore parcel reads as one record.</li>
         <li>The history layer carries no assessed values, addresses, or year built for any year, so those come from the current Parcels layer only.</li>

@@ -209,7 +209,7 @@
     .field { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.7rem; font-weight: 600; color: var(--gray-text); }
     .field-help { font-size: 0.68rem; font-weight: 400; line-height: 1.4; color: var(--gray-text); }
     .field select, .field input[type="text"] { font-family: var(--brand-font); font-size: 0.82rem; color: var(--brand-text); background: #fff; border: 1.5px solid var(--gray-border); border-radius: var(--brand-radius-control); padding: 0.32rem 0.6rem; width: 100%; }
-    .field select:focus, .field input:focus { outline: none; border-color: var(--brand-primary); }
+    .field select:focus, .field input:focus { border-color: var(--brand-primary); }  /* the global :focus-visible outline still draws */
     .search-box { display: flex; align-items: center; gap: 0.5rem; background: var(--gray-bg); border: 1.5px solid var(--gray-border); border-radius: var(--brand-radius-control); padding: 0.3rem 0.7rem; }
     .search-box:focus-within { border-color: var(--brand-primary); background: #fff; }
     .search-box calcite-icon { color: var(--brand-primary-text); flex-shrink: 0; }
@@ -233,10 +233,10 @@
     .app-card:hover { box-shadow: var(--brand-shadow); transform: translateY(-2px); }
     .app-card .thumb { height: 110px; background: var(--brand-primary-light); border-bottom: 3px solid var(--brand-primary); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; color: var(--brand-dark); opacity: 0.9; }
     .app-card .body { padding: 0.8rem 0.95rem 0.6rem; flex: 1; }
-    .app-card h5 { font-size: 0.95rem; font-weight: 700; color: var(--brand-dark); margin: 0 0 0.25rem; }
+    section.ds .app-card h4, .app-card h4 { letter-spacing: normal; text-transform: none; font-size: 0.95rem; font-weight: 700; color: var(--brand-dark); margin: 0 0 0.25rem; }
     .app-card p { font-size: 0.78rem; color: var(--gray-text); line-height: 1.5; margin: 0; }
     .app-card .foot { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.5rem 0.95rem 0.65rem; font-size: 0.7rem; color: var(--gray-text); }
-    .beta-pill { display: inline-block; vertical-align: 2px; background: var(--brand-accent); color: #fff; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 999px; padding: 0.1rem 0.5rem; margin-left: 0.3rem; }
+    .beta-pill { display: inline-block; vertical-align: 2px; background: var(--brand-accent-text); color: #fff; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 999px; padding: 0.1rem 0.5rem; margin-left: 0.3rem; }
     .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
     .kpi { background: #fff; border: 1px solid var(--gray-border); border-radius: var(--brand-radius); padding: 0.55rem 0.7rem; border-top: 3px solid var(--brand-primary); }
     .kpi .v { font-size: 1.3rem; font-weight: 700; color: var(--brand-dark); line-height: 1.2; }
@@ -258,7 +258,7 @@
     #dsGrid { height: 300px; width: 100%; }
     #dsChart { width: 100%; height: 280px; }
     .chart-card { background: #fff; border: 1px solid var(--gray-border); border-radius: var(--brand-radius); padding: 0.9rem 1rem; }
-    .chart-card h5 { font-size: 0.9rem; font-weight: 700; margin: 0 0 0.3rem; color: var(--brand-dark); }
+    section.ds .chart-card h3, .chart-card h3 { font-size: 0.9rem; font-weight: 700; margin: 0 0 0.3rem; color: var(--brand-dark); }
     .chart-card .src { font-size: 0.7rem; color: var(--gray-text); margin-top: 0.3rem; }
 
     /* ── Pattern wireframes ── */
@@ -306,7 +306,7 @@
     .mon-card-head { background: #efefef; color: #3d3d3d; font-weight: 600; padding: 0.5rem 1rem; display: flex; align-items: center; gap: 0.6rem; }
     .mon-seg { margin-left: auto; display: inline-flex; border: 1px solid #789440; border-radius: 4px; overflow: hidden; }
     .mon-seg button { font: inherit; font-size: 0.75rem; font-weight: 400; border: 0; background: #fff; color: #333; padding: 0.15rem 0.6rem; cursor: pointer; }
-    .mon-seg button.active { background: #789440; color: #fff; }
+    .mon-seg button.active { background: #61783a; color: #fff; }  /* --lti-accent-dark: white is 4.9:1; the host green #789440 is 3.4 */
     .mon-cap { font-size: 0.8rem; color: #6a6a6a; margin: 0.35rem 1rem 0; max-width: none; }
     #monSpecTable { padding: 0.6rem 1rem 0; }
     .mon-type td { vertical-align: middle; font-family: 'Lexend Deca', sans-serif; }
@@ -479,7 +479,7 @@
       <div class="swatches" data-palette="trpa-primary"></div>
       <h4>Agency earth palette</h4>
       <div class="swatches" data-palette="trpa-earth"></div>
-      <div class="callout">Orange, earth, olive, and ice fail contrast as text on white. Use them as fills, borders, and chart marks. When orange must carry text, such as a Beta chip, use the text step <code>--brand-accent-text</code> (#B55A10) instead.</div>
+      <div class="callout">Orange, earth, olive, and ice fail contrast as text on white. Use them as fills, borders, and chart marks. When orange must carry text, such as a Beta chip, use the text step <code>--brand-accent-text</code> (#AF570F) instead, as the text color or as the fill behind white text.</div>
 
       <h3>Neutrals</h3>
       <p>Grays are tinted toward navy, never pure. The light background is the page color; white is the surface color for panels, cards, and controls.</p>
@@ -496,7 +496,7 @@
       </div>
 
       <h3>EIP palette</h3>
-      <p>Four Pantone colors from the EIP brand guide. EIP Blue measures 4.45 to 1 on white, just under AA for text, so text-sized blue uses <code>--eip-blue-text</code> (#0068A8); fills keep EIP Blue. The same rule gives orange its text step.</p>
+      <p>Four Pantone colors from the EIP brand guide. EIP Blue measures 4.45 to 1 on white, just under AA for text, so text-sized blue uses <code>--eip-blue-text</code> (#0068A8), and buttons and active fills that carry white text use <code>--brand-primary</code> (#0079BE, one step darker); data colors keep EIP Blue. The same rule gives orange its text step.</p>
       <div class="swatches" data-palette="eip"></div>
       <h3>Tahoe Living palette</h3>
       <p>Earth tones with warm neutrals. The page background is cream, not gray, and borders are sand-tinted. Only sage, forest, and pine pass as text on white.</p>
@@ -537,7 +537,7 @@
       <h3>Rules</h3>
       <ul>
         <li>Body text is brand dark (navy), never pure black.</li>
-        <li>Help text and labels are <code>--gray-text</code> (#6B7688). Lighter grays are decoration only.</li>
+        <li>Help text and labels are <code>--gray-text</code> (#626D7E): 4.5 to 1 or better on white, the gray page background, and the light blue wells. Lighter grays are decoration only.</li>
         <li>Uppercase is reserved for small labels: overlines, section titles, badges, column headers. Never uppercase a sentence.</li>
         <li>Sentence case for buttons, headings, and labels. Title Case only for proper names like Regional Plan.</li>
         <li>Numbers in data use tabular alignment where columns compare values; thousands get a comma, no needless decimals.</li>
@@ -602,7 +602,7 @@
       <h2><span class="num">07</span>Icons</h2>
       <p>Calcite UI Icons, 1px outline style, through <code>&lt;calcite-icon icon="name" scale="s"&gt;</code> or the <code>icon-start</code> attribute on buttons. These are the icons the tools use; click one to copy its name. Browse the full set at <a href="https://developers.arcgis.com/calcite-design-system/icons/" target="_blank" rel="noopener">Calcite icons</a>.</p>
       <div class="icon-grid" id="iconGrid"></div>
-      <h4>Pairings</h4>
+      <h3>Pairings</h3>
       <table class="ds">
         <tr><th>Action</th><th>Icon</th><th>Action</th><th>Icon</th></tr>
         <tr><td>Download CSV</td><td><code>file-csv</code></td><td>Open in new tab</td><td><code>launch</code></td></tr>
@@ -665,7 +665,7 @@
       <pre><code>&lt;calcite-button appearance="solid" kind="brand" scale="s" icon-start="print" width="full"&gt;Print labels&lt;/calcite-button&gt;
 &lt;calcite-button appearance="outline" kind="brand" scale="s" icon-start="file-csv"&gt;CSV&lt;/calcite-button&gt;
 &lt;calcite-button appearance="transparent" kind="neutral" scale="s" icon-start="x" label="Close table"&gt;&lt;/calcite-button&gt;</code></pre>
-      <h4>Brand the buttons with tokens, not CSS</h4>
+      <h3>Brand the buttons with tokens, not CSS</h3>
       <pre><code><span class="cmt">/* trpa-tokens.css already maps these; shown for tools that inline their tokens */</span>
 :root {
   --calcite-color-brand:       var(--brand-primary);
@@ -729,19 +729,19 @@
               <span class="field-help">Measured from the subject parcel boundary. Most TRPA notices use 300 feet.</span>
             </label>
             <label class="field">Jurisdiction
-              <calcite-select scale="s"><calcite-option value="all" selected>All jurisdictions</calcite-option><calcite-option>City of South Lake Tahoe</calcite-option><calcite-option>El Dorado County</calcite-option><calcite-option>Placer County</calcite-option><calcite-option>Washoe County</calcite-option><calcite-option>Douglas County</calcite-option></calcite-select>
+              <calcite-select label="Jurisdiction" scale="s"><calcite-option value="all" selected>All jurisdictions</calcite-option><calcite-option>City of South Lake Tahoe</calcite-option><calcite-option>El Dorado County</calcite-option><calcite-option>Placer County</calcite-option><calcite-option>Washoe County</calcite-option><calcite-option>Douglas County</calcite-option></calcite-select>
             </label>
             <label class="field">Working groups
-              <calcite-combobox scale="s" placeholder="Pick one or more" selection-mode="multiple"><calcite-combobox-item value="fh" heading="Forest Health" selected></calcite-combobox-item><calcite-combobox-item value="sw" heading="Stormwater"></calcite-combobox-item><calcite-combobox-item value="ais" heading="Aquatic Invasive Species"></calcite-combobox-item></calcite-combobox>
+              <calcite-combobox label="Working groups" scale="s" placeholder="Pick one or more" selection-mode="multiple"><calcite-combobox-item value="fh" heading="Forest Health" selected></calcite-combobox-item><calcite-combobox-item value="sw" heading="Stormwater"></calcite-combobox-item><calcite-combobox-item value="ais" heading="Aquatic Invasive Species"></calcite-combobox-item></calcite-combobox>
             </label>
           </div>
           <div class="stack">
             <label class="field">Year
-              <calcite-slider min="2012" max="2026" value="2024" label-handles ticks="2" scale="s"></calcite-slider>
+              <calcite-slider label="Year" min="2012" max="2026" value="2024" label-handles ticks="2" scale="s"></calcite-slider>
             </label>
             <div class="field">Options
-              <label class="status-dot" style="font-weight:400;font-size:0.8rem"><calcite-switch scale="s" checked></calcite-switch>Include owner-occupied parcels</label>
-              <label class="status-dot" style="font-weight:400;font-size:0.8rem"><calcite-switch scale="s"></calcite-switch>Show parcel labels on the map</label>
+              <label class="status-dot" style="font-weight:400;font-size:0.8rem"><calcite-switch label="Include owner-occupied parcels" scale="s" checked></calcite-switch>Include owner-occupied parcels</label>
+              <label class="status-dot" style="font-weight:400;font-size:0.8rem"><calcite-switch label="Show parcel labels on the map" scale="s"></calcite-switch>Show parcel labels on the map</label>
             </div>
             <label class="field">Plain select (no Calcite)
               <select><option>Residential units</option><option>Tourist accommodation units</option><option>Commercial floor area</option></select>
@@ -807,7 +807,7 @@
       <h3>App card</h3>
       <p>The gallery card: thumbnail with a 3px category-colored bottom border, title with optional Beta pill, two-line description, tags, and the host domain. The whole card is the link and lifts on hover.</p>
       <div class="frame" data-label="Gallery app card"><span class="brand-tag" data-brand-name>TRPA agency</span>
-        <a class="app-card" href="../../permitting/public-notice.html"><div class="thumb">P</div><div class="body"><h5>Public Notice List</h5><p>Build the owner mailing list for a public notice. Pick the subject parcels, set a distance, review who is inside it, and export.</p></div><div class="foot"><span><span class="tag">Permitting</span> <span class="tag">Parcels</span></span><span>tools.trpa.gov</span></div></a>
+        <a class="app-card" href="../../permitting/public-notice.html"><div class="thumb">P</div><div class="body"><h4>Public Notice List</h4><p>Build the owner mailing list for a public notice. Pick the subject parcels, set a distance, review who is inside it, and export.</p></div><div class="foot"><span><span class="tag">Permitting</span> <span class="tag">Parcels</span></span><span>tools.trpa.gov</span></div></a>
       </div>
     </section>
 
@@ -845,8 +845,8 @@
         <calcite-dialog id="dsDialog" heading="Export mailing labels" modal width-scale="s" scale="s">
           <div class="stack" style="font-size:0.85rem;padding:0.2rem 0">
             <p style="margin:0">38 labels for 36 owners. Two owners appear twice because they hold adjacent parcels.</p>
-            <label class="field">Label stock<calcite-select scale="s"><calcite-option selected>Avery 5160, 30 per sheet</calcite-option><calcite-option>Avery 5161, 20 per sheet</calcite-option></calcite-select></label>
-            <label class="status-dot" style="font-size:0.8rem"><calcite-switch scale="s" checked></calcite-switch>Merge duplicate mailing addresses</label>
+            <label class="field">Label stock<calcite-select label="Label stock" scale="s"><calcite-option selected>Avery 5160, 30 per sheet</calcite-option><calcite-option>Avery 5161, 20 per sheet</calcite-option></calcite-select></label>
+            <label class="status-dot" style="font-size:0.8rem"><calcite-switch label="Merge duplicate mailing addresses" scale="s" checked></calcite-switch>Merge duplicate mailing addresses</label>
           </div>
           <calcite-button slot="footer-start" appearance="outline" kind="brand" scale="s" icon-start="copy-to-clipboard">Copy addresses</calcite-button>
           <calcite-button slot="footer-end" appearance="outline" kind="neutral" scale="s" id="closeDlg">Cancel</calcite-button>
@@ -897,9 +897,9 @@ gridApi = agGrid.createGrid(el, { theme, columnDefs, rowData,
 
     <section class="ds" id="charts">
       <h2><span class="num">15</span>Charts</h2>
-      <p>Plotly.js with the brand layout: transparent backgrounds, the brand font in brand dark, light gridlines, no mode bar, responsive. Chart titles are an <code>h5</code> above the plot, not Plotly's title, and the source line sits under it.</p>
+      <p>Plotly.js with the brand layout: transparent backgrounds, the brand font in brand dark, light gridlines, no mode bar, responsive. Chart titles are a real heading above the plot, one level under the section heading, not Plotly's title, and the source line sits under it.</p>
       <div class="frame" data-label="Plotly, brand layout"><span class="brand-tag" data-brand-name>TRPA agency</span>
-        <div class="chart-card"><h5>Sample series by jurisdiction</h5><div id="dsChart"></div><div class="src">Illustrative values. Colorway and font follow the preview brand.</div></div>
+        <div class="chart-card"><h3>Sample series by jurisdiction</h3><div id="dsChart"></div><div class="src">Illustrative values. Colorway and font follow the preview brand.</div></div>
       </div>
       <pre><code>const BRAND_COLORS = ['#0072CE', '#003B71', '#E87722', '#4A6118', '#9C3E27', '#B5A64C', '#7B6A8A', '#B4CBE8'];
 const PLOT_LAYOUT = {
@@ -1297,7 +1297,7 @@ const BUFFER  = { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: "#
     <section class="ds" id="a11y">
       <h2><span class="num">22</span>Accessibility</h2>
       <ul>
-        <li><b>Contrast.</b> Text meets WCAG 2.2 AA at 4.5 to 1. Help text is #6B7688, not lighter. EIP Blue and all oranges get their text steps when they carry words.</li>
+        <li><b>Contrast.</b> Text meets WCAG 2.2 AA at 4.5 to 1. Help text is #626D7E, not lighter. EIP Blue and all oranges get their text steps when they carry words.</li>
         <li><b>Focus.</b> <code>:focus-visible</code> draws a 2px brand outline with 2px offset on everything, including custom buttons.</li>
         <li><b>Targets.</b> Minimum 28px tall for in-panel controls, 44px for anything a phone thumb hits.</li>
         <li><b>Labels.</b> Icon-only buttons set <code>label</code> or <code>aria-label</code>. Fields wrap their control in a <code>label</code>.</li>
@@ -1342,16 +1342,16 @@ const BUFFER  = { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: "#
       <h3>Semantic tokens</h3>
       <table class="ds">
         <tr><th>Token</th><th>Agency</th><th>EIP</th><th>Tahoe Living</th><th>LT Info embed</th><th>Use</th></tr>
-        <tr><td><code>--brand-primary</code></td><td>#0072CE</td><td>#007DC3</td><td>#5B7B6B</td><td>#3e72b0</td><td>Links, active fills, primary buttons, selection</td></tr>
-        <tr><td><code>--brand-primary-text</code></td><td>#0072CE</td><td>#0068A8</td><td>#5B7B6B</td><td>#3e72b0</td><td>Primary color at text size (AA)</td></tr>
+        <tr><td><code>--brand-primary</code></td><td>#0072CE</td><td>#0079BE</td><td>#5B7B6B</td><td>#3e72b0</td><td>Links, active fills, primary buttons, selection</td></tr>
+        <tr><td><code>--brand-primary-text</code></td><td>#0072CE</td><td>#0068A8</td><td>#526F61</td><td>#3e72b0</td><td>Primary color at text size (AA)</td></tr>
         <tr><td><code>--brand-primary-hover</code></td><td>#003B71</td><td>#0B1F41</td><td>#2D5A3D</td><td>#2f3f56</td><td>Hover and press</td></tr>
         <tr><td><code>--brand-primary-light</code></td><td>#E8F1F8</td><td>#E0F0FA</td><td>#EAF0EC</td><td>#e7eff1</td><td>Selected rows, wells, chips</td></tr>
         <tr><td><code>--brand-dark</code></td><td>#003B71</td><td>#0B1F41</td><td>#2D5A3D</td><td>#2f3f56</td><td>Headings, dark headers, active filter pills, toasts</td></tr>
         <tr><td><code>--brand-accent</code></td><td>#E87722</td><td>#F16022</td><td>#C4704B</td><td>#e49937</td><td>Subject features, beta, highlight fills</td></tr>
-        <tr><td><code>--brand-accent-text</code></td><td>#B55A10</td><td>#B5430E</td><td>#A85D3D</td><td>#c47b17</td><td>Accent at text size</td></tr>
+        <tr><td><code>--brand-accent-text</code></td><td>#AF570F</td><td>#B5430E</td><td>#A85D3D</td><td>#c47b17</td><td>Accent at text size</td></tr>
         <tr><td><code>--brand-text</code></td><td>#003B71</td><td>#0B1F41</td><td>#2C2C2C</td><td>#333333</td><td>Body text</td></tr>
         <tr><td><code>--brand-page</code></td><td>#F5F7FA</td><td>#F5F7FA</td><td>#F7F3ED</td><td>#f7f7f7</td><td>Page background</td></tr>
-        <tr><td><code>--gray-text</code></td><td>#6B7688</td><td>#6B7688</td><td>#5A5A5A</td><td>#4b4b4b</td><td>Help text, labels, column headers</td></tr>
+        <tr><td><code>--gray-text</code></td><td>#626D7E</td><td>#626D7E</td><td>#5A5A5A</td><td>#4b4b4b</td><td>Help text, labels, column headers</td></tr>
         <tr><td><code>--gray-border</code></td><td>#E2E6EC</td><td>#E2E6EC</td><td>#E0DDD7</td><td>#efefef</td><td>Hairlines, control borders</td></tr>
         <tr><td><code>--brand-font</code></td><td>Open Sans</td><td>Lexend Deca</td><td>Montserrat</td><td>Lexend Deca</td><td>Everything</td></tr>
         <tr><td><code>--brand-radius</code></td><td>8px</td><td>10px</td><td>12px</td><td>4px</td><td>Cards, dialogs, popups</td></tr>
@@ -1454,13 +1454,13 @@ const BUFFER  = { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: "#
       { name: 'White', hex: '#FFFFFF', tok: '--white', role: 'Surfaces: panels, cards, controls, header.' },
       { name: 'Page', hex: '#F5F7FA', tok: '--gray-bg', role: 'Page background, inset wells, unfocused search.' },
       { name: 'Border', hex: '#E2E6EC', tok: '--gray-border', role: 'Hairlines, control borders, grid lines.' },
-      { name: 'Text gray', hex: '#6B7688', tok: '--gray-text', role: 'Help text, labels, column headers. The lightest gray allowed for words.' },
+      { name: 'Text gray', hex: '#626D7E', tok: '--gray-text', role: 'Help text, labels, column headers. The lightest gray allowed for words.' },
       { name: 'Muted', hex: '#8A93A3', tok: '--gray-muted', role: 'Icons and decoration only. Fails AA for text.' },
       { name: 'Code', hex: '#0C2036', tok: '(pre background)', role: 'Dark code blocks in documentation pages.' }
     ],
     'status': [
       { name: 'Success', hex: '#4A6118', tok: '--status-success', role: 'Complete, funded, up. Tint #EEF3E4.' },
-      { name: 'Warning', hex: '#E87722', tok: '--status-warning', role: 'Needs attention, pending. Text step #B55A10, tint #FDF3EA.' },
+      { name: 'Warning', hex: '#E87722', tok: '--status-warning', role: 'Needs attention, pending. Text step #AF570F, tint #FDF3EA.' },
       { name: 'Danger', hex: '#9C3E27', tok: '--status-danger', role: 'Error, excluded, down. Tint #FBE9E4.' },
       { name: 'Info', hex: '#0072CE', tok: '--status-info', role: 'Informational notices, selection. Tint #E8F1F8.' }
     ],
@@ -1649,13 +1649,13 @@ const BUFFER  = { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: "#
     { label: 'Tool name', spec: 'Header, 0.98rem 700', css: 'font-size:0.98rem;font-weight:700', text: 'Public Notice List' },
     { label: 'Agency overline', spec: '0.58rem 700, 0.07em tracking, uppercase, brand blue', css: 'font-size:0.58rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:#0072CE', text: 'Tahoe Regional Planning Agency' },
     { label: 'Section heading', spec: 'Document h2, 1.25rem 700', css: 'font-size:1.25rem;font-weight:700', text: 'How data is delivered' },
-    { label: 'Panel section title', spec: '0.68rem 700, 0.07em tracking, uppercase, gray text', css: 'font-size:0.68rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:#6B7688', text: 'Subject parcels' },
+    { label: 'Panel section title', spec: '0.68rem 700, 0.07em tracking, uppercase, gray text', css: 'font-size:0.68rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--gray-text)', text: 'Subject parcels' },
     { label: 'KPI value', spec: '1.15rem to 2rem 700, brand dark', css: 'font-size:1.6rem;font-weight:700;line-height:1.2', text: '1,284' },
     { label: 'Body (tool)', spec: '14px 400, line height 1.6', css: 'font-size:14px', text: 'Pick the subject parcels, set a notice distance, and review who is inside it.' },
     { label: 'Body (document)', spec: '15px 400, line height 1.6', css: 'font-size:15px', text: 'There is no restriction on the use or distribution of the data in this portal.' },
     { label: 'Result primary', spec: '0.85rem 600', css: 'font-size:0.85rem;font-weight:600', text: '128 Market St, Stateline' },
-    { label: 'Help text', spec: '0.7rem to 0.78rem 400, gray text', css: 'font-size:0.74rem;color:#6B7688', text: 'Measured from the subject parcel boundary. Most TRPA notices use 300 feet.' },
-    { label: 'Field label', spec: '0.7rem 600, gray text', css: 'font-size:0.7rem;font-weight:600;color:#6B7688', text: 'Notice distance' },
+    { label: 'Help text', spec: '0.7rem to 0.78rem 400, gray text', css: 'font-size:0.74rem;color:var(--gray-text)', text: 'Measured from the subject parcel boundary. Most TRPA notices use 300 feet.' },
+    { label: 'Field label', spec: '0.7rem 600, gray text', css: 'font-size:0.7rem;font-weight:600;color:var(--gray-text)', text: 'Notice distance' },
     { label: 'Badge', spec: '0.62rem 700, 0.04em tracking, uppercase', css: 'font-size:0.62rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase', text: 'Owner-occupied' },
     { label: 'Code', spec: 'Consolas or Menlo, 12.5px to 13px', css: 'font-family:Consolas,Menlo,monospace;font-size:13px;color:#9C3E27', text: 'maps.trpa.org/server/rest/services' }
   ];

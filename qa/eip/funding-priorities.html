@@ -62,7 +62,7 @@
     .field { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.72rem; font-weight: 600; color: var(--gray-text); }
     .row { display: flex; gap: 0.5rem; }
     input.plain, textarea.plain { font-family: var(--font); font-size: 0.8rem; color: var(--eip-navy); border: 1px solid var(--gray-border); border-radius: 8px; padding: 0.4rem 0.55rem; background: #fff; width: 100%; }
-    input.plain:focus, textarea.plain:focus { border-color: var(--eip-blue); outline: none; }
+    input.plain:focus, textarea.plain:focus { border-color: var(--eip-blue); }
     .status { font-size: 0.72rem; line-height: 1.45; color: var(--gray-text); }
     .status b { color: var(--eip-navy); }
     .testmode { font-size: 0.72rem; line-height: 1.4; background: var(--eip-blue-light); border-radius: 8px; padding: 0.4rem 0.6rem; color: var(--eip-navy); }
@@ -133,7 +133,7 @@
     </div>
   </header>
 
-  <div id="appBody">
+  <div id="appBody" role="main">
     <aside id="sidePanel" aria-label="Priority list controls">
       <div id="panelScroll">
         <calcite-notice open kind="brand" scale="s" width="full"><div slot="message" id="deadline"></div><calcite-button slot="actions-end" id="aboutBtn" icon-start="information" appearance="transparent" kind="neutral" scale="s" title="About this tool" label="About this tool"></calcite-button></calcite-notice>

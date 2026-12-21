@@ -176,7 +176,7 @@ a { color: var(--trpa-blue); }
 .app-card .beta-pill {
   display: inline-block;
   vertical-align: 2px;
-  background: var(--trpa-orange);
+  background: #AF570F;   /* orange text step: white is 5.0:1 (orange itself is 2.96) */
   color: #fff;
   font-size: 0.62rem;
   font-weight: 700;
@@ -211,7 +211,7 @@ a { color: var(--trpa-blue); }
   font-size: 0.7rem;
   color: var(--trpa-navy);
 }
-.app-card .host { white-space: nowrap; opacity: 0.8; }
+.app-card .host { white-space: nowrap; }  /* no opacity: faded gray was 3.7:1 */
 
 .empty-note {
   color: var(--gray-medium);
@@ -245,7 +245,7 @@ a { color: var(--trpa-blue); }
 
 /* QA banner: shown on every page under qa/ */
 .qa-banner {
-  background: var(--trpa-orange);
+  background: #AF570F;   /* orange text step: white is 5.0:1 (orange itself is 2.96) */
   color: #fff;
   font-size: 0.85rem;
   padding: 0.55rem 1.5rem;

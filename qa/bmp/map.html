@@ -125,7 +125,7 @@
     /* ── Map overlays ── */
     .map-note { position: absolute; left: 50%; transform: translateX(-50%); top: 0.6rem; z-index: 5; background: rgba(255,255,255,0.95); border-radius: 999px; padding: 0.3rem 0.9rem; font-size: 0.78rem; box-shadow: var(--shadow); color: var(--brand-dark); display: none; }
     .map-note.show { display: block; }
-    .esri-view .esri-view-surface--touch-none:focus::after { outline: none; }
+    .esri-view .esri-view-surface--touch-none:focus::after { outline: none; }  /* no ring on mouse click */
     .esri-ui .esri-component { border-radius: 8px; }
 
     /* ── Phone: panel above the map, shorter ── */
@@ -164,7 +164,7 @@
   </header>
   <div class="accent-bar"></div>
 
-  <div id="appBody">
+  <div id="appBody" role="main">
     <aside id="sidePanel" aria-label="Map controls">
       <div id="panelScroll">
 

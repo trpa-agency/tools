@@ -53,7 +53,7 @@
     }
     .hdr-brand .hname { font-size: 0.95rem; font-weight: 700; color: var(--trpa-navy); }
     .hdr-back {
-      font-size: 0.72rem; font-weight: 600; color: #8A93A3; text-decoration: none;
+      font-size: 0.72rem; font-weight: 600; color: var(--gray-text); text-decoration: none;
       border-left: 1px solid var(--gray-border); padding-left: 0.7rem; white-space: nowrap;
     }
     .hdr-back:hover { color: var(--trpa-blue); }
@@ -87,7 +87,7 @@
       color: var(--trpa-blue);
     }
     .sec-title::after { content: ""; flex: 1; height: 1px; background: var(--gray-border); }
-    .sec-note { font-size: 0.7rem; line-height: 1.45; color: #8A93A3; }
+    .sec-note { font-size: 0.7rem; line-height: 1.45; color: var(--gray-text); }
 
     .layer-row {
       display: flex; align-items: center; gap: 0.55rem; font-size: 0.8rem; line-height: 1.25;
@@ -96,14 +96,14 @@
       flex: 0 0 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(0,59,113,0.25);
     }
     .layer-row .lbl { flex: 1 1 auto; min-width: 0; }
-    .layer-row .cnt { font-size: 0.7rem; color: #8A93A3; font-variant-numeric: tabular-nums; }
+    .layer-row .cnt { font-size: 0.7rem; color: var(--gray-text); font-variant-numeric: tabular-nums; }
 
     /* ── Legends ── */
     .legend { display: flex; flex-direction: column; gap: 0.28rem; }
     .legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.74rem; }
     .legend-item .box { flex: 0 0 20px; height: 12px; border-radius: 2px; border: 1px solid rgba(0,0,0,0.12); }
     .legend-item .dot { flex: 0 0 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.35); }
-    .legend-cap { font-size: 0.68rem; color: #8A93A3; margin-top: 0.15rem; }
+    .legend-cap { font-size: 0.68rem; color: var(--gray-text); margin-top: 0.15rem; }
 
     /* ── Time bar ── */
     #timeBar {
@@ -225,7 +225,7 @@
     .stat .k { font-size: 0.63rem; color: var(--gray-text); margin-top: 0.1rem; }
 
 
-    .src-list { font-size: 0.68rem; line-height: 1.5; color: #8A93A3; }
+    .src-list { font-size: 0.68rem; line-height: 1.5; color: var(--gray-text); }
     .src-list a { color: var(--trpa-blue); text-decoration: none; }
     .src-list a:hover { text-decoration: underline; }
 
@@ -287,7 +287,7 @@
       </a>
       <div class="htitle">
         <span class="hagency">Tahoe Regional Planning Agency</span>
-        <span class="hname">Smoke Forecast and Air Quality</span>
+        <h1 class="hname">Smoke Forecast and Air Quality</h1>
       </div>
       <a class="hdr-back" href="./">&larr; Monitoring</a>
     </div>
@@ -297,7 +297,7 @@
   </header>
 
   <!-- ══ BODY ══ -->
-  <div id="appBody">
+  <div id="appBody" role="main">
 
     <aside id="sidePanel">
 
@@ -329,62 +329,62 @@
       <section class="panel-sec">
         <h2 class="sec-title">Map layers</h2>
         <div class="layer-row">
-          <calcite-switch id="tgSmoke" checked scale="s"></calcite-switch>
+          <calcite-switch label="Smoke forecast" id="tgSmoke" checked scale="s"></calcite-switch>
           <span class="lbl">Smoke forecast</span>
         </div>
         <div class="layer-row">
-          <calcite-switch id="tgPerims" checked scale="s"></calcite-switch>
+          <calcite-switch label="Active fire perimeters" id="tgPerims" checked scale="s"></calcite-switch>
           <span class="lbl">Active fire perimeters</span>
           <span class="cnt" id="cntPerims"></span>
         </div>
         <div class="layer-row">
-          <calcite-switch id="tgIncidents" checked scale="s"></calcite-switch>
+          <calcite-switch label="Fire incidents" id="tgIncidents" checked scale="s"></calcite-switch>
           <span class="lbl">Fire incidents</span>
           <span class="cnt" id="cntIncidents"></span>
         </div>
         <div class="layer-row">
-          <calcite-switch id="tgHotspots" checked scale="s"></calcite-switch>
+          <calcite-switch label="Satellite hot spots" id="tgHotspots" checked scale="s"></calcite-switch>
           <span class="lbl">Satellite hot spots</span>
           <span class="cnt" id="cntHotspots"></span>
         </div>
         <div class="layer-row">
-          <calcite-switch id="tgEvac" checked scale="s"></calcite-switch>
+          <calcite-switch label="Evacuation zones" id="tgEvac" checked scale="s"></calcite-switch>
           <span class="lbl">Evacuation zones</span>
           <span class="cnt" id="cntEvac"></span>
         </div>
         <div class="layer-row">
-          <calcite-switch id="tgHms" scale="s"></calcite-switch>
+          <calcite-switch label="Satellite smoke plumes" id="tgHms" scale="s"></calcite-switch>
           <span class="lbl">Satellite smoke plumes</span>
         </div>
         <div class="layer-row">
-          <calcite-switch id="tgCams" scale="s"></calcite-switch>
+          <calcite-switch label="Fire cameras" id="tgCams" scale="s"></calcite-switch>
           <span class="lbl">Fire cameras</span>
         </div>
         <div class="layer-row">
-          <calcite-switch id="tgContours" scale="s"></calcite-switch>
+          <calcite-switch label="Observed air quality now" id="tgContours" scale="s"></calcite-switch>
           <span class="lbl">Observed air quality now</span>
         </div>
         <div class="layer-row">
-          <calcite-switch id="tgAirNow" checked scale="s"></calcite-switch>
+          <calcite-switch label="AirNow monitors" id="tgAirNow" checked scale="s"></calcite-switch>
           <span class="lbl">AirNow monitors</span>
           <span class="cnt" id="cntAirNow"></span>
         </div>
         <div class="layer-row">
-          <calcite-switch id="tgPurple" checked scale="s"></calcite-switch>
+          <calcite-switch label="PurpleAir sensors" id="tgPurple" checked scale="s"></calcite-switch>
           <span class="lbl">PurpleAir sensors</span>
           <span class="cnt" id="cntPurple"></span>
         </div>
         <div class="layer-row">
-          <calcite-switch id="tgSensors" checked scale="s"></calcite-switch>
+          <calcite-switch label="Other low-cost sensors" id="tgSensors" checked scale="s"></calcite-switch>
           <span class="lbl">Other low-cost sensors</span>
           <span class="cnt" id="cntSensors"></span>
         </div>
         <div class="layer-row">
-          <calcite-switch id="tgBoundary" checked scale="s"></calcite-switch>
+          <calcite-switch label="TRPA boundary" id="tgBoundary" checked scale="s"></calcite-switch>
           <span class="lbl">TRPA boundary</span>
         </div>
         <div class="layer-row" style="margin-top:0.15rem">
-          <calcite-switch id="tgBasinOnly" scale="s"></calcite-switch>
+          <calcite-switch label="Basin monitors only" id="tgBasinOnly" scale="s"></calcite-switch>
           <span class="lbl">Basin monitors only</span>
         </div>
         <p class="sec-note">

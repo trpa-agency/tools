@@ -106,9 +106,10 @@
     </div>
   </div>
 
+  <main>
   <div class="pill-row">
     <span class="lbl">Search</span>
-    <calcite-input id="q" scale="s" clearable
+    <calcite-input id="q" scale="s" clearable label="Search feature layers"
       placeholder="Search by feature layer name or topic (e.g., parcels, trails, BMP)"
       title="Search by feature layer name or topic area (e.g., parcels, trails, BMP, imagery)"></calcite-input>
     <span class="lbl cat-lbl">Category</span>
@@ -130,7 +131,7 @@
       <span slot="message">Sources: TRPA (Tahoe Open Data and the maps.trpa.org REST directory), the LT Info web services, and the public REST directories of partner agencies (USFS EDW, California Tahoe Conservancy, Tahoe RCD, El Dorado, Placer, Washoe, and Douglas NV counties, and the City of South Lake Tahoe), one row per service; filter by category above the grid and by agency with the source pills. Rows marked Token require an LT Info account. Copy URL copies the live service URL; Open in Map opens the layer in ArcGIS Online; Download opens the Tahoe Open Data details page.</span>
     </calcite-notice>
   </div>
-
+  </main>
 
 <script>
   window.copyUrl = function (btn, url) {
