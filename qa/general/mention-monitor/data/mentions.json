@@ -1,19 +1,19 @@
 {
- "generated_at": "2026-12-17T11:54:20+00:00",
+ "generated_at": "2026-12-21T13:22:10+00:00",
  "window": {
-  "start": "2026-11-17",
-  "end": "2026-12-17"
+  "start": "2026-11-21",
+  "end": "2026-12-21"
  },
  "meeting_window": {
-  "start": "2026-11-17",
-  "end": "2027-01-16"
+  "start": "2026-11-21",
+  "end": "2027-01-20"
  },
  "sources": [
   {
    "name": "Google News",
    "kind": "press",
    "platform": "Google News search",
-   "hits": 12,
+   "hits": 10,
    "ok": true,
    "error": ""
   },
@@ -21,7 +21,7 @@
    "name": "Bing News",
    "kind": "press",
    "platform": "Bing News search",
-   "hits": 23,
+   "hits": 20,
    "ok": true,
    "error": ""
   },
@@ -29,7 +29,7 @@
    "name": "Tahoe Daily Tribune",
    "kind": "press",
    "platform": "RSS feed",
-   "hits": 2,
+   "hits": 4,
    "ok": true,
    "error": ""
   },
@@ -45,17 +45,15 @@
    "name": "Moonshine Ink",
    "kind": "press",
    "platform": "RSS feed",
-   "hits": 0,
-   "ok": false,
-   "error": "ParseError: not well-formed (invalid token): line 1, column 119",
-   "carried_over": 0,
-   "previous_run": "2026-12-14T22:58:30+00:00"
+   "hits": 1,
+   "ok": true,
+   "error": ""
   },
   {
    "name": "South Tahoe Now",
    "kind": "press",
    "platform": "RSS feed",
-   "hits": 1,
+   "hits": 0,
    "ok": true,
    "error": ""
   },
@@ -64,10 +62,8 @@
    "kind": "press",
    "platform": "RSS feed",
    "hits": 0,
-   "ok": false,
-   "error": "ParseError: not well-formed (invalid token): line 1, column 119",
-   "carried_over": 0,
-   "previous_run": "2026-12-14T22:58:30+00:00"
+   "ok": true,
+   "error": ""
   },
   {
    "name": "Sierra Nevada Ally",
@@ -89,11 +85,11 @@
    "name": "El Dorado County",
    "kind": "meetings",
    "platform": "Legistar",
-   "hits": 18,
+   "hits": 17,
    "ok": true,
    "error": "",
-   "docs_scanned": 654,
-   "docs_unreadable": 65
+   "docs_scanned": 553,
+   "docs_unreadable": 90
   },
   {
    "name": "Washoe County",
@@ -102,8 +98,8 @@
    "hits": 3,
    "ok": true,
    "error": "",
-   "docs_scanned": 450,
-   "docs_unreadable": 14
+   "docs_scanned": 330,
+   "docs_unreadable": 9
   },
   {
    "name": "Placer County",
@@ -112,8 +108,8 @@
    "hits": 0,
    "ok": false,
    "error": "HTTPError: 403 for url: https://www.placer.ca.gov/AgendaCenter",
-   "carried_over": 2,
-   "previous_run": "2026-12-14T22:58:30+00:00"
+   "carried_over": 0,
+   "previous_run": "2026-12-17T11:54:20+00:00"
   },
   {
    "name": "Douglas County",
@@ -122,17 +118,17 @@
    "hits": 8,
    "ok": true,
    "error": "",
-   "docs_scanned": 40,
+   "docs_scanned": 37,
    "docs_unreadable": 0
   },
   {
    "name": "City of South Lake Tahoe",
    "kind": "meetings",
    "platform": "Granicus",
-   "hits": 6,
+   "hits": 5,
    "ok": true,
    "error": "",
-   "docs_scanned": 21,
+   "docs_scanned": 18,
    "docs_unreadable": 0
   },
   {
@@ -142,8 +138,8 @@
    "hits": 0,
    "ok": false,
    "error": "HTTPError: 403 Client Error: Forbidden for url: https://meetings.municode.com/api/publicMeetings/list",
-   "carried_over": 2,
-   "previous_run": "2026-12-14T22:58:30+00:00"
+   "carried_over": 0,
+   "previous_run": "2026-12-17T11:54:20+00:00"
   },
   {
    "name": "Tahoe City Public Utility District",
@@ -152,17 +148,17 @@
    "hits": 0,
    "ok": true,
    "error": "",
-   "docs_scanned": 5,
+   "docs_scanned": 4,
    "docs_unreadable": 0
   },
   {
    "name": "Incline Village General Improvement District",
    "kind": "meetings",
    "platform": "CivicClerk",
-   "hits": 3,
+   "hits": 1,
    "ok": true,
    "error": "",
-   "docs_scanned": 5,
+   "docs_scanned": 2,
    "docs_unreadable": 0
   },
   {
@@ -212,8 +208,8 @@
    "hits": 1,
    "ok": true,
    "error": "",
-   "docs_scanned": 11,
-   "docs_unreadable": 1
+   "docs_scanned": 7,
+   "docs_unreadable": 0
   },
   {
    "name": "Tahoe Resource Conservation District",
@@ -229,10 +225,10 @@
    "name": "Tahoe Douglas Fire Protection District",
    "kind": "meetings",
    "platform": "Agency website",
-   "hits": 3,
+   "hits": 1,
    "ok": true,
    "error": "",
-   "docs_scanned": 6,
+   "docs_scanned": 2,
    "docs_unreadable": 0
   },
   {
@@ -324,9 +320,238 @@
  },
  "mentions": [
   {
+   "category": "upcoming",
+   "source": "Washoe County",
+   "title": "South Truckee Meadows/Washoe Valley/District 2 Citizens Advisory Board",
+   "date": "2027-01-07",
+   "url": "https://washoe-nv.legistar1.com/washoe-nv/attachments/cd20c7a8-210b-49ae-9411-5f297ae15aec.pptx",
+   "hit_count": 0,
+   "snippets": [],
+   "detail": "Attachment: South Valleys_2027",
+   "verified": true,
+   "contexts": [
+    {
+     "type": "Agenda item",
+     "title": "r�\u001aؤD�TS�V��B��N\u0013�\u0018Y\u0004�\u0003}\u0010\u001a�'��GG\u0010���E��bbĐ�-��ut؂��\u0014�m�L4'���T��uض\u0005+�/� #�����S�dV\"#/ � \u0006�v\u0019Pݮf!\u0017�º\biH�\u001aF\\u}�a4\u0015�*�Y�5���9�P\u0015x\u0015O.ʙ!�$�6 ��'_k\u0007\u0014\u0004i��]�ؼ� \u0014��J\u000f���|ˉ�\u0012F����= ��C\u0004e�\u0017�Õ�DoG\u0018j����X�~�v�Э�…",
+     "pages": [
+      1
+     ],
+     "count": 1,
+     "in_title": false
+    },
+    {
+     "type": "Agenda item",
+     "title": "b<�Ε��£���]�� \u0014�����,_�B�� j++���4>��\u0003u��|���r�\\��H�N+Y �\u0004� ���.��9�.ty�\"SU�P\u0011�ry�SRUt� ?��G�e��K�an�\u0007�ˁ\b\u0014 �AFS�� p/Ҩ�A��i\u0015R���a4LR\u0019�?�RIt_�\u0017\u001aO)���\u0014\"����t\u0019�\u0018\u001b {� �…",
+     "pages": [
+      1
+     ],
+     "count": 1,
+     "in_title": false
+    },
+    {
+     "type": "Agenda item",
+     "title": "*F\u0017�%���|z\u0013\u0003���'Ep�s�� �i�.�_\u000eyh\b5�_�P\u001a5>,��p�#q\u001b��\u0001w��Q Uf�\"K�i]��\u0018f7a������\u0013\u0015��(����� �m(��\u0004J$#\u0002tp�s�(�X���FD��yG\u0012+\u0011\u000f#]\u000e�ޕ��f�qn�c\u0013Z��sg@)0\u0010���E\bוq�f3W�8D=ʍʨI\u00029%���H�����;�G��\u0001�9ˍ>?0��jz'�…",
+     "pages": [
+      1
+     ],
+     "count": 1,
+     "in_title": false
+    },
+    {
+     "type": "Agenda item",
+     "title": "'�\u0004��l,� vO*iU���\u000fw x�\u0005�x(BB�\u0010\u0011\u0011���d$%�!%) ���T�\u00043-!�j89� -\u000f�م��+F~~\u0019 K�QQա\u0016樨jGIY3�J�80ԣ�� %�-�+m@Z^\u0015��K\u0011/s�\u0011���JBZ\u0002���\u0015���\u000f�v�\"=G]�;s\u0016WϜ��\u0013+\u0014�&!��~��/�K(b\u0012R\u0010EPGƥ\"*��-!\u001b��FŤ�5�\u0010\u0016…",
+     "pages": [
+      1
+     ],
+     "count": 1,
+     "in_title": false
+    },
+    {
+     "type": "Agenda item",
+     "title": "���\\�\u0001L1_.��Kr\u000e ���P�?�/�{\u0000��~R���=��� u� [� \u0001l\u0003�2�\u000f�n��,��`�\u0013�L��(|G��\u001a�eg�ɬ,I�{\u0015��\"\u00130|,<\u0012\u0000�kNh���. �f� T��;{�h��/-��\u0007�M�\u0019Z��r�\u001a��O\u0002��� �3+[���֎����d���Osr��+:\"�8�Pז�.]�9��2������\u0004�\u0018��SgA����a?\u000ev…",
+     "pages": [
+      1
+     ],
+     "count": 1,
+     "in_title": false
+    },
+    {
+     "type": "Agenda item",
+     "title": "�u+�\u0011L;3.ʃ�Jy��%7���q-oҜ\u0006�Mːjv�8 � \u0015a��N \u0001\u0013\u0017v�U�� � {� �)A�\bݨ�1��\u0011�\u0018O�� U�\u0015kT�c�Փ���\u0011��\u0001�],�O��T쒷D�!���~�mP�.\u0015�CX& ��\u0018˝\u0010�\"\u0000,,RL��K���� K����N�<lk�\u0017jT�\bv�#+\u0000��\u001b�\u0005�Zv\u0004;�*��.X�pǬ���L�\u0000�m�bw@\u0006���] ���R2\u000f…",
+     "pages": [
+      1
+     ],
+     "count": 1,
+     "in_title": false
+    },
+    {
+     "type": "Agenda item",
+     "title": "�(��\u000f\u0016\u001a/o\u0006!6���oq!#�@[\u0010@A��Fz��캸-��sy�^�|7�\u0006t-솓�f��p���V�b>��g%��\u0011+@\u0015�j���U�+��\u0002��E���]յ�I,���aW\u0012 ��ب,�))I#��d� ���ît��߅]� )qq\u0004q.\u0005�\u0006T ��\u0004]�#�,\u0005��\u001a�K\u0010NM�ɥ� n3is��@W��F�s\b�\u0005\u0002Q \u0001��Z p�\u0003…",
+     "pages": [
+      1
+     ],
+     "count": 1,
+     "in_title": false
+    },
+    {
+     "type": "Agenda item",
+     "title": "Ҏ�\u0000�p:7,����x\u0005\u0012i�w�xI\\ }!F��c�y��II}3%ϛ)kh���sJ\u001b�y��AEK\u001b9O�\u0012STLHN.��9\u0004d�\u0012��CPZ:�Q�x����u��'\u000f�٧ `oo�Tee���\u000eemFNVf��\"�ee�?��ux�g������)3�t� ,S�\u0006��0�\u000et�4�@g�Δ!�؎� '�cffffff[FY`I�%��[���i��;߷����k…",
+     "pages": [
+      1
+     ],
+     "count": 1,
+     "in_title": false
+    },
+    {
+     "type": "Agenda item",
+     "title": "��q�u��_�������x� �%z�� �\u0011ဲttV\u0010v��抚�ũfQ��5}<\u0002w��w0@c\u0012�燰�k��l'\u00165�0�ʰe���\u0015\u0019VM���Q,M�â#�\u0011�4�m�3\u000eì ��X+f��a��AMY2�\bx\u0019\u0004���X��� =�\u000fQ!��u�@��>t�\u0004Ʈ�{\u0003�N�\u0002��o���8�P; O�3���ZsgE ���\b\u0003���\u0007p�r 7/ ��\u0007�K���8…",
+     "pages": [
+      1
+     ],
+     "count": 1,
+     "in_title": false
+    },
+    {
+     "type": "Agenda item",
+     "title": "KS�ؘ��`-��6 ��\u0018�! ��:��\u0001\u0011~nH�\u000e@vR(\u0017�\u0002�U{� �\u0018�\u000f\u0012#�\u0011\u0019����\u001a�\u0006k��_����\u0014w��S�w�-ش� �m^\u000fG c�� \u0010�Q 1�\u0007q��\u0002��|9���\u0014k�]\u0006� ?��k3\u0012\"ݑ��Bn����\u00008��\u0015� vp�5����R\u0005*\\\u0010\u0011����i�\\1\u001a�dnp��e\u0000�\u0019� �:3�� ]y������…",
+     "pages": [
+      1
+     ],
+     "count": 1,
+     "in_title": false
+    },
+    {
+     "type": "Agenda item",
+     "title": "p�\u001av\u001b���Tuу <�ӡbMc[\u000f\u00186��\u0002����nC�?�ѥy|\u0019x_x��k/46\u0010�\u0001}���u��Ha�b�\u0002b(m\"0�@�$�J�c\u0001\"9�\u000e(#O\u001b\b��\u0001��F:+�_!2��F\u0001�v��\u00069֝�X�\u0016*cH.�< HJ\u0007� �a \\#��s�����&�Ӝ�\u001b\u00195\u00011O �s�\u001b�h&w�иS�i\u0004\u000e�﮷�nB�G���a(�3T�\u0007�\u0002u���\u0014\u0013 �\b�…",
+     "pages": [
+      1
+     ],
+     "count": 1,
+     "in_title": false
+    }
+   ],
+   "keywords": {
+    "ADU": {
+     "count": 4,
+     "snippets": [
+      "...\u0014\u0002X���E۶V��f�� ff�j���!�0T����R�(Q�ʔM���\u0012\u0019q0p\\g�E.;\u0012��\u0018� D�켡�z[�@\u000e�\bX�7/��\u0013���� �\u001b�/A� 5��a�� �,\"�PQ\u0013�)�DLi(�+#�QMdW� �$ ��|�\u0017\u0001[f(r�(-���H��\u0002F ћ��j{\u0012�\u001aB4z�N����aDu\u0006�3\u0004t�,� �8\u0014�%�HTs0D![ �\\F!o�ED���@�(�\u0015�\u0015㟡+P+��\u0019�\u0002�\u0002��=1��W`W��\u0015�\u0015U\u0017�k\u0001]\u0001�\"\"XT]��j�+���B�1����E`�\b\u0011M��ZD�\u0011jظ<e�\u0007� ��|\u0001a-��M\u0000�-L�К\\��03%\u000e�\u0018��\bO�D�H\u0014[EW�����!>\u0018f\u000e...",
+      "...�\u001bGL\u0002~� r���I^��hv����D\u0010 \u0012g\u0016�1S4P6\u0003��\u0019PX��#�\u0003Sѵ}�?o�\u0001�\u0007\u0003 �N���G�L��\u0003� '���q��T�ϳ�\u0003;s{� ��%������y�Me��.|�K~ ��c܃��`����\u00036\u0013���2��\"��?�2��~�h�ʐ^�/\u000fVG��\u000f�9U�\u0018\u001a/adu�!�Z����UV�v\u0015 \u001b���}֍�)?.��T\u0006�\u0017��y�M/���dj���׫�T& Z���7�) eA7b�_��L�\u0005:�/jǜ\u0006'�[����|�E �� >�/��\"Lk������NX���A[`kS\u0019\u000f;\u0006e��M�!�06i\u0013�(�ߘ !:\bF[�Y�`�\u001b �\u0016)��FE�Bp?o...",
+      "...���1\u0000L�_���\u0000�\u000f���8u\u0018m/c���:�-L.g�괟�q�0�%����$�{����Q �=vߺ�߆�?�o���\u0014\u0000�O\u0004z�XU\u00170��\u0018hr\u0001s�EP��羙A\u0016{L��\u0003O ����u.^S��\u0003`.! �\u0000�\u001b� |�B����c�:���nd5\u0007� �\u0013�\u0013��5\u0007�����MP��\"���ADU`+��?$!H\u0014\u0002DU A�\u0010��x������j\u000e�����\u0003`����A\u0011�7�'\u00022 �p@CK\u000e �X�\u0018 \u0000 ��j� E�\"�\u000f��>.\u000ey�\u0010X\b�9,Vu\u0002s\u0000L�\"\u0004�B �\u0010� ���Y\u0018 �ϗ��`�\u001b};2W\u0015���Ya�\u0010��h]\u0015� ��_� \u0016 _\b��\u0006\u0007m$އ?oU(����G��..."
+     ]
+    },
+    "VMT": {
+     "count": 7,
+     "snippets": [
+      "...j\u0017Z��:S�פD�\u0007��}i\u0011��/9 :)�\u0000\b���{�� Đq\u0005\bZ _W��̅�U��1�`�x�*�������[\u001b[�TpՔ \u0005���pk��\u0001���d*O��ʤZ���smi�\u0002絅ؕ�i�P*ɥ�]� I�w _�rɰ��&\u0016H R�\u001b[vxPƛ4%T8\u0001G9&�*�[�x\u0014\u000f�\u0007�W� 8�@�vMT �\u0018%&\u0014������\u0015�\u0013��rKԸQ\b�� �Md�2g\\PUq\u0004���\u00049\u0019�� �+�\u0014��\\%p�x���F���ҷC醂��m\u0007%G\u0005�J<0 P�d����X�%��XG�A?n\u001a~����g]w�_��\u0006>\u0019��Mp4��;�-Y�}��\"�\u0006\u0003;�:\u0003k����܂��\b���܎��mU��3�� �գ...",
+      "...�|��^(�ϼ�\u0017Q-�7�\u0003��K�xT]�S�%Y�nG\u0017\u0015�]*�*Z9**�Q\\x y9���\u001a� \u0007d\u0012�����w qn��u5S�7��\u0006i�T�\u0011.�\u0016 ��`��3��s\b��� 4w�ѫ,N U�e�b�P�\u0015���\u0019(#� 3\u0013\u0014�oeD#� �2�xZ�\u0017��#]�!��\u0010)A\u000e<�/��P�VMT�d�\u001b� ��6a�\u0003�>A8x:ة=��\u0004���� ����\b�QA�P\u0013�$��mX�у���R��}���Z����\u0016V6v��qPIY�\u000e.*�Z�,;:��\u0016x�oY�,�\u000e WJ�}G�\u0003h��\u0016�-j[� ۽��4ݵ8^�򁫧TL���ZjJ�M;��߁��ѿKY��\u0014��]�X�#��y�ޥ��...",
+      "...�G(� \b'\u0006y;��\u0010�\u000f\u0000��\u0001=.���\u0014� ��s�I�\u0003�c��\b�=V�ҽsd`���ø�{wt\u0001T[�y�/�~��V\u0000�.���z �&GƷ�Q���`�pg�egA \u0001�\u0005;�b��:./�8$\u0017� �� ���S<��X\u0015�Y ���F�:�2�o\u0004��t�E��sN�ǎ �st�n��#���vmT̐�\u0017� ~�!\u0000ݣZ��$A�b��3O��\u0000:V�>��\u0013v}�ŗ\u0001vNe�M�`1\u0000�;NT�����;n�]n��n��\u000f(\u0004\u0012f>��/ȧ?ǰ$�ܱZ���\\;�u\u0014]:B ��9v ��p�n�ױ3�3�3�\u0006�?)��<;���O�\u0006;ǭ��[î\u00049@���/u� \u0017;��`�-�`u0�����$ �..."
+     ]
+    }
+   },
+   "outside_basin": true
+  },
+  {
+   "category": "press",
+   "source": "Bing News",
+   "title": "TRPA Governing Board welcomes new leadership, honors departing members",
+   "date": "2026-12-18",
+   "url": "https://www.tahoedailytribune.com/news/trpa-governing-board-welcomes-new-leadership-honors-departing-members/",
+   "hit_count": 11,
+   "snippets": [
+    "TRPA Governing Board welcomes new leadership, honors departing members | TahoeDailyTribune.com Breaking News - YOUR AD HERE » TRPA Governing Board welcomes new lead...",
+    "...en Kieckhefer, prior Chair Hayley Williamson, Chair Vince Hoenigman, and Executive Director Julie Regan. Provided / Thea Schwartz LAKE TAHOE, Nev./Calif. – The Tahoe Regional Planning Agency (TRPA) Governing Board yesterday welcomed Vince Hoenigman as chair and Ben Kieckhefer as vice chair, and thanked prior chair Hayley Williamson for her service....",
+    "...eir service to the Lake Tahoe Region and presented resolutions of appreciation in recognition of their service and contributions to the region. “Serving on the TRPA Governing Board requires a deep commitment and a willingness to work together on behalf of the entire Lake Tahoe Region,” said TRPA Executive Director Julie Re...",
+    "...lliamson, Chair Vince Hoenigman, and Executive Director Julie Regan. Provided / Thea Schwartz Departing Members Recognized The five departing members and their TRPA Governing Board terms of service include: Cody Bass , South Lake Tahoe mayor, who served from January 2024 through November 2026. Ashley Conrad-Saydah , appoin...",
+    "...e Nevada Department of Conservation and Natural Resources, who served from January 2023 through March 2026. Filling the Departing Members Seats New and current TRPA Governing Board members will succeed those departing: John Friedrich , South Lake Tahoe City Council member, succeeds Bass. Scott Morgan, incoming Douglas Coun..."
+   ],
+   "detail": "Tahoe Daily Tribune",
+   "verified": true,
+   "contexts": [],
+   "keywords": {},
+   "outside_basin": false
+  },
+  {
+   "category": "press",
+   "source": "Bing News",
+   "title": "Largest Privately Held Piece of Land in Tahoe Basin Area Permanently Protected; Tahoe Truckee Disposal Company Joins Employee-Owned Recology; More",
+   "date": "2026-12-18",
+   "url": "https://www.moonshineink.com/weekly-brief/briefs-dec-11-17-2026/",
+   "hit_count": 12,
+   "snippets": [
+    "...y is greatly appreciated. For more information about TCDA, visit visittahoecity.org . ~ TCDA press release Author Staff Report More from this author Open Brief TRPA Governing Board Welcomes New Leadership, Honors Departing Members LAKE TAHOE The Tahoe Regional Planning Agency (TRPA) Governing Board on Dec. 16 welcomed Vinc...",
+    "...ors Departing Members LAKE TAHOE The Tahoe Regional Planning Agency (TRPA) Governing Board on Dec. 16 welcomed Vince Hoenigman as chair and Ben… LAKE TAHOE The Tahoe Regional Planning Agency (TRPA) Governing Board on Dec. 16 welcomed Vince Hoenigman as chair and Ben Kieckhefer as vice chair, and thanked prior chair Hayley Williamson for her service...",
+    "...members for their service to the Lake Tahoe region and presented resolutions of appreciation in recognition of their service and contributions. “Serving on the TRPA Governing Board requires a deep commitment and a willingness to work together on behalf of the entire Lake Tahoe Region,” said TRPA Executive Director Julie Re...",
+    "...he board. Their service has helped shape the region’s future, and we wish them all the best.” Departing Members Recognized The five departing members and their TRPA Governing Board terms of service include: Cody Bass , South Lake Tahoe mayor, who served from January 2024 through November 2026. Ashley Conrad-Saydah , appoin...",
+    "...e Nevada Department of Conservation and Natural Resources, who served from January 2023 through March 2026. Filling the Departing Members Seats New and current TRPA Governing Board members will succeed those departing: John Friedrich , South Lake Tahoe City Council member, succeeds Bass. Scott Morgan, incoming Douglas Coun..."
+   ],
+   "detail": "Moonshine Ink",
+   "verified": true,
+   "contexts": [],
+   "keywords": {},
+   "outside_basin": false
+  },
+  {
+   "category": "press",
+   "source": "Tahoe Daily Tribune",
+   "title": "South Lake Tahoe man arrested for New Mexico homicide",
+   "date": "2026-12-18",
+   "url": "https://www.tahoedailytribune.com/news/south-lake-tahoe-man-arrested-for-new-mexico-homicide/",
+   "hit_count": 1,
+   "snippets": [
+    "...ds new drones, surveillance cameras under expanded contract Dec 18, 2026 Heavenly Mountain Resort directors volunteer at Bread & Broth Monday Meal Dec 18, 2026 TRPA Governing Board welcomes new leadership, honors departing members Dec 18, 2026 See more Trending - News Measure T will not be reinstated, appeals court rules D..."
+   ],
+   "detail": "Tahoe Daily Tribune",
+   "verified": true,
+   "contexts": [],
+   "keywords": {},
+   "outside_basin": false
+  },
+  {
+   "category": "press",
+   "source": "Tahoe Daily Tribune",
+   "title": "Washoe County Sheriff’s Office adds new drones, surveillance cameras under expanded contract",
+   "date": "2026-12-18",
+   "url": "https://www.tahoedailytribune.com/news/washoe-county-sheriffs-office-adds-new-drones-surveillance-cameras-under-expanded-contract/",
+   "hit_count": 1,
+   "snippets": [
+    "...ds new drones, surveillance cameras under expanded contract Dec 18, 2026 Heavenly Mountain Resort directors volunteer at Bread & Broth Monday Meal Dec 18, 2026 TRPA Governing Board welcomes new leadership, honors departing members Dec 18, 2026 Boys & Girls Club applies for Incline Village expansion Dec 18, 2026 Truckee-Tah..."
+   ],
+   "detail": "Tahoe Daily Tribune",
+   "verified": true,
+   "contexts": [],
+   "keywords": {},
+   "outside_basin": false
+  },
+  {
    "category": "meeting",
    "source": "Douglas County",
-   "title": "Meeting, Board of County Commissioners",
+   "title": "Meeting Name, Board of County Commissioners - Supplemental",
+   "date": "2026-12-17",
+   "url": "https://douglascountynv.granicus.com/AgendaViewer.php?view_id=1&clip_id=2084",
+   "hit_count": 1,
+   "snippets": [
+    "p.11: ...Total Revenues 33,900 280,282 85,507 (194,775) Expenditures Current Public works Erosion control (TRPA) mitigation Services and supplies - 36,527 - (36,527) Stormwater Salaries and wag..."
+   ],
+   "detail": "Agenda",
+   "verified": true,
+   "contexts": [
+    {
+     "type": "Agenda item",
+     "title": "Variance Actual vs. Final Original Final Budget Budget Budget Actual Over (Under) Revenues Intergovernmental revenues Federal grants -$ 196,382$ 8,882$ (187,500)$ Charges for Service - - 853 853…",
+     "pages": [
+      11
+     ],
+     "count": 1,
+     "in_title": false
+    }
+   ],
+   "keywords": {},
+   "outside_basin": false
+  },
+  {
+   "category": "meeting",
+   "source": "Douglas County",
+   "title": "Meeting Name, Board of County Commissioners",
    "date": "2026-12-17",
    "url": "https://d3n9y02raazwpg.cloudfront.net/douglascountynv/455189a8-c4db-11f0-a7da-005056a89546-4b50c5b5-ef67-4e80-82ac-7b28f0e57fa1-1797035105.pdf",
    "hit_count": 8,
@@ -375,32 +600,6 @@
       770
      ],
      "count": 3,
-     "in_title": false
-    }
-   ],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "meeting",
-   "source": "Douglas County",
-   "title": "Meeting, Board of County Commissioners - Supplemental",
-   "date": "2026-12-17",
-   "url": "https://douglascountynv.granicus.com/AgendaViewer.php?view_id=1&event_id=2513",
-   "hit_count": 1,
-   "snippets": [
-    "p.2: ...Total Revenues 33,900 280,282 85,507 (194,775) Expenditures Current Public works Erosion control (TRPA) mitigation Services and supplies - 36,527 - (36,527) Stormwater Salaries and wag..."
-   ],
-   "detail": "Agenda",
-   "verified": true,
-   "contexts": [
-    {
-     "type": "Agenda item",
-     "title": "Variance Actual vs. Final Original Final Budget Budget Budget Actual Over (Under) Revenues Intergovernmental revenues Federal grants -$ 196,382$ 8,882$ (187,500)$ Charges for Service - - 853 853…",
-     "pages": [
-      2
-     ],
-     "count": 1,
      "in_title": false
     }
    ],
@@ -544,12 +743,44 @@
   {
    "category": "press",
    "source": "Bing News",
-   "title": "FlyTahoe secures lease for Vessev VS–9 Electric Hydrofoil",
-   "date": "2026-12-16",
-   "url": "https://www.tahoedailytribune.com/news/flytahoe-secures-lease-for-vessev-vs-9-electric-hydrofoil/",
+   "title": "'Historic milestone': Tahoe secures massive conservation deal in Martis Valley",
+   "date": "2026-12-17",
+   "url": "https://www.msn.com/en-us/news/other/historic-milestone-tahoe-secures-massive-conservation-deal-in-martis-valley/ar-AA2jMWpS",
+   "hit_count": 0,
+   "snippets": [
+    "The 7,539-acre property was slated for hundreds of luxury homes."
+   ],
+   "detail": "SFGATE on MSN",
+   "verified": false,
+   "contexts": [],
+   "keywords": {},
+   "outside_basin": false
+  },
+  {
+   "category": "press",
+   "source": "Bing News",
+   "title": "A New Era on Lake Tahoe’s West Shore: Homewood Mountain Resort Opens $30M Gondola",
+   "date": "2026-12-17",
+   "url": "https://www.snowsportsnews.com/news/a-new-era-on-lake-tahoe-s-west-shore-homewood-mountain-resort-opens-30m-gondola/",
    "hit_count": 2,
    "snippets": [
-    "...advance FlyTahoe’s proposed sustainable water transit network, which is highlighted in the Lake Tahoe Regional Transportation Plan (RTP) and remains subject to Tahoe Regional Planning Agency (TRPA) permits and approvals that FlyTahoe is actively working to obtain. Share this story News City council approves $80,000 for ‘band aid’ motel voucher pro..."
+    "...pullback that forced the resort to close entirely for the 2024/25 winter—ownership groups JMA Ventures, Discovery Land Company, and Mohari Hospitality secured Tahoe Regional Planning Agency (TRPA) approvals in early 2025 alongside binding written commitments that Homewood will remain open to the public. The gondola serves as the centerpiece of the..."
+   ],
+   "detail": "snowsportsnews",
+   "verified": true,
+   "contexts": [],
+   "keywords": {},
+   "outside_basin": false
+  },
+  {
+   "category": "press",
+   "source": "Bing News",
+   "title": "Tahoe Earth Institute seeks to bolster environmental goals through relationship with place",
+   "date": "2026-12-17",
+   "url": "https://www.tahoedailytribune.com/news/tahoe-earth-institute-seeks-to-bolster-environmental-goals-through-relationship-with-place/",
+   "hit_count": 1,
+   "snippets": [
+    "...orest ecosystem, many of the institute’s projects coincide with forest health. Tied to that concept is the institute’s Trees to Transit in partnership with the Tahoe Regional Planning Agency. Trees to Transit uses wood from forest health projects to build bus shelters. The program partners with South Tahoe High School to build the shelter as part o..."
    ],
    "detail": "Tahoe Daily Tribune",
    "verified": true,
@@ -558,18 +789,54 @@
    "outside_basin": false
   },
   {
-   "category": "press",
-   "source": "South Tahoe Now",
-   "title": "FlyTahoe secures MONTE operating lease terms for Vessev VS–9 Electric Hydrofoil",
+   "category": "meeting",
+   "source": "Douglas County",
+   "title": "Meeting Name, Audit Committee - Supplemental",
    "date": "2026-12-16",
-   "url": "https://southtahoenow.com/12/15/2026/flytahoe-secures-monte-operating-lease-terms-for-vessev-vs-9-electric-hydrofoil",
+   "url": "https://douglascountynv.granicus.com/AgendaViewer.php?view_id=1&clip_id=2092",
    "hit_count": 1,
    "snippets": [
-    "...advance FlyTahoe’s proposed sustainable water transit network, which is highlighted in the Lake Tahoe Regional Transportation Plan (RTP) and remains subject to Tahoe Regional Planning Agency permits and approvals that FlyTahoe is actively working to obtain. The post FlyTahoe secures MONTE operating lease terms for Vessev VS–9 Electric Hydrofoil app..."
+    "p.2: ...Total Revenues 33,900 280,282 85,507 (194,775) Expenditures Current Public works Erosion control (TRPA) mitigation Services and supplies - 36,527 - (36,527) Stormwater Salaries and wag..."
    ],
-   "detail": "South Tahoe Now",
+   "detail": "Agenda",
    "verified": true,
-   "contexts": [],
+   "contexts": [
+    {
+     "type": "Agenda item",
+     "title": "Variance Actual vs. Final Original Final Budget Budget Budget Actual Over (Under) Revenues Intergovernmental revenues Federal grants -$ 196,382$ 8,882$ (187,500)$ Charges for Service - - 853 853…",
+     "pages": [
+      2
+     ],
+     "count": 1,
+     "in_title": false
+    }
+   ],
+   "keywords": {},
+   "outside_basin": false
+  },
+  {
+   "category": "meeting",
+   "source": "Douglas County",
+   "title": "Meeting Name, Audit Committee",
+   "date": "2026-12-16",
+   "url": "https://d3n9y02raazwpg.cloudfront.net/douglascountynv/71708eb4-ece7-11f1-ae93-005056a84798-4b50c5b5-ef67-4e80-82ac-7b28f0e57fa1-1796945160.pdf",
+   "hit_count": 1,
+   "snippets": [
+    "p.177: ...- Total Revenues 33,900 280,282 85,507 (194,775) Expenditures Current Public works Erosion control (TRPA) mitigation Services and supplies - 36,527 - (36,527) Stormwater Salaries and wages 468,967 221,313 221,313 - Employee Be..."
+   ],
+   "detail": "Agenda packet",
+   "verified": true,
+   "contexts": [
+    {
+     "type": "Agenda item",
+     "title": "144 Schedule of Revenues, Expenditures and Changes in the Fund Balance – Budget to Actual - Stormwater Fund Year Ended June 30, 2026 Variance Actual vs. Final Original Final Budget Budget Budget…",
+     "pages": [
+      177
+     ],
+     "count": 1,
+     "in_title": false
+    }
+   ],
    "keywords": {},
    "outside_basin": false
   },
@@ -912,58 +1179,6 @@
    "source": "El Dorado County",
    "title": "Board of Supervisors",
    "date": "2026-12-15",
-   "url": "https://eldorado.legistar1.com/eldorado/attachments/40231d31-2573-4ae9-88e9-d25113275997.pdf",
-   "hit_count": 1,
-   "snippets": [
-    "p.2: ...t-term vacation rentals in some areas of the County adversely affects residential character, neighborhood stability, public safety, and quality of life. E. The Tahoe Regional Planning Agency has introduced neighborhood compatibility criteria in its Performance Review System to local jurisdictions within the Tahoe Basin, including El Dorado County,..."
-   ],
-   "detail": "Attachment: 2A - Ordinance for 2nd Reading and Final Passage.pdf",
-   "verified": true,
-   "contexts": [
-    {
-     "type": "Agenda item",
-     "title": "E. The Tahoe Regional Planning Agency has introduced neighborhood compatibility criteria in its Performance Review System to local jurisdictions within the Tahoe Basin, including El Dorado County, in…",
-     "pages": [
-      2
-     ],
-     "count": 1,
-     "in_title": true
-    }
-   ],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "meeting",
-   "source": "El Dorado County",
-   "title": "Board of Supervisors",
-   "date": "2026-12-15",
-   "url": "https://eldorado.legistar1.com/eldorado/attachments/6e3ccaef-ab7d-411b-9d5f-40faa86e4ecf.pdf",
-   "hit_count": 1,
-   "snippets": [
-    "p.1: ...t-term vacation rentals in some areas of the County adversely affects residential character, neighborhood stability, public safety, and quality of life. E. The Tahoe Regional Planning Agency has introduced neighborhood compatibility criteria in its Performance Review System to local jurisdictions within the Tahoe Basin, including El Dorado County,..."
-   ],
-   "detail": "Attachment: 2B - Ordinance Redline Revised.pdf",
-   "verified": true,
-   "contexts": [
-    {
-     "type": "Agenda item",
-     "title": "E. The Tahoe Regional Planning Agency has introduced neighborhood compatibility criteria in its Performance Review System to local jurisdictions within the Tahoe Basin, including El Dorado County, in…",
-     "pages": [
-      1
-     ],
-     "count": 1,
-     "in_title": true
-    }
-   ],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "meeting",
-   "source": "El Dorado County",
-   "title": "Board of Supervisors",
-   "date": "2026-12-15",
    "url": "https://eldorado.legistar1.com/eldorado/attachments/46bdf14d-bb5a-4d88-9fe5-69afecf2022a.pdf",
    "hit_count": 1,
    "snippets": [
@@ -1003,6 +1218,32 @@
      "title": "MEMORANDUM OF UNDERSTANDING",
      "pages": [
       35
+     ],
+     "count": 1,
+     "in_title": false
+    }
+   ],
+   "keywords": {},
+   "outside_basin": false
+  },
+  {
+   "category": "meeting",
+   "source": "El Dorado County",
+   "title": "Board of Supervisors",
+   "date": "2026-12-15",
+   "url": "https://eldorado.legistar1.com/eldorado/attachments/e4dc73d2-fd42-4305-909f-0500e5761cd4.pdf",
+   "hit_count": 1,
+   "snippets": [
+    "p.29: ...een cents ($46.15). Eligible employees are those employees who meet one of the following criteria: 1. The employee resides in the Tahoe Basin (defined as the Tahoe Regional Planning Agency jurisdiction boundary around Lake Tahoe); EDC LEMA MOU 24"
+   ],
+   "detail": "Attachment: Executed MOU Law Enforcement.pdf",
+   "verified": true,
+   "contexts": [
+    {
+     "type": "Staff report",
+     "title": "Between",
+     "pages": [
+      29
      ],
      "count": 1,
      "in_title": false
@@ -1212,6 +1453,32 @@
    "source": "City of South Lake Tahoe",
    "title": "Name, 12 15 2026 City Council and South Tahoe Redevelopment Successor Agency",
    "date": "2026-12-15",
+   "url": "https://slt.granicus.com/MinutesViewer.php?view_id=6&clip_id=2532&doc_id=0f3d2025-fa53-11f1-ae93-005056a84798",
+   "hit_count": 2,
+   "snippets": [
+    "p.5: ...cilmember Gonzalez as an alternate • El Dorado Countywide Oversight Board: Appointed by City Selection Committee with interest from Councilmember Gonzalez • Tahoe Regional Planning Agency Governing Board: Mayor Pro Tem Friedrich, alternate is Councilmember Jinkens, TRPA Advisory Planning Commission representative is Council Representative Robe..."
+   ],
+   "detail": "Minutes",
+   "verified": true,
+   "contexts": [
+    {
+     "type": "Minutes",
+     "title": "Minutes",
+     "pages": [
+      5
+     ],
+     "count": 2,
+     "in_title": false
+    }
+   ],
+   "keywords": {},
+   "outside_basin": false
+  },
+  {
+   "category": "meeting",
+   "source": "City of South Lake Tahoe",
+   "title": "Name, 12 15 2026 City Council and South Tahoe Redevelopment Successor Agency",
+   "date": "2026-12-15",
    "url": "https://d3n9y02raazwpg.cloudfront.net/slt/2b7b8dac-e475-11f1-9c50-005056a84798-a46f09dc-9e91-435c-b67c-6c8b6c1f1dbb-1796856075.pdf",
    "hit_count": 4,
    "snippets": [
@@ -1273,22 +1540,6 @@
   {
    "category": "press",
    "source": "Bing News",
-   "title": "First electric ferry service at Lake Tahoe moves forward with lease agreement",
-   "date": "2026-12-15",
-   "url": "https://www.carsonnow.org/12/15/2026/first-electric-ferry-service-at-lake-tahoe-moves-forward-with-lease-agreement",
-   "hit_count": 2,
-   "snippets": [
-    "...advance FlyTahoe’s proposed sustainable water transit network, which is highlighted in the Lake Tahoe Regional Transportation Plan (RTP) and remains subject to Tahoe Regional Planning Agency (TRPA) permits and approvals that FlyTahoe is actively working to obtain. About FlyTahoe Featuring America’s first electric flying ferry, FlyTahoe is developin..."
-   ],
-   "detail": "Carson Now",
-   "verified": true,
-   "contexts": [],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "press",
-   "source": "Bing News",
    "title": "FlyTahoe secures lease terms for first electric hydrofoil",
    "date": "2026-12-15",
    "url": "https://www.workboat.com/flytahoe-secures-lease-terms-for-first-electric-hydrofoil",
@@ -1305,30 +1556,14 @@
   {
    "category": "press",
    "source": "Bing News",
-   "title": "FlyTahoe signs lease term sheet for first electric ferry on Lake Tahoe",
-   "date": "2026-12-15",
-   "url": "https://www.msn.com/en-us/news/other/flytahoe-signs-lease-term-sheet-for-first-electric-ferry-on-lake-tahoe/ar-AA2jCSSd",
+   "title": "Team Blair Tahoe Named Number One Real Estate Team in Lake Tahoe and Tahoe City by RealTrends Top Realtors 2026",
+   "date": "2026-12-14",
+   "url": "https://www.usatoday.com/press-release/story/62485/team-blair-tahoe-named-number-one-real-estate-team-in-lake-tahoe-and-tahoe-city-by-realtrends-top-realtors-2026/",
    "hit_count": 0,
    "snippets": [
-    "FlyTahoe signed a fully underwritten lease term sheet for its first Lake Tahoe electric hydrofoil ferry, a Vessev VS-9. The zero-emissions, low-wake plan still needs regulatory approval and targets ..."
+    "Team Blair Tahoe of Compass has been named the number one team in Lake Tahoe and Tahoe City in the RealTrends Verified ..."
    ],
-   "detail": "KRNV on MSN",
-   "verified": false,
-   "contexts": [],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "press",
-   "source": "Bing News",
-   "title": "Lake Tahoe’s Electric “Flying Ferry” Just Lined Up Financing for Its First Boat",
-   "date": "2026-12-15",
-   "url": "https://www.activenorcal.com/lake-tahoes-electric-flying-ferry-just-lined-up-financing-for-its-first-boat/",
-   "hit_count": 0,
-   "snippets": [
-    "FlyTahoe has lined up lease financing for its first electric hydrofoil ferry, a step toward passenger service across Lake Tahoe pending approval."
-   ],
-   "detail": "Active NorCal",
+   "detail": "USA TODAY",
    "verified": false,
    "contexts": [],
    "keywords": {},
@@ -1340,15 +1575,12 @@
    "title": "Trees to Transit project to build new bus shelters for local community",
    "date": "2026-12-14",
    "url": "https://www.woodworkingnetwork.com/news/woodworking-industry-news/trees-transit-project-build-new-bus-shelters-local-community",
-   "hit_count": 5,
+   "hit_count": 0,
    "snippets": [
-    "...egional transit network while supporting forest health projects, career education, and the local economy. Photos by Thea Schwartz LAKE TAHOE, Nev./Calif. — The Tahoe Regional Planning Agency ( TRPA ) is leading a new Trees to Transit project that kicked off last week with a hands-on tree milling demonstration at the Lake Tahoe Community College (LT...",
-    "...ool to see how everything connects and know that we’ll take part in turning these trees into something our community can use.” Trees to Transit brings together TRPA, the Tahoe Wood project, the Tahoe Transportation District (TTD), and local education and industry partners to demonstrate how trees removed through local fore...",
-    "...with installation anticipated in spring 2027. “This project connects two important needs in the Tahoe Basin,” Kira Richardson, senior transportation planner at TRPA, said. “We have trees being removed as part of forest health work and a need for more transit shelters throughout the basin. Trees to Transit creates a pathway...",
-    "...a model for the basin to bring forest management, wood manufacturing, and community infrastructure together.” The milling demonstration was co-organized by the Tahoe Regional Planning Agency, Lake Tahoe Community College, South Tahoe High School, Cody’s Tree Service, Sierra Business Council, Tahoe Resource Conservation District, and the Tahoe Wood..."
+    "More than 100 high school and community college students took part in the milling demonstration by Cody’s Tree Service at Lake Tahoe Community College. Participants got to see firsthand how trees can ..."
    ],
    "detail": "Woodworking Network",
-   "verified": true,
+   "verified": false,
    "contexts": [],
    "keywords": {},
    "outside_basin": false
@@ -1374,22 +1606,6 @@
   {
    "category": "press",
    "source": "Bing News",
-   "title": "Team Blair Tahoe Named Number One Real Estate Team in Lake Tahoe and Tahoe City by RealTrends Top Realtors 2026",
-   "date": "2026-12-14",
-   "url": "https://www.usatoday.com/press-release/story/62485/team-blair-tahoe-named-number-one-real-estate-team-in-lake-tahoe-and-tahoe-city-by-realtrends-top-realtors-2026/",
-   "hit_count": 0,
-   "snippets": [
-    "Team Blair Tahoe of Compass has been named the number one team in Lake Tahoe and Tahoe City in the RealTrends Verified ..."
-   ],
-   "detail": "USA TODAY",
-   "verified": false,
-   "contexts": [],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "press",
-   "source": "Bing News",
    "title": "Incline Village Real Estate Specialists Team Blair Tahoe Named Number One Team in Lake Tahoe by RealTrends | Best Realtors Lakefront Homes",
    "date": "2026-12-14",
    "url": "https://www.usatoday.com/press-release/story/62480/incline-village-real-estate-specialists-team-blair-tahoe-named-number-one-team-in-lake-tahoe-by-realtrends-best-realtors-lakefront-homes/",
@@ -1405,20 +1621,16 @@
   },
   {
    "category": "press",
-   "source": "Bing News",
+   "source": "Google News",
    "title": "Progress with Purpose",
    "date": "2026-12-13",
-   "url": "https://www.tahoedailytribune.com/news/progress-with-purpose/",
-   "hit_count": 8,
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBYQm13dDV0eDZXNW16eXRyNGx2b2RWTXVUQzNsQS1hbGpXRWk0T1FVWVV3aXFJLWFtT0ZUMXBmdVZVb1cyTTdNVHFaX0FDeWFSb2RfN3NEbW9hMjJMREpRaWMyVVV3VExRdERSbGZ3?oc=5",
+   "hit_count": 0,
    "snippets": [
-    "Progress with Purpose | TahoeDailyTribune.com Breaking News - YOUR AD HERE » Progress with Purpose News News | Dec 13, 2026 Hayley Williamson | TRPA Share this story A A Some of the most important work happening at Lake Tahoe isn’t always easy to see. It’s happening in our forests, in conversations about h...",
-    "...s time, perseverance, and partnership. But looking around the Tahoe Basin today, 2026 was clearly a year of significant, on-the-ground progress. This year, the Tahoe Regional Planning Agency (TRPA) and our many Lake Tahoe Environmental Improvement Program partners, known as Team Tahoe, advanced projects and programs to confront both long-standing c...",
-    "...re Adapted Communities grew to 115 as more neighborhoods came together to increase wildfire resilience. Lake Tahoe itself is also more protected than ever. The TRPA Governing Board supported stronger aquatic invasive species protocols with mandatory decontaminations at boat inspection stations. Increased paddler outreach a...",
-    "...e kept millions of pounds of clarity-harming pollutants out of the lake since the Lake Tahoe Total Maximum Daily Load program began in 2011. Just as important, TRPA continued updating environmental standards to ensure the policies guiding this work are meaningful, achievable, and grounded in the best-available science. The...",
-    "...challenge that faces Tahoe communities today. We know that protecting the environment and supporting the people who call this place home must go hand in hand. TRPA’s initiative, Cultivating Community, Conserving the Basin, is exploring ways to reduce barriers to housing and encourage more affordable homes in walkable neig..."
+    "Progress with Purpose - Tahoe Daily Tribune"
    ],
    "detail": "Tahoe Daily Tribune",
-   "verified": true,
+   "verified": false,
    "contexts": [],
    "keywords": {},
    "outside_basin": false
@@ -1428,29 +1640,13 @@
    "source": "Bing News",
    "title": "Its future once in peril, Tahoe's Homewood ski resort opens with new gondola",
    "date": "2026-12-13",
-   "url": "https://www.msn.com/en-us/news/other/its-future-once-in-peril-tahoes-homewood-ski-resort-opens-with-new-gondola/ar-AA2jrXdU",
+   "url": "https://www.msn.com/en-us/travel/outdoor-activities/its-future-once-in-peril-tahoe-s-homewood-ski-resort-opens-with-new-gondola/ar-AA2jrXdU",
    "hit_count": 0,
    "snippets": [
     "A $30 million gondola marks a new era for Tahoe's Homewood Mountain Resort."
    ],
    "detail": "SFGATE on MSN",
    "verified": false,
-   "contexts": [],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "press",
-   "source": "Bing News",
-   "title": "Incline Village-Based Realtor Matthew Schorr Lists Incline Village Lake View Home For $7,195,000 Top Real Estate Team In Lake Tahoe, Team Blair",
-   "date": "2026-12-13",
-   "url": "https://menafn.com/1112111549/Incline-Village-Based-Realtor-Matthew-Schorr-Lists-Incline-Village-Lake-View-Home-For-7195000-Top-Real-Estate-Team-In-Lake-Tahoe-Team-Blair",
-   "hit_count": 2,
-   "snippets": [
-    "...attached garage and a lot that runs from street to street. The owner reports recent upgrades that include a generator, HVAC, hot water and new appliances. The Tahoe Regional Planning Agency (TRPA) also re-scored the parcel recently, granting more than 5,500 square feet of land coverage, with over 2,000 square feet newly available for hardscaping o..."
-   ],
-   "detail": "MENAFN",
-   "verified": true,
    "contexts": [],
    "keywords": {},
    "outside_basin": false
@@ -2333,22 +2529,6 @@
    "outside_basin": false
   },
   {
-   "category": "press",
-   "source": "Bing News",
-   "title": "Beach Boys’ Mike Love listed Lake Tahoe home for $43 million just months before his death",
-   "date": "2026-12-02",
-   "url": "https://www.msn.com/en-us/news/other/beach-boys-mike-love-listed-lake-tahoe-home-for-43-million-just-months-before-his-death/ar-AA2iJ1Zx",
-   "hit_count": 0,
-   "snippets": [
-    "Months before his death at 85, Beach Boys legend Mike Love put his $43 million Lake Tahoe estate up for sale. His real estate agent reveals why."
-   ],
-   "detail": "Closer Weekly on MSN",
-   "verified": false,
-   "contexts": [],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
    "category": "meeting",
    "source": "City of South Lake Tahoe",
    "title": "Name, 12 01 2026 City Council",
@@ -2547,769 +2727,6 @@
    "contexts": [],
    "keywords": {},
    "outside_basin": false
-  },
-  {
-   "category": "press",
-   "source": "Google News",
-   "title": "Mr. Honey Do Explains What California's New Two-ADU Law Means for Lake Tahoe Homeowners - The Courier-Journal",
-   "date": "2026-11-21",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNYkNvQWMxdUxEZUdGR2J5SHJPTFYzdjFxeGxwTTJ6ellqVVdwdEZZR25IOG9WZ052amN4b1BYQ2hJUUsybjJmM3Q4MGxmcDFYVDhiQXkwaWJnS013MEg3QVczVnh2QnhRbXpoRVpwbDNGWlN3b1BxMjhNbXFHUllTNFpkamNLVVIwU3dGR3c1WTAyanVraXZuR0hEcDdJN0RqaWoxX2hCaVhDMHBEaEI3RlBDQUJkb24xcmM2a2VwaXY3RHphd1ZHclhzMkdUS3BoMkVtQTZKazhrNDRXUEE?oc=5",
-   "hit_count": 0,
-   "snippets": [
-    "Mr. Honey Do Explains What California's New Two-ADU Law Means for Lake Tahoe Homeowners - The Courier-Journal"
-   ],
-   "detail": "The Courier-Journal",
-   "verified": false,
-   "contexts": [],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "meeting",
-   "source": "Douglas County",
-   "title": "Meeting Name, Board of County Commissioners",
-   "date": "2026-11-19",
-   "url": "https://d3n9y02raazwpg.cloudfront.net/douglascountynv/23c45c5f-c4db-11f0-a7da-005056a89546-4b50c5b5-ef67-4e80-82ac-7b28f0e57fa1-1794614201.pdf",
-   "hit_count": 17,
-   "snippets": [
-    "p.22: ...Yeah. Vice Chairman Tolbert speaks: Can I? Ms. Walker speaks: Please do. Vice Chairman Tolbert speaks: So I had the pleasure of attending a recent TRPA meeting where they presented the data that they were receiving about the clarity of the recent study. So I was surprised because I don't think a lot of people...",
-    "p.22: ...lot of other potential, the shrimp invasive species. So I guess what my question is how is NDEP participating or supporting that research with UC Davis, and TRPA, and the other members of the organization to research these factors? Because it could be that the lake herself is fighting back on her own and that some of t...",
-    "p.23: ...tchments that give us credit and one of them is through road operations. We do have some private parcel BMP registrations and we have to work closely with the Tahoe Regional Planning Agency to make sure that those certificates are kept current and updated periodically. And then we also have several water quality improvement projects, and those ar...",
-    "p.23: ...ould need to occur. The Stateline stormwater area is the casino corridor, they have a shared stormwater treatment facility. And we were able to work with the Tahoe Regional Planning Agency to get their BMP certificates instated because they didn't actually have them for a long time. As you can imagine, it's quite an urban area, so it does produ...",
-    "p.24: DOUGLAS COUNTY BOARD OF COMMISSIONERS MEETING OF OCTOBER 15, 2026 October 15, 2026 them when needed and coordinating with the Tahoe Regional Planning Agency on private parcel BMP certificates and updates. We have about 215 credits right now, so I feel fairly confident if we can continue at the level that we have..."
-   ],
-   "detail": "Agenda packet",
-   "verified": true,
-   "contexts": [
-    {
-     "type": "Agenda item",
-     "title": "Vice Chairman Tolbert speaks: So I had the pleasure of attending a recent TRPA meeting where they presented the data that they were receiving about the clarity of the recent study. So I was surprised…",
-     "pages": [
-      22
-     ],
-     "count": 2,
-     "in_title": true
-    },
-    {
-     "type": "Agenda item",
-     "title": "them when needed and coordinating with the Tahoe Regional Planning Agency on private parcel BMP certificates and updates. We have about 215 credits right now, so I feel fairly confident if we can…",
-     "pages": [
-      24
-     ],
-     "count": 1,
-     "in_title": true
-    },
-    {
-     "type": "Agenda item",
-     "title": "Tom Dallaire, Community Development Director, speaks: Yeah. It's April 15th through October 15th when the construction season is in effect. So April 15th, or I'm sorry, October 15th is when it closes…",
-     "pages": [
-      27
-     ],
-     "count": 1,
-     "in_title": true
-    },
-    {
-     "type": "Agenda item",
-     "title": "Ms. Walker speaks: Okay. I'm going to kind of skip through some of these slides because I feel like Jason covered them pretty well. But we do have plans that kind of direct our activities over time…",
-     "pages": [
-      23
-     ],
-     "count": 1,
-     "in_title": false
-    },
-    {
-     "type": "Agenda item",
-     "title": "It's really hard to separate where stormwater runoff goes and whose runoff it is coming from. If it's coming from County maintained roads then that's considered County runoff; however, NDOT maintains…",
-     "pages": [
-      23
-     ],
-     "count": 1,
-     "in_title": false
-    },
-    {
-     "type": "Agenda item",
-     "title": "Ms. Walker speaks: Okay, so there are some challenges for us to implement the TMDL. There's not as many as there used to be, but there are 11 general improvement districts in Lake Tahoe just within…",
-     "pages": [
-      25
-     ],
-     "count": 2,
-     "in_title": false
-    },
-    {
-     "type": "Agenda item",
-     "title": "if they're not, we have to do internal maintenance with our existing Stormwater staff. So that has to be proven every year. You have to do the inspections on the roads four times a year; three times…",
-     "pages": [
-      26
-     ],
-     "count": 2,
-     "in_title": false
-    },
-    {
-     "type": "Agenda item",
-     "title": "Mr. Dallaire speaks: I'd just like to add the Recorder's Office is who has the file type, not the Assessor's. Yeah. No, it's the Recorder's Office. And we worked with Shawnyne on this and she has…",
-     "pages": [
-      52
-     ],
-     "count": 1,
-     "in_title": false
-    },
-    {
-     "type": "Agenda item",
-     "title": "Mr. Kirkland speaks: All right. So basically, we have about four total recommendations. There are a couple options. So the first recommendation is basically administrative updates. So one of the…",
-     "pages": [
-      52
-     ],
-     "count": 1,
-     "in_title": false
-    },
-    {
-     "type": "Agenda item",
-     "title": "The other thing we found with some of these other programs is you can track the TDRs, but it's really creating a system where both the seller and the buyer have easy access to information. So a lot…",
-     "pages": [
-      53
-     ],
-     "count": 2,
-     "in_title": false
-    },
-    {
-     "type": "Attachment",
-     "title": "MULLER PARKWAY PHASE 5 – ADDITIONAL DESIGN SERVICES",
-     "pages": [
-      384
-     ],
-     "count": 3,
-     "in_title": false
-    }
-   ],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "meeting",
-   "source": "Placer County",
-   "title": "Zoning Administrator / Parcel Review Committee: November 19, 2026 ZA/PRC Hearing",
-   "date": "2026-11-19",
-   "url": "https://www.placer.ca.gov/AgendaCenter/ViewFile/Agenda/_11192026-6701",
-   "hit_count": 0,
-   "snippets": [],
-   "detail": "Agenda",
-   "verified": true,
-   "contexts": [
-    {
-     "type": "Agenda item",
-     "title": "10:25 AM 6. PLANNING SERVICES DIVISION A. 8336 Golden Avenue Variance (PLN26-00319), Supervisorial District 5 1. Conduct a public hearing to consider a request from the applicant John Shoberg, on…",
-     "pages": [
-      4
-     ],
-     "count": 1,
-     "in_title": false
-    }
-   ],
-   "keywords": {
-    "accessory dwelling unit": {
-     "count": 1,
-     "snippets": [
-      "p.4: ...ations in land use limitations). b. Approve a Variance to allow for the construction of a 517 -square-foot detached garage with a 1,186-square-foot two-story accessory dwelling unit above to be located 39 feet from the centerline of the traveled way of Golden Avenue, whereas 45 feet from the centerline of the traveled way is otherwise re..."
-     ]
-    }
-   },
-   "outside_basin": false
-  },
-  {
-   "category": "meeting",
-   "source": "Douglas County",
-   "title": "Meeting Name, Stormwater Task Force",
-   "date": "2026-11-18",
-   "url": "https://d3n9y02raazwpg.cloudfront.net/douglascountynv/e6fd7ea6-d719-11f1-9c50-005056a84798-4b50c5b5-ef67-4e80-82ac-7b28f0e57fa1-1794588233.pdf",
-   "hit_count": 10,
-   "snippets": [
-    "p.164: ...commissions/meetings include but are not limited to the: Nevada Association of Counties; Carson Water Subconservancy District; Lake Tahoe Visitors Authority; Tahoe Regional Planning Agency; Law Library; NevadaWorks; Carson Valley Chamber of Commerce, Carson Valley Visitors Authority; Tahoe Douglas Visitors Authority; Lake Tahoe South Shore Cha...",
-    "p.178: ...0 $100,000 $100,000 $100,000 Restricted Funds Expense (Falcon Settlement/Kahle Drive WQ Improvements) $50,000 $50,000 $23,267 $23,267 Restricted Funds Expense (TRPA) $15,000 $15,000 $15,000 $15,000 Restricted Funds Expense (Stormwater Monitoring) $32,876 $32,876 $43,833 $43,833 $523,821 $523,821 $471,684 $471,684 Capital P...",
-    "p.537: ...ve impervious surface on our land. Yes, it's called the American dream, home ownership, a house and a driveway. All parcels in Tahoe Township are mandated by TRPA to install functioning BMPs, including gravel. These are designed to collect and retain all waters on the property. Accreditation is awarded to the propertie...",
-    "p.537: ...ing BMPs, including gravel. These are designed to collect and retain all waters on the property. Accreditation is awarded to the properties that participate. TRPA issues a certificate of completion, what a concept. Work with the property owners to minimize their impact on the environment. We are led to believe that the...",
-    "p.572: ...Watersheds and Water Quality Program Manager, speaks: Thank you, Chair and other Commissioners. I'm the Watersheds and Water Quality Program Manager for the Tahoe Regional Planning Agency. I'm here to speak in support of the proposed Douglas County Stormwater Utility that's going to provide dedicated funding for stormwater operation and mainten..."
-   ],
-   "detail": "Agenda packet",
-   "verified": true,
-   "contexts": [
-    {
-     "type": "Staff report",
-     "title": "Drainage and Flood Control",
-     "pages": [
-      164
-     ],
-     "count": 1,
-     "in_title": false
-    },
-    {
-     "type": "Attachment",
-     "title": "Packet Pg. 531",
-     "pages": [
-      178
-     ],
-     "count": 1,
-     "in_title": false
-    },
-    {
-     "type": "Attachment",
-     "title": "A RESOLUTION ESTABLISHING",
-     "pages": [
-      594,
-      597,
-      644,
-      747
-     ],
-     "count": 4,
-     "in_title": false
-    },
-    {
-     "type": "Public comment",
-     "title": "Stormwater Utility Rate Study Workshop – Public Feedback",
-     "pages": [
-      537,
-      572
-     ],
-     "count": 4,
-     "in_title": false
-    }
-   ],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "meeting",
-   "source": "Incline Village General Improvement District",
-   "title": "Meeting of the IVGID Board of Trustees",
-   "date": "2026-11-18",
-   "url": "https://ivgid.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2905,plainText=false)",
-   "hit_count": 8,
-   "snippets": [
-    "p.9: ...vice, recreation, and resource management uses. The Incline Village Commercial Regulatory Zone includes the following special designations as defined in TRPA Code of Ordinances Section 11.6.3, Special Designations: a) Preferred Affordable Housing Area b) Scenic Restoration Area Parking areas should be developed,...",
-    "p.10: ...at 20% of those units are/at below 30% AMI. • 30-Year Restriction: Draft language for the deed covenant ensuring a 30-year affordability period. 1 TRPA File WCSD LCAP2010-0114 – 6-3-2010 Tahoe Transportation District Board/Commission Meeting Agenda Packet - April 1, 2026 ~ Page 78 ~ Page 10 of 39",
-    "p.24: ...vice, recreation, and resource management uses. The Incline Village Commercial Regulatory Zone includes the following special designations as defined in TRPA Code of Ordinances Section 11.6.3, Special Designations: a) Preferred Affordable Housing Area b) Scenic Restoration Area Parking areas should be developed,...",
-    "p.25: ...32,960 Planters 829 Total Existing Coverage Sq. Ft. 99,590 Excess Coverage Sq. Ft. 19,433 Although the existing coverage is grandfathered in with the Tahoe Regional Planning Agency (TRPA), should redevelopment occur on the site, the excess coverage would need to be mitigated with TRPA. In 2021, upon ownership by TTD, TRPA required...",
-    "p.25: ...s. It is important to note that to expend the FTA 5339 funds on demolition, TTD will need to have a project identified and the NEPA process completed. 1 TRPA File WCSD LCAP2010-0114 – 6-3-2010 Tahoe Transportation District Board Agenda Packet - December 3, 2025 ~ Page 141 ~ Page 25 of 39"
-   ],
-   "detail": "Agenda packet",
-   "verified": true,
-   "contexts": [
-    {
-     "type": "Staff report",
-     "title": "Update and Possible Action – 771 Southwood Boulevard Parcel Disposition",
-     "pages": [
-      9,
-      10
-     ],
-     "count": 2,
-     "in_title": false
-    },
-    {
-     "type": "Staff report",
-     "title": "Presentation on Federal Transit Administration Options for Real Property at 771",
-     "pages": [
-      24,
-      25
-     ],
-     "count": 6,
-     "in_title": false
-    }
-   ],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "meeting",
-   "source": "Incline Village General Improvement District",
-   "title": "Meeting of the IVGID Board of Trustees",
-   "date": "2026-11-18",
-   "url": "https://ivgid.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2923,plainText=false)",
-   "hit_count": 3,
-   "snippets": [
-    "p.3: ...stop near the new administration building. Goals would be refined depending on TTD’s response. • Anticipated benefits: workforce housing; a start on the 2015 TRPA Incline Village/Crystal Bay Area plan; more options for the District, including administrative space plus workforce housing; reimbursement of the acquisition c...",
-    "p.33: ...no real need for such a wide breadth of housing, but many Basin studies and local housing workshops over the years suggest otherwise. As example, the February TRPA housing assessment reports that the unmet housing demand in Washoe Tahoe is estimated at more than 500 units for AMI up to 60% and another 600+ units for AMI...",
-    "p.37: 2 workshops over the years suggest otherwise. As example, the February TRPA housing assessment reports that the unmet housing demand in Washoe Tahoe is estimated at more than 500 units for AMI up to 60% and another 600+ units for AMI..."
-   ],
-   "detail": "Minutes",
-   "verified": true,
-   "contexts": [
-    {
-     "type": "Minutes",
-     "title": "Minutes",
-     "pages": [
-      3,
-      33,
-      37
-     ],
-     "count": 3,
-     "in_title": false
-    }
-   ],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "meeting",
-   "source": "Tahoe Douglas Fire Protection District",
-   "title": "Board of Trustees",
-   "date": "2026-11-18",
-   "url": "https://tahoefire.org/wp-content/uploads/2026/11/Board-Book-111826.pdf",
-   "hit_count": 13,
-   "snippets": [
-    "p.5: ...ands building located next to the reinstated easement. He stated that the project currently being proposed differs from what was originally submitted to the Tahoe Regional Planning Agency (TRPA). He suggested the project having a direct access point from Highway 50 to reduce traffic concerns on Elks Point Road. Elisabeth Lernhardt spoke ab...",
-    "p.5: ...on Elks Point Road. Elisabeth Lernhardt spoke about the proposed Spooner summit roundabout, encouraging support for a trumpet interchange. She discussed TRPA oversight committee proposals related to fire prevention, fuel reduction, homeowner insurance and a request for an emergency evacuation study. She provided...",
-    "p.6: ...2026 6. Trustee Comments Chaiman Johnson thanked the public for their comments and encouraged them to direct their concerns to Douglas County Planning and TRPA. Vice Chair Noyes shared that she attended the 9/11 commemoration at Station 23 and appreciated the simple, meaningful ceremony and the opportunity to part...",
-    "p.20: ...Prevention staff to travel to the site, conduct a detailed multi-zone fuel hazard analysis, assess structural hardening vulnerabilities, coordinate potential TRPA tree removal permits, and issue formal documentation through the District’s inspection system. These activities involve dedicated inspector field hours, vehi...",
-    "p.22: ...will be charged for the on-site inspection and issuance of a tree permit authorizing removal, pruning, or vegetation modification under the authority of the Tahoe Regional Planning Agency (TRPA) and the Fire District. The inspection verifies that proposed tree work complies with TRPA regulations, defensible space standards, and applicable fire..."
-   ],
-   "detail": "Agenda packet",
-   "verified": true,
-   "contexts": [
-    {
-     "type": "Attachment",
-     "title": "Fees for Service – Effective January October 1, 20276",
-     "pages": [
-      20,
-      22,
-      28
-     ],
-     "count": 9,
-     "in_title": false
-    },
-    {
-     "type": "Minutes",
-     "title": "Minutes 09 23 2026",
-     "pages": [
-      5,
-      6
-     ],
-     "count": 4,
-     "in_title": false
-    }
-   ],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "meeting",
-   "source": "Tahoe Douglas Fire Protection District",
-   "title": "Board of Trustees",
-   "date": "2026-11-18",
-   "url": "https://tahoefire.org/wp-content/uploads/2026/11/Board-Book-Fire-Chief-Selection-2.pdf",
-   "hit_count": 3,
-   "snippets": [
-    "p.26: ...s of service to the District or his unwavering dedication to the community, he is an ideal choice for Fire Chief. Given my responsibility for the safety of 80 TRPA staff members and our Governing Board, the choice for Fire Chief of the District means a great deal on many levels as Tahoe Douglas is our first call for TRP...",
-    "p.26: ...Cranch. Please feel free to contact me if I can be of service as you make this important decision. Sincerely, Julie W. Regan Executive Director Tahoe Regional Planning Agency"
-   ],
-   "detail": "Agenda packet",
-   "verified": true,
-   "contexts": [
-    {
-     "type": "Agenda item",
-     "title": "Whether it’s Bryce’s 20-plus years of service to the District or his unwavering dedication to the community, he is an ideal choice for Fire Chief. Given my responsibility for the safety of 80 TRPA…",
-     "pages": [
-      26
-     ],
-     "count": 2,
-     "in_title": true
-    },
-    {
-     "type": "Agenda item",
-     "title": "Julie W. Regan Executive Director Tahoe Regional Planning Agency",
-     "pages": [
-      26
-     ],
-     "count": 1,
-     "in_title": true
-    }
-   ],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "meeting",
-   "source": "Town of Truckee",
-   "title": "Truckee Library Joint Powers Authority",
-   "date": "2026-11-18",
-   "url": "https://mccmeetings.blob.core.usgovcloudapi.net/truckeeca-pubu/MEET-Packet-13145d1adea84fbca2a8fe27af5daeab.pdf",
-   "hit_count": 0,
-   "snippets": [],
-   "detail": "Agenda packet",
-   "verified": true,
-   "contexts": [
-    {
-     "type": "Attachment",
-     "title": "ATTACHMENT A",
-     "pages": [
-      22,
-      30,
-      31
-     ],
-     "count": 3,
-     "in_title": false
-    },
-    {
-     "type": "Attachment",
-     "title": "ATTACHMENT B",
-     "pages": [
-      23,
-      24
-     ],
-     "count": 2,
-     "in_title": false
-    },
-    {
-     "type": "Attachment",
-     "title": "Version 3- Approved by County Contracts Committee 6/15/2020",
-     "pages": [
-      37,
-      44,
-      45,
-      46,
-      56
-     ],
-     "count": 7,
-     "in_title": false
-    },
-    {
-     "type": "Minutes",
-     "title": "Minutes September 15, 2026",
-     "pages": [
-      4
-     ],
-     "count": 1,
-     "in_title": false
-    }
-   ],
-   "keywords": {
-    "housing": {
-     "count": 4,
-     "snippets": [
-      "p.24: ...roperty owner who owns and occupies a single-family home parcel as their principal residence and qualifies as low-income as defined by the U.S. Department of Housing and Urban Development (“HUD”) may apply for a low-income exemption for that parcel. Upon Docusign Envelope ID: F688D259-ADEC-4AE5-96E9-8C4CBC47250F Page 24 I...",
-      "p.31: ...roperty owner who owns and occupies a single-family home parcel as their principal residence and qualifies as low-income as defined by the U.S. Department of Housing and Urban Development (“HUD”) may apply for a low-income exemption for that parcel. Upon Docusign Envelope ID: F688D259-ADEC-4AE5-96E9-8C4CBC47250F Page 31 I...",
-      "p.37: ...onal origin, ancestry, physical handicap, medical condition, marital status, sex or sexual orientation in contravention of the California Fair Employment and Housing Act, Government Code section 12900 et seq. 19.0 Drug-Free Workplace Senate Bill 1120, (Chapter 1170, Statutes of 1990), requires recipients of state grants..."
-     ]
-    },
-    "parking": {
-     "count": 7,
-     "snippets": [
-      "p.22: ...ntenance of a public library facility, including facilities and space to provide emergency resources, and related improvements, including, but not limited to, parking facilities, utilities, hardscape and landscaping improvements, and recreational facilities, as authorized to be financed under the Mello-Roos Community Facil...",
-      "p.23: ...ntenance of a public library facility, including facilities and space to provide emergency resources, and related improvements, including, but not limited to, parking facilities, utilities, hardscape and landscaping improvements, and recreational facilities, as authorized to be financed under the Mello-Roos Community Facil...",
-      "p.30: ...ntenance of a public library facility, including facilities and space to provide emergency resources, and related improvements, including, but not limited to, parking facilities, utilities, hardscape and landscaping improvements, and recreational facilities, as authorized to be financed under the Mello-Roos Community Facil..."
-     ]
-    },
-    "stormwater": {
-     "count": 2,
-     "snippets": [
-      "p.4: ...the construction period. o Staff will be bringing a recommendation to the Board to approve a contract through construction with Dudek or another vendor.  Stormwater management will require monitoring and annual reporting in perpetuity as required by the Town. Chair Mettler opened the public hearing asking for anyone wish...",
-      "p.44: ...ract bid documents associated to Division 0 General Conditions and Division 1 Special Conditions. o. Develop site design elements including grading concepts, stormwater management strategies, utility coordination, parking layout, pedestrian circulation, ADA accessible paths of travel, and site accessibility improvements. Do..."
-     ]
-    }
-   },
-   "outside_basin": false
-  },
-  {
-   "category": "meeting",
-   "source": "Washoe County",
-   "title": "Board of County Commissioners",
-   "date": "2026-11-17",
-   "url": "https://washoe-nv.legistar1.com/washoe-nv/attachments/6fdcdca6-0338-4570-8887-2a078f7e3ec6.pdf",
-   "hit_count": 1,
-   "snippets": [
-    "p.11: ...rd of County Commissioners to approve an interlocal agreement between Washoe County and Nevada Tahoe Conservation District to utilize Washoe County allocated Tahoe Regional Planning Agency Mitigation Funds to provide financial support for the planning, project management, permitting, and design of the Burnt Cedar Water Quality Improvement Proje..."
-   ],
-   "detail": "Attachment: 2026-10-13 W",
-   "verified": true,
-   "contexts": [
-    {
-     "type": "Agenda item",
-     "title": "26-0681 8C1 Recommendation to the Board of County Commissioners to approve an interlocal agreement between Washoe County and Nevada Tahoe Conservation District to utilize Washoe County allocated…",
-     "pages": [
-      11
-     ],
-     "count": 1,
-     "in_title": true
-    }
-   ],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "meeting",
-   "source": "City of South Lake Tahoe",
-   "title": "Name, 11 17 2026 City Council",
-   "date": "2026-11-17",
-   "url": "https://slt.granicus.com/MinutesViewer.php?view_id=6&clip_id=2507&doc_id=dcb4a072-f25d-11f1-ae93-005056a84798",
-   "hit_count": 4,
-   "snippets": [
-    "p.2: 2. Tobi Tyler, Sierra Club Vice Chair – Glyphosate use by Tahoe Regional Planning Agency (TRPA) 3. Zachary Aldrich – Support of music at the Hangar 4. Toby Schwindt – Support of music at the Hangar 5. D’Lisa Crain – Support of music at the Hang...",
-    "p.2: ...r, Parks and Recreation Commission – provided verbal report 3. John Messina, El Dorado County Commission on Aging – provided written report 4. Robert Erlich, TRPA Advisory Planning Commission – provided written report Consent Agenda Note: Item 7 was pulled from the Consent Agenda by Councilmember Robbins Action: Mov...",
-    "p.5: ...nager of Heavenly, to come before Council to present on resort’s Winter plans; looking at December 15 meeting 2. Request for discussion item how to work with TRPA on their new monopine ordinance (Jinkens/Horgan) Updates and Announcements (City Attorney, City Clerk, City Manager) City Manager Roverud 1. All letters..."
-   ],
-   "detail": "Minutes",
-   "verified": true,
-   "contexts": [
-    {
-     "type": "Minutes",
-     "title": "Minutes",
-     "pages": [
-      2,
-      5
-     ],
-     "count": 4,
-     "in_title": false
-    }
-   ],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "meeting",
-   "source": "City of South Lake Tahoe",
-   "title": "Name, 11 17 2026 City Council",
-   "date": "2026-11-17",
-   "url": "https://d3n9y02raazwpg.cloudfront.net/slt/826f14c1-b8ff-11f1-a7dc-005056a89546-a46f09dc-9e91-435c-b67c-6c8b6c1f1dbb-1794506087.pdf",
-   "hit_count": 170,
-   "snippets": [
-    "p.13: ...Mosur 12. Adopt Resolution Regarding Use of Glyphosate and Approve Letters to U.S. President, U.S. Senators, U.S. Representatives, U.S. Forest Service, and Tahoe Regional Planning Agency Action: Passed Resolution 2026-095 regarding the use of glyphosate and approving letters to U.S. President, U.S. Senators, U.S. Representatives, U.S. Forest...",
-    "p.13: ...sed Resolution 2026-095 regarding the use of glyphosate and approving letters to U.S. President, U.S. Senators, U.S. Representatives, U.S. Forest Service, and Tahoe Regional Planning Agency. Public comment was heard from the following people: 1. Melissa Soderston 2. Kristen Wilson 3. Reid Reichardt 4. Alex Gosselin 5. Tara Thorton 6. Al Mil...",
-    "p.14: ...Camp Pizza 4. Dyna Boen 5. Dreu Murin, Heavenly Village Events Coordinator 6. Savannah Dayberry, Poe Rava Gem Company 7. Kenny Curtzwiler 8. Rory Lepore, TRPA 9. Nick Speal 16. Introduction and Waiver of Reading Ordinance Adding of Article XI to Chapter 6.10, Land Use Development Standards of the South Lake Taho...",
-    "p.96: ...nt. All construction projects assigned under this contract will have already completed the appropriate environmental review in accordance with CEQA, NEPA, or TRPA, as applicable to each project. Policy Implications: This contract aligns with the City’s strategic priorities of Efficient Government, Improve Transportat...",
-    "p.197: ..., extending availability through September 30, 2034. LTRA funding is appropriated by Congress and distributed through federal and regional agencies (USFS and TRPA); therefore, annual funding levels and project awards vary by federal fiscal year, program priorities, and project readiness. LTRA funding helps local agenci..."
-   ],
-   "detail": "Agenda packet",
-   "verified": true,
-   "contexts": [
-    {
-     "type": "Staff report",
-     "title": "Professional Services Agreement for On-Call Surveyor Services with Lumos &",
-     "pages": [
-      96
-     ],
-     "count": 1,
-     "in_title": false
-    },
-    {
-     "type": "Staff report",
-     "title": "Authorization for City Staff Participation in the Lake Tahoe Restoration Act (LTRA)",
-     "pages": [
-      197,
-      198,
-      199
-     ],
-     "count": 6,
-     "in_title": false
-    },
-    {
-     "type": "Staff report",
-     "title": "Professional Services Agreement for Inspection, Plan Review, and Permit Technician",
-     "pages": [
-      205,
-      206
-     ],
-     "count": 4,
-     "in_title": false
-    },
-    {
-     "type": "Staff report",
-     "title": "Update on the Use of Plastic Materials Underground",
-     "pages": [
-      366,
-      370,
-      376,
-      381,
-      385,
-      386,
-      387,
-      388,
-      389,
-      390,
-      391,
-      392,
-      393,
-      394,
-      395,
-      396,
-      397,
-      398,
-      399,
-      400,
-      401,
-      402,
-      403,
-      404,
-      405,
-      406,
-      407,
-      408,
-      409,
-      410,
-      411,
-      412,
-      413,
-      414,
-      415,
-      416,
-      417,
-      418,
-      419,
-      420,
-      421,
-      422,
-      423,
-      424,
-      425,
-      426,
-      427,
-      428,
-      429,
-      430,
-      431,
-      432,
-      433,
-      434,
-      435,
-      436,
-      437,
-      438,
-      439,
-      440,
-      441,
-      442,
-      443,
-      444,
-      445,
-      446,
-      447,
-      448,
-      449,
-      450,
-      451,
-      452,
-      453,
-      454,
-      455,
-      456,
-      457,
-      458,
-      459,
-      460,
-      461,
-      462,
-      463,
-      464,
-      465,
-      466,
-      467,
-      468,
-      469,
-      470,
-      471,
-      472,
-      473,
-      474,
-      475,
-      476,
-      477,
-      478,
-      479,
-      480,
-      481,
-      482,
-      483
-     ],
-     "count": 156,
-     "in_title": false
-    },
-    {
-     "type": "Public comment",
-     "title": "9. Erick Asbury- reminder of Election Day, no on measure S, concern over the Hangar business",
-     "pages": [
-      13,
-      14
-     ],
-     "count": 3,
-     "in_title": false
-    }
-   ],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "meeting",
-   "source": "Town of Truckee",
-   "title": "Planning Commission Meeting",
-   "date": "2026-11-17",
-   "url": "https://mccmeetings.blob.core.usgovcloudapi.net/truckeeca-pubu/MEET-Packet-aec16b6a0c924a46a613d60484ec14f9.pdf",
-   "hit_count": 0,
-   "snippets": [],
-   "detail": "Agenda packet",
-   "verified": true,
-   "contexts": [
-    {
-     "type": "Agenda item",
-     "title": "The applicants are requesting approval of a lot line adjustment to transfer approximately 13,800 square feet (0.39 acres) of the Coyote Moon parcel to the residential parcel. The transferred area is…",
-     "pages": [
-      5
-     ],
-     "count": 1,
-     "in_title": true
-    },
-    {
-     "type": "Agenda item",
-     "title": "3. With the proposed amendment, adequate and available sites remain to mitigate the loss of any residential density to accommodate the Town of Truckee’s fair share regional housing need in compliance…",
-     "pages": [
-      11
-     ],
-     "count": 1,
-     "in_title": true
-    }
-   ],
-   "keywords": {
-    "housing": {
-     "count": 1,
-     "snippets": [
-      "p.11: ...posed amendment, adequate and available sites remain to mitigate the loss of any residential density to accommodate the Town of Truckee’s fair share regional housing need in compliance with State law (Government Code Section 65863[b]). The Planning Commission finds that the General Plan Amendment and Zoning Map Amendme..."
-     ]
-    },
-    "parking": {
-     "count": 1,
-     "snippets": [
-      "p.5: ...acres) of the Coyote Moon parcel to the residential parcel. The transferred area is current undeveloped and is located to the southwest of the golf course parking lot. However, a lot line adjustment cannot be approved if it creates a greater number of nonconforming parcels than existed before adjustment. In this cas..."
-     ]
-    }
-   },
-   "outside_basin": true
-  },
-  {
-   "category": "meeting",
-   "source": "Placer County",
-   "title": "Older Adult Advisory Commission (OAAC): OAAC Regular Meeting Agenda",
-   "date": "2026-11-17",
-   "url": "https://www.placer.ca.gov/AgendaCenter/ViewFile/Agenda/_11172026-6694",
-   "hit_count": 0,
-   "snippets": [],
-   "detail": "Agenda",
-   "verified": true,
-   "contexts": [
-    {
-     "type": "Agenda item",
-     "title": "11. Older Adult Housing Report (2:00 – 2:05) Eagleton",
-     "pages": [
-      1
-     ],
-     "count": 1,
-     "in_title": true
-    }
-   ],
-   "keywords": {
-    "housing": {
-     "count": 1,
-     "snippets": [
-      "p.1: ...– 1:50) County Staff 9. Agency on Aging Area 4 (AAA4) Report (1:50 -1:55) Hensley 10. Older Adults Legislation Report (1:55 – 2:00) Flanagan 11. Older Adult Housing Report (2:00 – 2:05) Eagleton 12. Member Reports (2:05 – 2:10) Vacant 13. Member Announcements/Suggestions (2:10 – 2:15) Open Forum 14. Adjournment (3:00) R..."
-     ]
-    }
-   },
-   "outside_basin": true
   }
  ]
 }
