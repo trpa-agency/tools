@@ -1,16 +1,17 @@
 /* TRPA design tokens
-   One file, three brands. The agency palette is the default (:root). Put
-   data-brand="eip" or data-brand="tahoe-living" on <html>, <body>, or any
-   wrapper to switch everything inside it: colors, font, corner radius, and
-   the Calcite component variables.
+   One file, four brands. The agency palette is the default (:root). Put
+   data-brand="eip", data-brand="tahoe-living", or data-brand="connecting-tahoe"
+   on <html>, <body>, or any wrapper to switch everything inside it: colors,
+   font, corner radius, and the Calcite component variables.
 
    Layers:
-     1. Raw palette      --trpa-*, --eip-*, --tl-*   (never changes, use for data colors)
+     1. Raw palette      --trpa-*, --eip-*, --tl-*, --ct-*   (never changes, use for data colors)
      2. Semantic tokens  --brand-*, --gray-*, --status-* (what components read)
      3. Calcite mapping  --calcite-*                 (so Calcite components follow the brand)
 
    Reference page: /qa/data/design-system.html
-   Skill counterparts: trpa-brand, trpa-eip-brand, tahoe-living-brand, trpa-dashboard-stack */
+   Skill counterparts: trpa-brand, trpa-eip-brand, tahoe-living-brand, trpa-dashboard-stack
+   (Connecting Tahoe has no skill yet; this file and the reference page are its source) */
 
 :root {
   /* ── 1. Raw palette: TRPA agency (Pantone conversions) ── */
@@ -47,6 +48,25 @@
   --tl-text-2:     #5A5A5A;
   --tl-border:     #E0DDD7;
   --tl-bg-section: #EDE9E1;
+
+  /* ── 1. Raw palette: Connecting Tahoe (transportation). The first six are the
+     Connecting Tahoe Style Guide palette, the only part of the guide in use. The
+     guide gives hex values only; names and text steps follow the TSMO Plan site
+     (trpa-agency.github.io/TSMO), the first site built on the brand. ── */
+  --ct-teal:   #044554;   /* 10.6:1 on white. The logo wordmark measures #0F4554. */
+  --ct-blue:   #2B94D1;   /* 3.4:1: fills, borders, chart marks */
+  --ct-red:    #BA5B53;   /* 4.46:1: just under AA for text */
+  --ct-sage:   #54746A;   /* 5.1:1 */
+  --ct-green:  #98CA4D;   /* 1.9:1: fill only */
+  --ct-gold:   #E4CB3F;   /* 1.6:1: fill only; the focus ring color on teal */
+  --ct-blue-text:  #2273A3;   /* Blue darkened: 5.2:1 on white, 4.8 on the page tint, 4.6 on --ct-blue-light; white labels on it are 5.2 */
+  --ct-red-text:   #A7524B;   /* Red darkened: 5.3:1 on white, 4.7 on its light tint */
+  --ct-green-text: #5B792E;   /* Green darkened: 5.0:1 on white, 4.5 on its light tint (TSMO uses #5D7B2F, which is 4.4 on the tint) */
+  --ct-teal-deep:  #03323D;   /* hero overlays and scrims */
+  --ct-blue-light: #E6F2F9;   /* wells, selected rows, outline button hover */
+  --ct-mist:       #BFDDEE;   /* text and eyebrows on teal, 7.5:1 */
+  --ct-logo-green: #679650;   /* logo outer ring, 3.5:1; sampled Dec. 22, 2026, not in the guide */
+  --ct-logo-brown: #9C6213;   /* logo middle ring, 5.0:1; sampled Dec. 22, 2026, not in the guide */
 
   /* ── 2. Neutrals shared by every brand (blue-tinted grays, never pure #ccc) ── */
   --white:        #FFFFFF;
@@ -197,6 +217,54 @@
   --calcite-color-text-2:       var(--brand-text);
   --calcite-color-border-1:     var(--tl-border);
   --calcite-button-corner-radius: 8px;
+}
+
+/* ── Connecting Tahoe: transportation plan and outreach sites. The style guide
+   supplies the palette and the logo; type, neutrals, and corners follow the
+   TSMO Plan site. ── */
+[data-brand="connecting-tahoe"] {
+  --brand-primary:        var(--ct-blue-text);  /* Blue is 3.4:1, so buttons, links, and active fills use the darker step; data colors keep --ct-blue */
+  --brand-primary-text:   var(--ct-blue-text);
+  --brand-primary-hover:  #1B5E86;
+  --brand-primary-light:  var(--ct-blue-light);
+  --brand-dark:           var(--ct-teal);       /* headings, footer */
+  --brand-accent:         var(--ct-red);
+  --brand-accent-text:    var(--ct-red-text);
+  --brand-accent-light:   #F8EEED;
+  --brand-text:           #2B5561;              /* body text, 8.2:1 on white; headings use --brand-dark */
+  --brand-page:           #F3F7F8;
+  --brand-border:         #DCE3E6;
+  --brand-shadow:         0 4px 16px rgba(4, 69, 84, 0.14);
+  --brand-shadow-sm:      0 1px 4px rgba(4, 69, 84, 0.06);
+
+  /* teal-tinted neutrals replace the navy-tinted grays */
+  --gray-bg:      #F3F7F8;
+  --gray-border:  #DCE3E6;
+  --gray-text:    #5A6C73;   /* 5.5:1 on white, 5.1 on the page tint, 4.8 on the light tints */
+
+  /* Open Sans, same as the agency; headings run at 800. Corners stay on the agency defaults. */
+
+  --status-success:       var(--ct-green-text);
+  --status-success-light: #EFF7E3;
+  --status-warning:       var(--ct-gold);
+  --status-warning-text:  #7D6F22;   /* Gold darkened: 4.6:1 on its tint */
+  --status-warning-light: #FAF6DC;
+  --status-danger:        var(--ct-red-text);
+  --status-danger-light:  #F8EEED;
+  --status-info:          var(--ct-blue);
+  --status-info-light:    var(--ct-blue-light);
+
+  /* The six guide colors in order, then the two logo ring colors. */
+  --chart-1: #2B94D1; --chart-2: #044554; --chart-3: #BA5B53; --chart-4: #98CA4D;
+  --chart-5: #E4CB3F; --chart-6: #54746A; --chart-7: #9C6213; --chart-8: #679650;
+
+  --calcite-color-brand:        var(--brand-primary);
+  --calcite-color-brand-hover:  var(--brand-primary-hover);
+  --calcite-color-brand-press:  var(--brand-primary-hover);
+  --calcite-color-text-1:       var(--brand-text);
+  --calcite-color-text-2:       var(--brand-text);
+  --calcite-color-text-3:       var(--gray-text);
+  --calcite-color-border-1:     var(--gray-border);
 }
 
 /* ── Lake Tahoe Info embeds: charts, maps, and dashboards that laketahoeinfo.org

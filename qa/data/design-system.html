@@ -7,12 +7,12 @@
   <!-- QA gate: asks for the shared password before showing the page -->
   <script src="../../assets/qa-gate.js"></script>
   <title>TRPA Design System</title>
-  <meta name="description" content="Colors, type, components, and page patterns for TRPA web tools. One system, three brands: agency, Environmental Improvement Program, and Tahoe Living." />
+  <meta name="description" content="Colors, type, components, and page patterns for TRPA web tools. One system, four brands: agency, Environmental Improvement Program, Tahoe Living, and Connecting Tahoe." />
   <link rel="icon" type="image/x-icon" href="../../assets/favicon.ico" />
 
-  <!-- Fonts: Open Sans (agency), Lexend Deca (EIP), Montserrat (Tahoe Living) -->
+  <!-- Fonts: Open Sans (agency; Connecting Tahoe, with 800 for its headings), Lexend Deca (EIP), Montserrat (Tahoe Living) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Lexend+Deca:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Lexend+Deca:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- UMD libraries first, then Calcite (ESM) -->
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
@@ -54,6 +54,13 @@
     .htitle { display: flex; flex-direction: column; line-height: 1.15; }
     .hagency { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--trpa-blue); }
     .hname { font-size: 0.98rem; font-weight: 700; color: var(--trpa-navy); margin: 0; }
+    .skip-link { position: absolute; left: 0.5rem; top: -3rem; z-index: 1000; background: var(--trpa-navy); color: #fff; font-weight: 700; padding: 0.5rem 0.9rem; border-radius: 0 0 6px 6px; }
+    .skip-link:focus { top: 0; }
+    /* small Calcite switches are 22 by 11 px; a 28 px row keeps 24 px of clear space around each (2.5.8) */
+    label:has(> calcite-switch) { display: flex; min-height: 28px; }
+    .chart-data { font-size: 0.78rem; margin-top: 0.4rem; }
+    .chart-data summary { cursor: pointer; color: var(--brand-primary-text); font-weight: 600; }
+    .pal-row:focus-visible { outline: 2px solid var(--trpa-blue); outline-offset: 2px; }
     .hdr-back { font-size: 0.72rem; font-weight: 600; color: var(--gray-text); text-decoration: none; border-left: 1px solid var(--gray-border); padding-left: 0.7rem; white-space: nowrap; }
     .hdr-back:hover { color: var(--trpa-blue); }
     .hdr-links { display: flex; align-items: center; gap: 0.3rem; }
@@ -105,6 +112,9 @@
     table.ds th, table.ds td { border: 1px solid var(--gray-border); padding: 0.45rem 0.65rem; text-align: left; vertical-align: top; }
     table.ds th { background: var(--gray-bg); font-weight: 700; font-size: 0.74rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gray-text); }
     table.ds td code { white-space: nowrap; }
+    /* wide tables scroll inside their own box so the page never scrolls sideways (1.4.10) */
+    .table-scroll { overflow-x: auto; margin: 0.6rem 0; }
+    .table-scroll > table.ds { margin: 0; }
     .do-dont { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem; margin: 0.6rem 0; }
     .do-dont > div { border-radius: 8px; padding: 0.7rem 0.9rem; font-size: 0.85rem; border: 1px solid var(--gray-border); }
     .do-dont .do { border-top: 4px solid var(--trpa-forest); }
@@ -284,8 +294,8 @@
       nav.toc a { border-left: none; border: 1px solid var(--gray-border); border-radius: 999px; padding: 0.15rem 0.6rem; font-size: 0.74rem; background: #fff; }
       nav.toc a.active { border-color: var(--trpa-blue); }
       .brand-pick { width: 100%; }
-      .brand-pick .seg { flex-direction: row; }
-      .brand-pick .seg button { border-bottom: none; border-right: 1px solid var(--gray-border); justify-content: center; }
+      .brand-pick .seg { flex-direction: row; flex-wrap: wrap; }
+      .brand-pick .seg button { flex: 1 1 8.5rem; border-bottom: 1px solid var(--gray-border); border-right: 1px solid var(--gray-border); margin: 0 -1px -1px 0; justify-content: center; }
       .brand-pick .seg button:last-child { border-right: none; }
       .type-row { grid-template-columns: 1fr; gap: 0.2rem; } .type-row .css { text-align: left; }
       .hdr-back, .hdr-links .lbl { display: none; }
@@ -355,13 +365,14 @@
   </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header id="appHeader">
   <div class="hdr-brand">
     <a href="https://www.trpa.gov" title="Tahoe Regional Planning Agency"><img src="../../assets/TRPALogo_COLOR.png" alt="Tahoe Regional Planning Agency logo" /></a>
     <div class="htitle">
       <span class="hagency">Tahoe Regional Planning Agency</span>
-      <h1 class="hname">Design System</h1>
+      <div class="hname">Design System</div>
     </div>
     <a class="hdr-back" href="../">All maps, apps, and tools</a>
   </div>
@@ -380,6 +391,7 @@
         <button type="button" class="active" data-brand="" style="--c:#0072CE" aria-checked="true" role="radio"><i></i>TRPA agency</button>
         <button type="button" data-brand="eip" style="--c:#6EBE44" aria-checked="false" role="radio"><i></i>EIP</button>
         <button type="button" data-brand="tahoe-living" style="--c:#5B7B6B" aria-checked="false" role="radio"><i></i>Tahoe Living</button>
+        <button type="button" data-brand="connecting-tahoe" style="--c:#2B94D1" aria-checked="false" role="radio"><i></i>Connecting Tahoe</button>
         <button type="button" data-brand="ltinfo" style="--c:#3e72b0" aria-checked="false" role="radio"><i></i>LT Info embed</button>
       </div>
       <div class="hint">Re-themes every live specimen below with one attribute, <code>data-brand</code>. The page shell stays agency blue. LT Info embed is not a brand: it previews the platform styling that laketahoeinfo.org embeds must match.</div>
@@ -416,23 +428,23 @@
     <a href="#references">References</a>
   </nav>
 
-  <main>
+  <main id="main">
     <div class="hero">
       <div class="over">TRPA Tools</div>
       <h1>Design System</h1>
-      <p>The colors, type, components, and page patterns behind TRPA's web tools, documented from the tools that ship on tools.trpa.gov. Built on Esri's Calcite Design System, with TRPA's brand layered on top and two sub-brands for program work.</p>
+      <p>The colors, type, components, and page patterns behind TRPA's web tools, documented from the tools that ship on tools.trpa.gov. Built on Esri's Calcite Design System, with TRPA's brand layered on top and three sub-brands for program work.</p>
       <div class="stripe"><i style="background:#0072CE"></i><i style="background:#003B71"></i><i style="background:#E87722"></i><i style="background:#4A6118"></i><i style="background:#9C3E27"></i><i style="background:#B5A64C"></i><i style="background:#7B6A8A"></i><i style="background:#B4CBE8"></i></div>
     </div>
 
     <!-- ═══════════════ OVERVIEW ═══════════════ -->
     <section class="ds" id="overview">
       <h2><span class="num">01</span>Overview</h2>
-      <p class="lead">One system, three brands. Every TRPA browser tool is a single HTML file built on the same four libraries, styled by one token file, and wrapped in one of three brand layers chosen by the program it serves.</p>
+      <p class="lead">One system, four brands. Every TRPA browser tool is a single HTML file built on the same four libraries, styled by one token file, and wrapped in one of four brand layers chosen by the program it serves.</p>
       <h3>How the layers fit</h3>
       <table class="ds">
         <tr><th style="width:160px">Layer</th><th>What it is</th><th>Where it lives</th></tr>
         <tr><td><b>Calcite</b></td><td>Esri's design system supplies the components: buttons, selects, switches, dialogs, tabs, notices, loaders, icons. We do not restyle them beyond brand tokens.</td><td><code>js.arcgis.com/calcite-components/5.0</code></td></tr>
-        <tr><td><b>Tokens</b></td><td>Raw palettes, semantic brand tokens, status colors, chart colorways, shape and shadow, and the Calcite variable mapping. Three brand layers scoped by <code>data-brand</code>.</td><td><code>assets/trpa-tokens.css</code></td></tr>
+        <tr><td><b>Tokens</b></td><td>Raw palettes, semantic brand tokens, status colors, chart colorways, shape and shadow, and the Calcite variable mapping. Four brand layers scoped by <code>data-brand</code>.</td><td><code>assets/trpa-tokens.css</code></td></tr>
         <tr><td><b>Shell</b></td><td>Header, side panel, map, drawer, footer. The structural chrome is always agency blue even when the content inside carries a sub-brand.</td><td>This page, section <a href="#shell">App shell</a></td></tr>
         <tr><td><b>Custom components</b></td><td>The few things Calcite does not cover: segmented controls, filter pills, KPI tiles, panel sections, search with suggestions, app cards. Documented here with CSS written against the tokens.</td><td>This page, sections 07 to 14</td></tr>
         <tr><td><b>Skills</b></td><td>The same rules in a form Claude Code can read: <code>trpa-brand</code>, <code>trpa-eip-brand</code>, <code>tahoe-living-brand</code>, <code>trpa-dashboard-stack</code>.</td><td>Claude skill library</td></tr>
@@ -451,12 +463,13 @@
     <!-- ═══════════════ BRANDS ═══════════════ -->
     <section class="ds" id="brands">
       <h2><span class="num">02</span>Brands by category</h2>
-      <p>Pick the brand by the program the tool serves, not by taste. The TRPA agency brand is the default and the only one allowed for regulatory, permitting, planning, and transportation tools. Sub-brands apply only to their programs.</p>
+      <p>Pick the brand by the program the tool serves, not by taste. The TRPA agency brand is the default and the only one allowed for regulatory, permitting, and planning tools, and for transportation tools built for staff. Sub-brands apply only to their programs.</p>
       <table class="ds">
         <tr><th>Brand</th><th>Use for</th><th>Primary</th><th>Dark</th><th>Accent</th><th>Font</th><th>Corners</th><th>Attribute</th></tr>
         <tr><td><b>TRPA agency</b></td><td>Planning, permitting, transportation, monitoring, data, gallery pages, anything on trpa.gov or tools.trpa.gov by default</td><td><span class="status-dot"><i style="background:#0072CE"></i>#0072CE</span></td><td><span class="status-dot"><i style="background:#003B71"></i>#003B71</span></td><td><span class="status-dot"><i style="background:#E87722"></i>#E87722</span></td><td>Open Sans</td><td>8px cards, 7px controls</td><td><code>(none)</code></td></tr>
         <tr><td><b>EIP</b></td><td>Environmental Improvement Program, Forest Health, Aquatic Invasive Species, Stormwater, the EIP Project Tracker family</td><td><span class="status-dot"><i style="background:#007DC3"></i>#007DC3</span></td><td><span class="status-dot"><i style="background:#0B1F41"></i>#0B1F41</span></td><td><span class="status-dot"><i style="background:#F16022"></i>#F16022</span></td><td>Lexend Deca</td><td>Pill-rounded controls</td><td><code>data-brand="eip"</code></td></tr>
         <tr><td><b>Tahoe Living</b></td><td>Housing and community engagement for tahoeliving.org and Cultivating Community materials. Housing tools for staff or trpa.gov stay agency.</td><td><span class="status-dot"><i style="background:#5B7B6B"></i>#5B7B6B</span></td><td><span class="status-dot"><i style="background:#2D5A3D"></i>#2D5A3D</span></td><td><span class="status-dot"><i style="background:#C4704B"></i>#C4704B</span></td><td>Montserrat</td><td>12px cards, warm neutrals</td><td><code>data-brand="tahoe-living"</code></td></tr>
+        <tr><td><b>Connecting Tahoe</b></td><td>Transportation plan and outreach sites that carry the Connecting Tahoe logo. The <a href="https://trpa-agency.github.io/TSMO/" target="_blank" rel="noopener">TSMO Plan site</a> is the reference build. Transportation tools for staff stay agency, and Transportation Tracker embeds follow Lake Tahoe Info.</td><td><span class="status-dot"><i style="background:#2B94D1"></i>#2B94D1</span></td><td><span class="status-dot"><i style="background:#044554"></i>#044554</span></td><td><span class="status-dot"><i style="background:#BA5B53"></i>#BA5B53</span></td><td>Open Sans, headings at 800</td><td>8px cards, 7px controls</td><td><code>data-brand="connecting-tahoe"</code></td></tr>
         <tr><td><b>LT Info embed</b> (not a brand)</td><td>Charts, maps, and dashboards that laketahoeinfo.org pulls in by URL: threshold indicators, monitoring program dashboards, transportation data trends, climate outcomes. They match the host platform, not TRPA. See <a href="#ltinfo">Lake Tahoe Info embeds</a>.</td><td><span class="status-dot"><i style="background:#3e72b0"></i>#3e72b0</span></td><td><span class="status-dot"><i style="background:#2f3f56"></i>#2f3f56</span></td><td><span class="status-dot"><i style="background:#e49937"></i>#e49937</span></td><td>Lexend Deca</td><td>4px cards, no shell</td><td><code>data-brand="ltinfo"</code></td></tr>
       </table>
       <h3>Site categories</h3>
@@ -464,7 +477,7 @@
       <div class="cat-row" id="catRow"><span class="note">Loading categories from apps.json</span></div>
       <h3>Mixing brands</h3>
       <div class="do-dont">
-        <div class="do"><b>Do</b><ul><li>Keep the header, back link, and footer in the agency shell on every tool, with the program logo added beside the TRPA logo for EIP tools.</li><li>Switch the sub-brand on the content area only, with one attribute.</li><li>Use the sub-brand's chart colorway inside its content.</li></ul></div>
+        <div class="do"><b>Do</b><ul><li>Keep the header, back link, and footer in the agency shell on every tool, with the program logo added beside the TRPA logo for EIP tools. Connecting Tahoe sites lead with their own logo on a white header.</li><li>Switch the sub-brand on the content area only, with one attribute.</li><li>Use the sub-brand's chart colorway inside its content.</li></ul></div>
         <div class="dont"><b>Don't</b><ul><li>Recolor Calcite buttons to a category color. Buttons are always the brand primary.</li><li>Invent a palette for a new program. Use the agency palette until a program has its own brand guide.</li><li>Put Tahoe Living's warm cream behind an agency tool.</li></ul></div>
       </div>
     </section>
@@ -501,12 +514,17 @@
       <h3>Tahoe Living palette</h3>
       <p>Earth tones with warm neutrals. The page background is cream, not gray, and borders are sand-tinted. Only sage, forest, and pine pass as text on white.</p>
       <div class="swatches" data-palette="tl"></div>
+      <h3>Connecting Tahoe palette</h3>
+      <p>Six colors from the Connecting Tahoe Style Guide. The palette is the only part of the guide in use for now; its illustrations and graphics are set aside. The guide gives hex values only, so names and text steps follow the <a href="https://trpa-agency.github.io/TSMO/" target="_blank" rel="noopener">TSMO Plan site</a>, the first site built on the brand. Teal and Sage pass as text on white. Blue and Red fall short of 4.5 to 1, so words, links, and buttons use the darker steps <code>--ct-blue-text</code> (#2273A3) and <code>--ct-red-text</code> (#A7524B). Green and Gold are fills only.</p>
+      <div class="swatches" data-palette="ct"></div>
+      <p class="note">The logo carries two colors the guide does not list, a ring green (#679650) and a ring brown (#9C6213), and its wordmark measures #0F4554 where the guide says #044554. The ring colors fill chart series 7 and 8. Use the guide's teal everywhere outside the logo file.</p>
 
       <h3>Chart colorways</h3>
       <p>Categorical series cycle through the brand colorway in order. Keep to four series where possible; past four, consider a different chart. The preview brand switch repaints the chart in the Charts section.</p>
       <div class="ramp-row"><span>TRPA agency</span><div class="ramp" data-ramp="#0072CE,#003B71,#E87722,#4A6118,#9C3E27,#B5A64C,#7B6A8A,#B4CBE8"></div></div>
       <div class="ramp-row"><span>EIP</span><div class="ramp" data-ramp="#007DC3,#6EBE44,#F16022,#0B1F41,#2F6B13,#735A00,#7B6A8A,#B4CBE8"></div></div>
       <div class="ramp-row"><span>Tahoe Living</span><div class="ramp" data-ramp="#5B7B6B,#C4704B,#6BA3BE,#D4A843,#3D6B4E,#8B6F5E,#7B8E9A,#2D5A3D"></div></div>
+      <div class="ramp-row"><span>Connecting Tahoe</span><div class="ramp" data-ramp="#2B94D1,#044554,#BA5B53,#98CA4D,#E4CB3F,#54746A,#9C6213,#679650"></div></div>
       <h4>Sequential and diverging</h4>
       <p>Sequential data uses tints of the brand primary from ice to navy. Diverging data runs brick to blue through a neutral light gray, or for EIP, orange to green through white. Never use a rainbow.</p>
       <div class="ramp-row"><span>Sequential (agency)</span><div class="ramp" data-ramp="#EAF1F9,#B4CBE8,#7FA9DB,#3F8AD6,#0072CE,#004F9A,#003B71"></div></div>
@@ -525,11 +543,12 @@
     <!-- ═══════════════ TYPOGRAPHY ═══════════════ -->
     <section class="ds" id="typography">
       <h2><span class="num">04</span>Typography</h2>
-      <p>Each brand has one web typeface. Agency documents use Calibri 11pt, and maps use Syntax, per the TRPA Style Guide. Open Sans is the web stand-in for Calibri.</p>
+      <p>Each brand has one web typeface, and Connecting Tahoe borrows the agency's. Agency documents use Calibri 11pt, and maps use Syntax, per the TRPA Style Guide. Open Sans is the web stand-in for Calibri.</p>
       <div class="font-cards">
         <div class="font-card" style="font-family:'Open Sans',sans-serif"><div class="big">Open Sans</div><div class="alpha">Aa Bb Cc 0123456789 Lake Tahoe Region</div><div class="use"><b>TRPA agency.</b> Weights 400, 600, 700. Google Fonts, or self-hosted in <code>assets/fonts</code> for exports.</div></div>
         <div class="font-card" style="font-family:'Lexend Deca',sans-serif"><div class="big">Lexend Deca</div><div class="alpha">Aa Bb Cc 0123456789 Lake Tahoe Region</div><div class="use"><b>EIP.</b> Weights 400 to 700. Section labels in the EIP print brand use Calder Dark; on the web use Lexend Deca in uppercase with letter spacing.</div></div>
         <div class="font-card" style="font-family:'Montserrat',sans-serif"><div class="big">Montserrat</div><div class="alpha">Aa Bb Cc 0123456789 Lake Tahoe Region</div><div class="use"><b>Tahoe Living.</b> Weights 400 to 700. Body 16px with line height 1.7 for a more relaxed reading rhythm.</div></div>
+        <div class="font-card" style="font-family:'Open Sans',sans-serif"><div class="big" style="font-weight:800">Open Sans 800</div><div class="alpha">Aa Bb Cc 0123456789 Lake Tahoe Region</div><div class="use"><b>Connecting Tahoe.</b> The style guide names no typeface, so the brand keeps Open Sans. Headings run at weight 800 in teal, with body text one step lighter (#2B5561), as on the TSMO Plan site.</div></div>
       </div>
       <h3>Type scale for tools</h3>
       <p>Tools run at a 14px base because they are dense, map-first workspaces. Documentation and gallery pages run at 15px. Hierarchy comes from weight, case, and letter spacing rather than from large size jumps.</p>
@@ -555,7 +574,7 @@
         <div class="spec"><div class="box" style="border-radius:12px"></div><b>12px</b>Tahoe Living cards; EIP list switch</div>
         <div class="spec"><div class="box" style="border-radius:999px;width:120px;height:40px"></div><b>999px</b>pills, chips, tags, all EIP controls</div>
       </div>
-      <p class="note">EIP rounds everything into pills, including Calcite buttons via <code>--calcite-button-corner-radius: 999px</code>. The agency keeps squarer 7px and 8px corners. Tahoe Living sits between at 8px controls and 12px cards.</p>
+      <p class="note">EIP rounds everything into pills, including Calcite buttons via <code>--calcite-button-corner-radius: 999px</code>. The agency keeps squarer 7px and 8px corners. Tahoe Living sits between at 8px controls and 12px cards. Connecting Tahoe keeps the agency corners.</p>
       <h3>Elevation</h3>
       <div class="spec-row">
         <div class="spec"><div class="box" style="box-shadow:none"></div><b>Flat</b>panels and wells, hairline border only</div>
@@ -581,11 +600,12 @@
     <!-- ═══════════════ LOGOS ═══════════════ -->
     <section class="ds" id="logos">
       <h2><span class="num">06</span>Logos</h2>
-      <p>Two logo systems. The TRPA agency logo is the lake silhouette with stacked text, and it appears on every tool. The EIP logo is the mountain and water mark, added beside the TRPA logo on EIP tools. Tahoe Living carries its own wordmark in the header and puts the TRPA logo in the footer.</p>
+      <p>Three logo systems. The TRPA agency logo is the lake silhouette with stacked text, and it appears on every tool. The EIP logo is the mountain and water mark, added beside the TRPA logo on EIP tools. The Connecting Tahoe logo is the lake inside three open rings with a stacked wordmark. It leads the header on Connecting Tahoe sites, with the TRPA logo to its right. Tahoe Living carries its own wordmark in the header and puts the TRPA logo in the footer.</p>
       <div class="logo-grid">
         <div><div class="logo-tile"><img src="../../assets/TRPALogo_COLOR.png" alt="TRPA color logo" /></div><div class="logo-cap"><b>TRPA color</b> on white or light backgrounds. <code>assets/TRPALogo_COLOR.png</code></div></div>
         <div><div class="logo-tile dark"><img src="../../assets/TRPALogo_WHITE.png" alt="TRPA white logo" /></div><div class="logo-cap"><b>TRPA white</b> on navy or blue. <code>assets/TRPALogo_WHITE.png</code></div></div>
         <div><div class="logo-tile"><img src="../../assets/eip-logo.png" alt="Lake Tahoe Environmental Improvement Program logo" /></div><div class="logo-cap"><b>EIP primary</b> horizontal, full color. <code>assets/eip-logo.png</code></div></div>
+        <div><div class="logo-tile"><img src="../../assets/connecting-tahoe-logo.png" alt="Connecting Tahoe logo" style="max-height:96px" /></div><div class="logo-cap"><b>Connecting Tahoe</b> full color, on white or light backgrounds only. <code>assets/connecting-tahoe-logo.png</code></div></div>
         <div><div class="logo-tile blue"><img src="../../assets/TRPALogo_WHITE.png" alt="TRPA white logo on TRPA Blue" /></div><div class="logo-cap"><b>On TRPA Blue</b> always use the white variant.</div></div>
       </div>
       <h3>Rules</h3>
@@ -594,6 +614,7 @@
         <li>Clear space around the EIP mark equals the height of the icon.</li>
         <li>No stretching, recoloring, drop shadows, or placement on photographs.</li>
         <li>On exported maps and slides, the TRPA logo sits bottom right.</li>
+        <li>The Connecting Tahoe logo has dark lettering, so its header is white, not navy: the Connecting Tahoe logo first at 62px, then a hairline and the TRPA color logo at 46px, as on the TSMO Plan site. Keep it off navy, teal, and photographs. Only the full-color PNG is in this repo; the transportation team holds the other formats.</li>
       </ul>
     </section>
 
@@ -737,7 +758,7 @@
           </div>
           <div class="stack">
             <label class="field">Year
-              <calcite-slider label="Year" min="2012" max="2026" value="2024" label-handles ticks="2" scale="s"></calcite-slider>
+              <calcite-slider label="Year" min-label="Year" min="2012" max="2026" value="2024" label-handles ticks="2" scale="s"></calcite-slider>
             </label>
             <div class="field">Options
               <label class="status-dot" style="font-weight:400;font-size:0.8rem"><calcite-switch label="Include owner-occupied parcels" scale="s" checked></calcite-switch>Include owner-occupied parcels</label>
@@ -886,8 +907,14 @@
 });
 gridApi = agGrid.createGrid(el, { theme, columnDefs, rowData,
   defaultColDef: { sortable: true, resizable: true, filter: true, minWidth: 80 },
-  suppressCellFocus: true });</code></pre>
+  ensureDomOrder: true, tabToNextCell: () =&gt; false,
+  onRowClicked: e =&gt; openRow(e.data),
+  onCellKeyDown: e =&gt; { if (e.event.key === "Enter") openRow(e.data); },
+  onGridReady: () => el.querySelector('[role="grid"]').setAttribute("aria-label", "Parcels inside the notice distance") });</code></pre>
       <ul>
+        <li>Leave cell focus on. <code>suppressCellFocus: true</code> turns off arrow key movement through the rows, so a keyboard user cannot read or scroll the grid. Name the grid for what it lists, and set <code>ensureDomOrder</code> so screen readers read rows in visual order.</li>
+        <li><code>tabToNextCell: () =&gt; false</code> lets Tab leave the grid. Without it Tab stops on every cell, which is 230 presses to get past this 46 row table. Arrow keys move inside the grid; Tab still stops on column headers and on links or buttons inside cells.</li>
+        <li>A row that responds to a click responds to Enter too: give <code>onRowClicked</code> a matching <code>onCellKeyDown</code>.</li>
         <li>Numbers right-aligned with <code>valueFormatter: p =&gt; p.value?.toLocaleString() ?? "—"</code>.</li>
         <li>Row state through <code>rowClassRules</code>: excluded rows gray and struck through, the subject row on a faint accent tint.</li>
         <li>Badges render inside cells with the same <code>.badge</code> classes as everywhere else.</li>
@@ -899,7 +926,7 @@ gridApi = agGrid.createGrid(el, { theme, columnDefs, rowData,
       <h2><span class="num">15</span>Charts</h2>
       <p>Plotly.js with the brand layout: transparent backgrounds, the brand font in brand dark, light gridlines, no mode bar, responsive. Chart titles are a real heading above the plot, one level under the section heading, not Plotly's title, and the source line sits under it.</p>
       <div class="frame" data-label="Plotly, brand layout"><span class="brand-tag" data-brand-name>TRPA agency</span>
-        <div class="chart-card"><h3>Sample series by jurisdiction</h3><div id="dsChart"></div><div class="src">Illustrative values. Colorway and font follow the preview brand.</div></div>
+        <div class="chart-card"><h3>Sample series by jurisdiction</h3><div id="dsChart" role="img" aria-label="Stacked bar chart of four illustrative series in five jurisdictions. El Dorado has the largest total at 88, then South Lake Tahoe at 81."></div><div class="src">Illustrative values. Colorway and font follow the preview brand.</div><details class="chart-data"><summary>Chart data</summary><div id="dsChartTable"></div></details></div>
       </div>
       <pre><code>const BRAND_COLORS = ['#0072CE', '#003B71', '#E87722', '#4A6118', '#9C3E27', '#B5A64C', '#7B6A8A', '#B4CBE8'];
 const PLOT_LAYOUT = {
@@ -1184,12 +1211,12 @@ const MON_VL_CONFIG = {
 vegaEmbed('#chart', spec, { config: MON_VL_CONFIG, actions: false, renderer: 'svg' });
 
 <span class="cmt">// A standard or target: a dashed rule with its label, in a layer</span>
-{ mark: { type: 'rule', strokeDash: [6, 4], strokeWidth: 1.5 }, encoding: { y: { datum: 26 } } }</code></pre>
+{ mark: { type: 'rule', strokeDash: [6, 4], strokeWidth: 1.5, aria: false }, encoding: { y: { datum: 26 } } }</code></pre>
       <p class="note">For a different sequential hue or class count, set it on the scale: <code>scale: { range: [...] }</code> with a list from the palettes above.</p>
 
       <h3>Maps and popups</h3>
       <div class="frame" data-label="Basemap: Esri Light Gray with hillshade" style="padding:0;overflow:hidden">
-        <div id="monMap" style="height:360px;border-radius:10px" role="img" aria-label="Map of Lake Tahoe on the Esri Light Gray basemap with hillshade terrain, with one selected site at Baldwin Beach"></div>
+        <div id="monMap" style="height:360px;border-radius:10px" role="region" aria-label="Map of Lake Tahoe on the Esri Light Gray basemap with hillshade terrain, with one selected site at Baldwin Beach"></div>
       </div>
       <div class="two">
         <ul style="margin-left:1.25rem">
@@ -1341,23 +1368,23 @@ const BUFFER  = { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: "#
       </div>
       <h3>Semantic tokens</h3>
       <table class="ds">
-        <tr><th>Token</th><th>Agency</th><th>EIP</th><th>Tahoe Living</th><th>LT Info embed</th><th>Use</th></tr>
-        <tr><td><code>--brand-primary</code></td><td>#0072CE</td><td>#0079BE</td><td>#5B7B6B</td><td>#3e72b0</td><td>Links, active fills, primary buttons, selection</td></tr>
-        <tr><td><code>--brand-primary-text</code></td><td>#0072CE</td><td>#0068A8</td><td>#526F61</td><td>#3e72b0</td><td>Primary color at text size (AA)</td></tr>
-        <tr><td><code>--brand-primary-hover</code></td><td>#003B71</td><td>#0B1F41</td><td>#2D5A3D</td><td>#2f3f56</td><td>Hover and press</td></tr>
-        <tr><td><code>--brand-primary-light</code></td><td>#E8F1F8</td><td>#E0F0FA</td><td>#EAF0EC</td><td>#e7eff1</td><td>Selected rows, wells, chips</td></tr>
-        <tr><td><code>--brand-dark</code></td><td>#003B71</td><td>#0B1F41</td><td>#2D5A3D</td><td>#2f3f56</td><td>Headings, dark headers, active filter pills, toasts</td></tr>
-        <tr><td><code>--brand-accent</code></td><td>#E87722</td><td>#F16022</td><td>#C4704B</td><td>#e49937</td><td>Subject features, beta, highlight fills</td></tr>
-        <tr><td><code>--brand-accent-text</code></td><td>#AF570F</td><td>#B5430E</td><td>#A85D3D</td><td>#c47b17</td><td>Accent at text size</td></tr>
-        <tr><td><code>--brand-text</code></td><td>#003B71</td><td>#0B1F41</td><td>#2C2C2C</td><td>#333333</td><td>Body text</td></tr>
-        <tr><td><code>--brand-page</code></td><td>#F5F7FA</td><td>#F5F7FA</td><td>#F7F3ED</td><td>#f7f7f7</td><td>Page background</td></tr>
-        <tr><td><code>--gray-text</code></td><td>#626D7E</td><td>#626D7E</td><td>#5A5A5A</td><td>#4b4b4b</td><td>Help text, labels, column headers</td></tr>
-        <tr><td><code>--gray-border</code></td><td>#E2E6EC</td><td>#E2E6EC</td><td>#E0DDD7</td><td>#efefef</td><td>Hairlines, control borders</td></tr>
-        <tr><td><code>--brand-font</code></td><td>Open Sans</td><td>Lexend Deca</td><td>Montserrat</td><td>Lexend Deca</td><td>Everything</td></tr>
-        <tr><td><code>--brand-radius</code></td><td>8px</td><td>10px</td><td>12px</td><td>4px</td><td>Cards, dialogs, popups</td></tr>
-        <tr><td><code>--brand-radius-control</code></td><td>7px</td><td>999px</td><td>8px</td><td>4px</td><td>Inputs, segmented controls</td></tr>
-        <tr><td><code>--status-success</code> / <code>-danger</code> / <code>-warning</code></td><td>forest / brick / orange</td><td>#2F6B13 / #B3261E / EIP orange</td><td>pine / #A85D3D / gold</td><td>#188c16 / #be4c4c / #e49937</td><td>Badges, deltas, notices</td></tr>
-        <tr><td><code>--chart-1</code> to <code>--chart-8</code></td><td colspan="4">The colorways in the Color section and the Lake Tahoe Info section</td><td>Plotly colorway, map renderers</td></tr>
+        <tr><th>Token</th><th>Agency</th><th>EIP</th><th>Tahoe Living</th><th>Connecting Tahoe</th><th>LT Info embed</th><th>Use</th></tr>
+        <tr><td><code>--brand-primary</code></td><td>#0072CE</td><td>#0079BE</td><td>#5B7B6B</td><td>#2273A3</td><td>#3e72b0</td><td>Links, active fills, primary buttons, selection</td></tr>
+        <tr><td><code>--brand-primary-text</code></td><td>#0072CE</td><td>#0068A8</td><td>#526F61</td><td>#2273A3</td><td>#3e72b0</td><td>Primary color at text size (AA)</td></tr>
+        <tr><td><code>--brand-primary-hover</code></td><td>#003B71</td><td>#0B1F41</td><td>#2D5A3D</td><td>#1B5E86</td><td>#2f3f56</td><td>Hover and press</td></tr>
+        <tr><td><code>--brand-primary-light</code></td><td>#E8F1F8</td><td>#E0F0FA</td><td>#EAF0EC</td><td>#E6F2F9</td><td>#e7eff1</td><td>Selected rows, wells, chips</td></tr>
+        <tr><td><code>--brand-dark</code></td><td>#003B71</td><td>#0B1F41</td><td>#2D5A3D</td><td>#044554</td><td>#2f3f56</td><td>Headings, dark headers, active filter pills, toasts</td></tr>
+        <tr><td><code>--brand-accent</code></td><td>#E87722</td><td>#F16022</td><td>#C4704B</td><td>#BA5B53</td><td>#e49937</td><td>Subject features, beta, highlight fills</td></tr>
+        <tr><td><code>--brand-accent-text</code></td><td>#AF570F</td><td>#B5430E</td><td>#A85D3D</td><td>#A7524B</td><td>#c47b17</td><td>Accent at text size</td></tr>
+        <tr><td><code>--brand-text</code></td><td>#003B71</td><td>#0B1F41</td><td>#2C2C2C</td><td>#2B5561</td><td>#333333</td><td>Body text</td></tr>
+        <tr><td><code>--brand-page</code></td><td>#F5F7FA</td><td>#F5F7FA</td><td>#F7F3ED</td><td>#F3F7F8</td><td>#f7f7f7</td><td>Page background</td></tr>
+        <tr><td><code>--gray-text</code></td><td>#626D7E</td><td>#626D7E</td><td>#5A5A5A</td><td>#5A6C73</td><td>#4b4b4b</td><td>Help text, labels, column headers</td></tr>
+        <tr><td><code>--gray-border</code></td><td>#E2E6EC</td><td>#E2E6EC</td><td>#E0DDD7</td><td>#DCE3E6</td><td>#efefef</td><td>Hairlines, control borders</td></tr>
+        <tr><td><code>--brand-font</code></td><td>Open Sans</td><td>Lexend Deca</td><td>Montserrat</td><td>Open Sans</td><td>Lexend Deca</td><td>Everything</td></tr>
+        <tr><td><code>--brand-radius</code></td><td>8px</td><td>10px</td><td>12px</td><td>8px</td><td>4px</td><td>Cards, dialogs, popups</td></tr>
+        <tr><td><code>--brand-radius-control</code></td><td>7px</td><td>999px</td><td>8px</td><td>7px</td><td>4px</td><td>Inputs, segmented controls</td></tr>
+        <tr><td><code>--status-success</code> / <code>-danger</code> / <code>-warning</code></td><td>forest / brick / orange</td><td>#2F6B13 / #B3261E / EIP orange</td><td>pine / #A85D3D / gold</td><td>#5B792E / #A7524B / gold</td><td>#188c16 / #be4c4c / #e49937</td><td>Badges, deltas, notices</td></tr>
+        <tr><td><code>--chart-1</code> to <code>--chart-8</code></td><td colspan="5">The colorways in the Color section and the Lake Tahoe Info section</td><td>Plotly colorway, map renderers</td></tr>
       </table>
       <h3>Claude skills</h3>
       <p>Everything on this page also exists as Claude skills, so a tool Claude builds comes out on brand without pasting the page into the prompt. They are published as a Claude Code plugin marketplace at <a href="https://github.com/trpa-agency/trpa-claude-skills" target="_blank" rel="noopener">trpa-agency/trpa-claude-skills</a>, a public repo. Each skill links back here and to the token file, and this page links to them, so a rule changes in both places or in neither.</p>
@@ -1367,6 +1394,7 @@ const BUFFER  = { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: "#
         <tr><td>A tool for trpa.gov, tools.trpa.gov, or internal staff use</td><td><code>trpa-brand</code> + <code>trpa-dashboard-stack</code></td><td>Agency palette, Open Sans, writing rules; the four required libraries and page template</td></tr>
         <tr><td>An EIP, Forest Health, AIS, or Stormwater tool or report</td><td><code>trpa-eip-brand</code> + <code>trpa-dashboard-stack</code></td><td>EIP Pantone palette, Lexend Deca, logo variants, priority ramp</td></tr>
         <tr><td>A Tahoe Living or housing engagement page</td><td><code>tahoe-living-brand</code> + <code>trpa-dashboard-stack</code></td><td>Sage and terracotta, Montserrat, warm neutrals, bilingual notes</td></tr>
+        <tr><td>A Connecting Tahoe transportation outreach page</td><td><code>trpa-brand</code> + <code>trpa-dashboard-stack</code>, then <code>data-brand="connecting-tahoe"</code></td><td>No Connecting Tahoe skill yet. The token layer and this page carry its palette, logo, and text steps; the TSMO Plan site is the reference build</td></tr>
         <tr><td>A chart, map, or dashboard that laketahoeinfo.org will embed</td><td><code>ltinfo-platform</code> + the dashboard's skill (<code>trpa-threshold-dashboard</code>, <code>trpa-monitoring-dashboard</code>, <code>trpa-transportation-tracker</code>, or <code>trpa-climate-dashboard</code>) + <code>trpa-dashboard-stack</code></td><td>Platform tokens and embed contract; that site's framework, page anatomy, API routes, and file conventions</td></tr>
         <tr><td>Anything about to go live</td><td>add <code>trpa-dashboard-qa</code></td><td>Pre-deploy checklist: data, brand, stack, accessibility, mobile, copy</td></tr>
         <tr><td>Data pulls from TRPA services or LT Info</td><td><code>trpa-data-services</code>, <code>trpa-zoning-services</code></td><td>Endpoints, schemas, token handling</td></tr>
@@ -1495,6 +1523,22 @@ const BUFFER  = { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: "#
       { name: 'Pine', hex: '#3D6B4E', tok: '--tl-pine', role: 'Environmental indicators, deed-restricted.' },
       { name: 'Cream', hex: '#F7F3ED', tok: '--tl-cream', role: 'Page background. Never #F5F5F5.' },
       { name: 'Sand border', hex: '#E0DDD7', tok: '--tl-border', role: 'Borders and dividers, warm-tinted.' }
+    ],
+    'ct': [
+      { name: 'Teal', hex: '#044554', tok: '--ct-teal', role: 'Dark. Headings, footer, dark bands. The wordmark color.' },
+      { name: 'Blue', hex: '#2B94D1', tok: '--ct-blue', role: 'Primary as a fill, card accents, chart series 1. The lake in the logo. Text uses #2273A3.' },
+      { name: 'Red', hex: '#BA5B53', tok: '--ct-red', role: 'Accent. Highlights, subject features. Text uses #A7524B.' },
+      { name: 'Sage', hex: '#54746A', tok: '--ct-sage', role: 'Muted green. Chart series 6, secondary fills.' },
+      { name: 'Green', hex: '#98CA4D', tok: '--ct-green', role: 'Bright green. Chart series 4. Text uses #5B792E.' },
+      { name: 'Gold', hex: '#E4CB3F', tok: '--ct-gold', role: 'Chart series 5, warning fill, focus ring on teal. Text uses #7D6F22.' },
+      { name: 'Blue text', hex: '#2273A3', tok: '--ct-blue-text', role: 'Blue darkened for links, buttons, and Calcite brand. Hover is #1B5E86.' },
+      { name: 'Red text', hex: '#A7524B', tok: '--ct-red-text', role: 'Red darkened for words, beta chips, and danger.' },
+      { name: 'Green text', hex: '#5B792E', tok: '--ct-green-text', role: 'Green darkened for words and success.' },
+      { name: 'Body text', hex: '#2B5561', tok: '--brand-text', role: 'Paragraph text, one step lighter than teal headings.' },
+      { name: 'Mist', hex: '#BFDDEE', tok: '--ct-mist', role: 'Text and eyebrows on teal. Fill only on white.' },
+      { name: 'Page tint', hex: '#F3F7F8', tok: '--gray-bg', role: 'Page and band background, teal-tinted.' },
+      { name: 'Ring green', hex: '#679650', tok: '--ct-logo-green', role: 'Sampled from the logo, not in the guide. Chart series 8.' },
+      { name: 'Ring brown', hex: '#9C6213', tok: '--ct-logo-brown', role: 'Sampled from the logo, not in the guide. Chart series 7.' }
     ]
   };
 
@@ -1509,7 +1553,7 @@ const BUFFER  = { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: "#
       <div class="hex"><span>rgb(${rgbStr(c.hex)})</span></div><div class="role">${c.role}</div><div class="tok mono">${c.tok}</div></div></button>`;
   }
   document.querySelectorAll('.swatches[data-palette]').forEach(el => { el.innerHTML = PALETTES[el.dataset.palette].map(swatch).join(''); });
-  document.querySelectorAll('.ramp[data-ramp]').forEach(el => { el.innerHTML = el.dataset.ramp.split(',').map(h => `<i style="background:${h}" title="${h}"></i>`).join(''); });
+  document.querySelectorAll('.ramp[data-ramp]').forEach(el => { const hexes = el.dataset.ramp.split(','); el.setAttribute('role', 'img'); el.setAttribute('aria-label', `${hexes.length} colors in order: ${hexes.join(', ')}`); el.innerHTML = hexes.map(h => `<i style="background:${h}" title="${h}"></i>`).join(''); });
 
   /* ── LT Info modules: sampled from the live sites Nov. 18, 2026. carry = 2019 style guide colors still in use. ── */
   const LTI_MODULES = [
@@ -1545,23 +1589,24 @@ const BUFFER  = { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: "#
         <div class="mod-title" style="color:${m.titleColor}">${m.title}</div>
         <div class="mod-card"><div class="mod-ch" style="background:${m.ch};color:${m.chText}">${m.chLabel}</div>
           <div class="mod-cb"><span class="mod-btn" style="background:${m.btn}">Button</span><span style="color:#337ab7">Link</span></div></div>
-        <div class="mod-chips">${m.chips.map(h => `<i style="background:${h}" title="${h}" data-hex="${h}"></i>`).join('')}</div>
+        <div class="mod-chips" role="img" aria-label="Sampled colors: ${m.chips.join(', ')}">${m.chips.map(h => `<i style="background:${h}" title="${h}" data-hex="${h}"></i>`).join('')}</div>
       </div>
       <div class="mod-meta"><p><code>data-site="${m.site}"</code></p><p><b>From 2019:</b> ${m.carry}.</p><p>${m.embed}</p></div>
     </article>`).join('');
   $('ltiModules').addEventListener('click', e => { const h = e.target.dataset && e.target.dataset.hex; if (h && navigator.clipboard) navigator.clipboard.writeText(h).catch(() => {}); });
   /* ── Monitoring chart and map palettes (section 19), from assets/ltinfo-monitoring-palettes.json ── */
   fetch('../../assets/ltinfo-monitoring-palettes.json').then(r => r.json()).then(P => {
-    const row = (label, hexes) => `<div class="ramp-row pal-row" data-copy='${JSON.stringify(hexes)}' title="Copy ${hexes.length} colors"><span>${label}</span><div class="ramp">${hexes.map(h => `<i style="background:${h}" title="${h}"></i>`).join('')}</div></div>`;
+    const row = (label, hexes) => `<div class="ramp-row pal-row" role="button" tabindex="0" aria-label="Copy ${label}: ${hexes.join(', ')}" data-copy='${JSON.stringify(hexes)}' title="Copy ${hexes.length} colors"><span>${label}</span><div class="ramp">${hexes.map(h => `<i style="background:${h}" title="${h}"></i>`).join('')}</div></div>`;
     const group = (title, obj) => `<div class="pal-group"><h4>${title}</h4>${Object.entries(obj).map(([n, h]) => row(n + ' classes', h)).join('')}</div>`;
     const NAMES = { green: 'Sequential green', blue: 'Sequential blue', orange: 'Sequential orange', blueOrange: 'Diverging blue to orange', tealBrown: 'Diverging teal to brown' };
     let html = group('Qualitative', P.qualitative);
     for (const [k, v] of Object.entries(P.sequential)) html += group(NAMES[k], v);
     for (const [k, v] of Object.entries(P.diverging)) html += group(NAMES[k], v);
     html += `<div class="pal-group"><h4>Bivariate, 3 by 3</h4><div class="biv-wrap">${Object.entries(P.bivariate).map(([k, b]) =>
-      `<div><div class="biv-name">${k === 'greenBlue' ? 'Green and blue' : 'Gold and purple'}</div><div class="biv pal-row" data-copy='${JSON.stringify(b.grid)}' title="Copy grid, rows low to high">
+      `<div><div class="biv-name">${k === 'greenBlue' ? 'Green and blue' : 'Gold and purple'}</div><div class="biv pal-row" role="button" tabindex="0" aria-label="Copy ${k === 'greenBlue' ? 'green and blue' : 'gold and purple'} grid, rows low to high: ${b.grid.map(r => r.join(', ')).join('; ')}" data-copy='${JSON.stringify(b.grid)}' title="Copy grid, rows low to high">
         <span class="ax-y">${b.y.split(' ')[0]} &rarr;</span>${b.grid.slice().reverse().map(r => r.map(h => `<i style="background:${h}" title="${h}"></i>`).join('')).join('')}<span></span><span class="ax-x">${b.x.split(' ')[0]} &rarr;</span></div></div>`).join('')}</div></div>`;
     $('monPalettes').innerHTML = html;
+    $('monPalettes').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('pal-row')) { e.preventDefault(); e.target.click(); } });
     $('monPalettes').addEventListener('click', e => { const r = e.target.closest('.pal-row'); if (!r) return;
       if (navigator.clipboard) navigator.clipboard.writeText(r.dataset.copy).catch(() => {});
       r.classList.add('copied'); setTimeout(() => r.classList.remove('copied'), 1200); });
@@ -1591,7 +1636,7 @@ const BUFFER  = { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: "#
             x: { field: 'year', type: 'ordinal', title: null, axis: { labelAngle: 0, labelOverlap: 'parity' } },
             y: { field: 'sites', type: 'quantitative', title: 'Occupied sites' },
             tooltip: [{ field: 'year', title: 'Year' }, { field: 'sites', title: 'Occupied sites' }] } },
-        { mark: { type: 'rule', strokeDash: [6, 4], strokeWidth: 1.5 }, encoding: { y: { datum: 26 } } },
+        { mark: { type: 'rule', strokeDash: [6, 4], strokeWidth: 1.5, aria: false }, encoding: { y: { datum: 26 } } },
         { mark: { type: 'text', align: 'right', baseline: 'bottom', dy: -4, dx: -2, color: '#4e4e4e', fontSize: 11 },
           encoding: { x: { value: { expr: 'width' } }, y: { datum: 26 }, text: { value: 'Standard: 26' } } }
       ]
@@ -1687,7 +1732,9 @@ const BUFFER  = { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: "#
     const b = brandVars($('specimens'));
     const theme = agGrid.themeQuartz.withParams({ accentColor: b.primary, fontFamily: b.font, fontSize: 12, headerFontSize: 11, headerTextColor: b.grayText, headerBackgroundColor: '#F3F6FA', rowHeight: 30, headerHeight: 32, spacing: 5, borderColor: b.border, foregroundColor: b.text });
     if (gridApi) gridApi.destroy();
-    gridApi = agGrid.createGrid($('dsGrid'), { theme, rowData: allApps, suppressCellFocus: true,
+    /* Cell focus stays on (no suppressCellFocus) so arrow keys move through the rows; tabToNextCell hands Tab back to the browser so it leaves the grid; ensureDomOrder keeps the reading order */
+    gridApi = agGrid.createGrid($('dsGrid'), { theme, rowData: allApps, ensureDomOrder: true, tabToNextCell: () => false,
+      onGridReady: () => { const g = $('dsGrid').querySelector('[role="grid"]'); if (g) g.setAttribute('aria-label', 'Apps in the site registry'); },
       defaultColDef: { sortable: true, resizable: true, filter: true, minWidth: 80 },
       columnDefs: [
         { field: 'title', headerName: 'App', flex: 2, minWidth: 180 },
@@ -1714,11 +1761,12 @@ const BUFFER  = { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: "#
       margin: { t: 10, r: 10, b: 40, l: 40 }, xaxis: { gridcolor: '#E8EDF3', linecolor: b.border }, yaxis: { gridcolor: '#E8EDF3', linecolor: b.border, zeroline: false },
       colorway: b.colors, legend: { orientation: 'h', y: -0.22 }, hoverlabel: { font: { family: b.font } }, hovermode: 'x unified' };
     Plotly.react('dsChart', data, layout, { displayModeBar: false, responsive: true });
+    $('dsChartTable').innerHTML = `<table class="ds"><tr><th scope="col">Jurisdiction</th>${data.map(d => `<th scope="col">${d.name}</th>`).join('')}<th scope="col">Total</th></tr>${x.map((j, i) => `<tr><th scope="row">${j}</th>${data.map(d => `<td>${d.y[i]}</td>`).join('')}<td>${data.reduce((t, d) => t + d.y[i], 0)}</td></tr>`).join('')}</table>`;
   }
   buildChart();
 
   /* ── Brand switcher ── */
-  const NAMES = { '': 'TRPA agency', 'eip': 'EIP', 'tahoe-living': 'Tahoe Living', 'ltinfo': 'LT Info embed' };
+  const NAMES = { '': 'TRPA agency', 'eip': 'EIP', 'tahoe-living': 'Tahoe Living', 'connecting-tahoe': 'Connecting Tahoe', 'ltinfo': 'LT Info embed' };
   document.querySelectorAll('.brand-pick button').forEach(btn => btn.addEventListener('click', () => {
     document.querySelectorAll('.brand-pick button').forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-checked', b === btn); });
     const brand = btn.dataset.brand;
@@ -1730,6 +1778,16 @@ const BUFFER  = { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: "#
   /* ── Dialog ── */
   $('openDlg').addEventListener('click', () => { $('dsDialog').open = true; });
   $('closeDlg').addEventListener('click', () => { $('dsDialog').open = false; });
+
+  /* ── Wide tables: scroll box, focusable only while it actually scrolls ── */
+  document.querySelectorAll('main table.ds').forEach(t => { if (t.parentElement.classList.contains('table-scroll')) return; const w = document.createElement('div'); w.className = 'table-scroll'; t.before(w); w.append(t); });
+  const fitTables = () => document.querySelectorAll('.table-scroll').forEach(w => {
+    if (w.scrollWidth > w.clientWidth + 1) { w.tabIndex = 0; w.setAttribute('role', 'region'); w.setAttribute('aria-label', 'Table, scrolls sideways'); }
+    else { w.removeAttribute('tabindex'); w.removeAttribute('role'); w.removeAttribute('aria-label'); } });
+  /* a brand switch or late font load changes table widths, so watch the tables, not just the window */
+  const tableWatch = new ResizeObserver(fitTables);
+  document.querySelectorAll('.table-scroll').forEach(w => { tableWatch.observe(w); tableWatch.observe(w.firstElementChild); });
+  fitTables();
 
   /* ── TOC highlight ── */
   const links = [...document.querySelectorAll('nav.toc a')];
