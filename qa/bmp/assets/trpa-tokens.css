@@ -52,7 +52,7 @@
   --white:        #FFFFFF;
   --gray-bg:      #F5F7FA;   /* page background, inset wells */
   --gray-border:  #E2E6EC;   /* hairlines, control borders */
-  --gray-text:    #6B7688;   /* help text, labels: 4.6:1 on white, AA */
+  --gray-text:    #626D7E;   /* help text, labels: 5.2:1 on white, 4.9 on --gray-bg, 4.6 on --brand-primary-light (was #6B7688, 4.28 on --gray-bg) */
   --gray-muted:   #8A93A3;   /* icons and decoration only: 3.3:1, fails AA for text */
 
   /* ── 2. Semantic brand tokens: agency defaults ── */
@@ -62,7 +62,7 @@
   --brand-primary-light:  #E8F1F8;              /* selected rows, info wells */
   --brand-dark:           var(--trpa-navy);     /* body text, dark headers and footers */
   --brand-accent:         var(--trpa-orange);   /* subject features, beta chips, highlights */
-  --brand-accent-text:    #B55A10;              /* text-sized accent (orange itself is 3.0:1) */
+  --brand-accent-text:    #AF570F;              /* text-sized accent: 4.6:1 on --brand-accent-light (orange itself is 3.0:1) */
   --brand-accent-light:   #FDF3EA;
   --brand-text:           var(--trpa-navy);
   --brand-surface:        var(--white);
@@ -81,7 +81,7 @@
   --status-success:       var(--trpa-forest);
   --status-success-light: #EEF3E4;
   --status-warning:       var(--trpa-orange);
-  --status-warning-text:  #B55A10;
+  --status-warning-text:  #AF570F;   /* 4.6:1 on --status-warning-light (was #B55A10, 4.33) */
   --status-warning-light: #FDF3EA;
   --status-danger:        var(--trpa-brick);
   --status-danger-light:  #FBE9E4;
@@ -106,7 +106,7 @@
 
 /* ── EIP: Environmental Improvement Program, Forest Health, AIS, Stormwater ── */
 [data-brand="eip"] {
-  --brand-primary:        var(--eip-blue);
+  --brand-primary:        #0079BE;   /* EIP Blue one step darker: white button labels are 4.7:1 (EIP Blue itself is 4.45); data colors keep --eip-blue */
   --brand-primary-text:   var(--eip-blue-text);
   --brand-primary-hover:  var(--eip-navy);
   --brand-primary-light:  var(--eip-blue-light);
@@ -150,7 +150,7 @@
 /* ── Tahoe Living: Cultivating Community, Conserving the Basin (housing) ── */
 [data-brand="tahoe-living"] {
   --brand-primary:        var(--tl-sage);
-  --brand-primary-text:   var(--tl-sage);       /* 4.6:1 on white */
+  --brand-primary-text:   #526F61;              /* sage one step darker: 5.0:1 on cream, 5.5 on white (sage itself is 4.23 on cream) */
   --brand-primary-hover:  var(--tl-forest);
   --brand-primary-light:  #EAF0EC;
   --brand-dark:           var(--tl-forest);

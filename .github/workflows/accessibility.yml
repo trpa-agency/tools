@@ -1,0 +1,35 @@
+name: Accessibility check
+
+# Static WCAG 2.2 AA scan of every page (scripts/a11y_check.py, copied from the
+# trpa-accessibility skill in trpa-agency/trpa-claude-skills). Fails on any
+# provable failure: a missing label, lang, or alt, a removed focus outline, or
+# text contrast under 4.5:1 where the CSS sets both colors. Warnings print but
+# do not fail.
+#
+# GitHub Pages builds from main directly (legacy branch build), so this check
+# cannot stop a deploy by itself. It runs on every push and pull request; to
+# make it a gate, mark "Accessibility check / scan" as a required status check
+# on main in the branch protection settings.
+on:
+  push:
+    branches: [main, mtb-edits]
+    paths: ["**.html", "**.css", "scripts/a11y_check.py", "scripts/contrast.py", ".github/workflows/accessibility.yml"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Static accessibility scan
+        run: python scripts/a11y_check.py . --no-manual --fail-on fail

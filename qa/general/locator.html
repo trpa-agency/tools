@@ -27,6 +27,7 @@
       /* Neutrals and the Calcite mapping come from ../../assets/trpa-tokens.css; the
          --brand-* values below are overwritten at runtime by applyBrand() */
       --brand-primary: #007DC3;
+      --brand-fill:    #0079BE;   /* behind white text: EIP Blue is 4.45:1, this step is 4.7 */
       --brand-accent:  #F16022;
       --brand-dark:    #0B1F41;
       --brand-font:    'Lexend Deca', system-ui, sans-serif;
@@ -68,7 +69,7 @@
       display: flex; flex-direction: column; gap: 1.1rem; }
     #panelFooter { flex: 0 0 auto; padding: 0.55rem 1rem 0.8rem; border-top: 1px solid var(--gray-border);
       background: var(--white); display: flex; flex-direction: column; gap: 0.35rem; }
-    .foot-status { font-size: 0.68rem; color: #6B7688; min-height: 1em; }
+    .foot-status { font-size: 0.68rem; color: var(--gray-text); min-height: 1em; }
     .foot-status[hidden] { display: none; }
     body.panel-collapsed #sidePanel { display: none; }
     #panelToggle {
@@ -86,37 +87,37 @@
     /* Detail-view controls only apply to the two detail layouts: under the
        other layouts the body collapses to a one-line note saying so. */
     .panel-sec.dimmed .sec-body { display: none; }
-    .sec-note { margin: -0.2rem 0 0; font-size: 0.7rem; line-height: 1.45; color: #6B7688; display: none; }
+    .sec-note { margin: -0.2rem 0 0; font-size: 0.7rem; line-height: 1.45; color: var(--gray-text); display: none; }
     .panel-sec.dimmed .sec-note { display: block; }
     /* Always-visible guidance: one line under a section title (sec-help) or
        under a control (field-help), what the choice does and when to use it. */
-    /* Help text is #6B7688 everywhere (4.6:1 on white, WCAG AA); hierarchy comes
+    /* Help text is --gray-text everywhere (AA on white and the gray wells); hierarchy comes
        from size and weight, not lighter grays (the old #8A93A3 / #A6AFBD failed). */
-    .sec-help { margin: -0.25rem 0 0; font-size: 0.7rem; line-height: 1.45; color: #6B7688; }
-    .field-help { font-size: 0.64rem; font-weight: 400; line-height: 1.4; color: #6B7688; }
+    .sec-help { margin: -0.25rem 0 0; font-size: 0.7rem; line-height: 1.45; color: var(--gray-text); }
+    .field-help { font-size: 0.64rem; font-weight: 400; line-height: 1.4; color: var(--gray-text); }
     .sec-title { display: flex; align-items: center; gap: 0.45rem; margin: 0;
       font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
-      color: #6B7688; }
+      color: var(--gray-text); }
     .sec-tool { margin-left: auto; border: none; background: transparent; cursor: pointer;
-      color: #6B7688; padding: 0.1rem 0.2rem; border-radius: 5px; line-height: 0; }
+      color: var(--gray-text); padding: 0.1rem 0.2rem; border-radius: 5px; line-height: 0; }
     .sec-tool:hover { color: var(--brand-primary); background: var(--gray-bg); }
 
     /* Paste-GeoJSON dialog */
     .gj-content { display: flex; flex-direction: column; gap: 0.6rem; }
-    .gj-hint { margin: 0; font-size: 0.78rem; color: #6B7688; line-height: 1.5; }
+    .gj-hint { margin: 0; font-size: 0.78rem; color: var(--gray-text); line-height: 1.5; }
     .gj-hint code { background: var(--gray-bg); padding: 0 0.25rem; border-radius: 4px; font-size: 0.72rem; }
     #geojsonText { width: 100%; min-height: 180px; resize: vertical; font-family: Consolas, monospace;
       font-size: 0.72rem; border: 1.5px solid var(--gray-border); border-radius: 8px; padding: 0.5rem;
       color: var(--brand-dark); }
-    #geojsonText:focus { outline: none; border-color: var(--brand-primary); }
-    .gj-status { font-size: 0.74rem; min-height: 1.1em; color: #6B7688; }
+    #geojsonText:focus { border-color: var(--brand-primary); }
+    .gj-status { font-size: 0.74rem; min-height: 1.1em; color: var(--gray-text); }
     .gj-status.ok { color: #2E7D32; }
     .gj-status.err { color: #B3261E; }
     .sec-num { display: inline-flex; align-items: center; justify-content: center;
       width: 1.15rem; height: 1.15rem; border-radius: 50%;
-      background: var(--brand-primary); color: #fff; font-size: 0.66rem; }
+      background: var(--brand-fill); color: #fff; font-size: 0.66rem; }
     .field { display: flex; flex-direction: column; gap: 0.25rem;
-      font-size: 0.68rem; font-weight: 600; color: #6B7688; }
+      font-size: 0.68rem; font-weight: 600; color: var(--gray-text); }
     .field-hint { font-weight: 400; text-transform: none; letter-spacing: 0; }
     .field > select, .field > .seg { width: 100%; }
     .seg-fill button { flex: 1; }
@@ -132,8 +133,8 @@
     .search-box calcite-icon { color: var(--brand-primary); flex-shrink: 0; }
     .search-box input { flex: 1; border: none; outline: none; background: transparent;
       font-family: var(--brand-font); font-size: 0.9rem; color: var(--brand-dark); padding: 0.25rem 0; }
-    .search-box input::placeholder { color: #6B7688; }
-    .search-clear { border: none; background: transparent; cursor: pointer; color: #6B7688;
+    .search-box input::placeholder { color: var(--gray-text); }
+    .search-clear { border: none; background: transparent; cursor: pointer; color: var(--gray-text);
       padding: 0.2rem; border-radius: 5px; display: none; }
     .search-clear:hover { background: var(--gray-border); }
     .suggest-list { position: absolute; top: calc(100% + 5px); left: 0; right: 0; z-index: 60;
@@ -145,11 +146,11 @@
     .suggest-item:last-child { border-bottom: none; }
     .suggest-item:hover, .suggest-item.active { background: var(--gray-bg); }
     .suggest-item .s-primary { font-size: 0.85rem; font-weight: 600; }
-    .suggest-item .s-secondary { font-size: 0.72rem; color: #6B7688; }
+    .suggest-item .s-secondary { font-size: 0.72rem; color: var(--gray-text); }
     .suggest-item .s-apn { color: var(--brand-primary); font-weight: 700; }
-    .suggest-empty { padding: 0.7rem 0.85rem; font-size: 0.8rem; color: #6B7688; }
+    .suggest-empty { padding: 0.7rem 0.85rem; font-size: 0.8rem; color: var(--gray-text); }
     .suggest-group { padding: 0.4rem 0.85rem 0.15rem; font-size: 0.62rem; font-weight: 700;
-      letter-spacing: 0.07em; text-transform: uppercase; color: #6B7688;
+      letter-spacing: 0.07em; text-transform: uppercase; color: var(--gray-text);
       background: #fff; border-bottom: 1px solid #eef1f5; }
     /* Parcel-service outage notice (e.g., CORS/DNS trouble on internal networks) */
     .suggest-warn { padding: 0.5rem 0.85rem; font-size: 0.74rem; line-height: 1.45;
@@ -171,8 +172,8 @@
       --calcite-corner-radius-round: 999px;
     }
     .seg button { border: none; background: #fff; cursor: pointer; font-family: var(--brand-font);
-      font-size: 0.76rem; font-weight: 600; color: #6B7688; padding: 0.35rem 0.65rem; transition: all 120ms; }
-    .seg button.active { background: var(--brand-primary); color: #fff; font-weight: 700; }  /* bold: EIP blue is 4.45:1 */
+      font-size: 0.76rem; font-weight: 600; color: var(--gray-text); padding: 0.35rem 0.65rem; transition: all 120ms; }
+    .seg button.active { background: var(--brand-fill); color: #fff; font-weight: 700; }
 
     /* Layout picker, vertical options with always-visible wireframe previews */
     .layout-picker { display: flex; flex-direction: column; gap: 0.4rem; }
@@ -187,8 +188,8 @@
       box-shadow: inset 0 0 0 1px var(--brand-primary); }
     .layout-picker .lp-text { display: flex; flex-direction: column; gap: 1px; line-height: 1.25; min-width: 0; }
     .layout-picker .lp-name { font-size: 0.78rem; font-weight: 700; color: var(--brand-dark); text-transform: none; letter-spacing: 0; }
-    .lp-dims { font-size: 0.62rem; font-weight: 400; color: #6B7688; text-transform: none; letter-spacing: 0; margin-left: 0.2rem; }
-    .layout-picker .lp-use { font-size: 0.66rem; font-weight: 400; color: #6B7688; text-transform: none; letter-spacing: 0; }
+    .lp-dims { font-size: 0.62rem; font-weight: 400; color: var(--gray-text); text-transform: none; letter-spacing: 0; margin-left: 0.2rem; }
+    .layout-picker .lp-use { font-size: 0.66rem; font-weight: 400; color: var(--gray-text); text-transform: none; letter-spacing: 0; }
     /* Wireframe previews of each export layout (inline SVG, shared with the intro dialog) */
     .lp-wire { flex: 0 0 48px; width: 48px; height: 27px; }
     .lp-wire svg { width: 100%; height: 100%; display: block; }
@@ -203,25 +204,25 @@
       color: var(--brand-dark); margin-top: 0.2rem; }
     /* Collapsible sub-section (Map colors), closed by default */
     .fold summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.35rem;
-      font-size: 0.68rem; font-weight: 600; color: #6B7688; user-select: none; }
+      font-size: 0.68rem; font-weight: 600; color: var(--gray-text); user-select: none; }
     .fold summary::-webkit-details-marker { display: none; }
-    .fold summary::before { content: "▸"; font-size: 0.7rem; width: 0.7rem; color: #6B7688; }
+    .fold summary::before { content: "▸"; font-size: 0.7rem; width: 0.7rem; color: var(--gray-text); }
     .fold[open] summary::before { content: "▾"; }
     .fold-hint { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
-      color: #6B7688; background: var(--gray-bg); border: 1px solid var(--gray-border); border-radius: 999px;
+      color: var(--gray-text); background: var(--gray-bg); border: 1px solid var(--gray-border); border-radius: 999px;
       padding: 0 0.4rem; }
-    .fold-hint.custom { color: #fff; background: var(--brand-primary); border-color: var(--brand-primary); }
+    .fold-hint.custom { color: #fff; background: var(--brand-fill); border-color: var(--brand-fill); }
     .fold-body { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.4rem 0 0.1rem 0.2rem; }
     /* Map color swatches: Auto + palette, for the pin and for the outline */
     .swatch-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; }
     .swatch-row .sw-label { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-      color: #6B7688; width: 3.2rem; }
+      color: var(--gray-text); width: 3.2rem; }
     .swatch-row button { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #fff; cursor: pointer;
       padding: 0; box-shadow: 0 0 0 1px var(--gray-border); transition: transform 100ms; }
     .swatch-row button:hover { transform: scale(1.15); }
     .swatch-row button.active { box-shadow: 0 0 0 2px var(--brand-dark); }
     .swatch-row button.sw-auto { width: auto; height: 20px; border-radius: 999px; padding: 0 0.5rem;
-      background: #fff; font-family: var(--brand-font); font-size: 0.64rem; font-weight: 700; color: #6B7688; }
+      background: #fff; font-family: var(--brand-font); font-size: 0.64rem; font-weight: 700; color: var(--gray-text); }
     .swatch-row button.sw-auto.active { color: var(--brand-dark); }
 
     /* Imagery-year chips (Current · Nearmap years · TRPA aerials), wrap freely */
@@ -229,18 +230,18 @@
     .yr-row.off { opacity: 0.45; }   /* dimmed (still usable) when the basemap isn't Imagery */
     .yr-row button { border: 1.5px solid var(--gray-border); background: #fff; border-radius: 7px;
       cursor: pointer; font-family: var(--brand-font); font-size: 0.72rem; font-weight: 600;
-      color: #6B7688; padding: 0.26rem 0.55rem; transition: all 120ms; }
+      color: var(--gray-text); padding: 0.26rem 0.55rem; transition: all 120ms; }
     .yr-row button:hover { border-color: var(--brand-primary); }
-    .yr-row button.active { background: var(--brand-primary); border-color: var(--brand-primary); color: #fff; }
+    .yr-row button.active { background: var(--brand-fill); border-color: var(--brand-fill); color: #fff; }
     .yr-row .yr-group { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-      color: #6B7688; margin-left: 0.2rem; }
+      color: var(--gray-text); margin-left: 0.2rem; }
 
     /* Basemap thumbnail buttons (2×2) */
     .bm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
     .bm-btn { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.3rem;
       border: 1.5px solid var(--gray-border); border-radius: 8px; background: #fff;
       cursor: pointer; font-family: var(--brand-font); font-size: 0.68rem; font-weight: 600;
-      color: #6B7688; }
+      color: var(--gray-text); }
     .bm-btn img { width: 100%; height: 46px; object-fit: cover; border-radius: 5px; display: block; }
     .bm-btn:hover { border-color: var(--brand-primary); }
     .bm-btn.active { border-color: var(--brand-primary); color: var(--brand-dark);
@@ -263,7 +264,7 @@
     .info-content { font-size: 0.88rem; line-height: 1.7; color: var(--brand-dark); }
     .info-content p { margin: 0 0 0.7rem; }
     .info-content ol { margin: 0 0 0.7rem; padding-left: 1.2rem; display: grid; gap: 0.55rem; }
-    .info-content .info-fine { font-size: 0.74rem; color: #6B7688; margin-bottom: 0; }
+    .info-content .info-fine { font-size: 0.74rem; color: var(--gray-text); margin-bottom: 0; }
     .info-content ol.info-steps { gap: 0.45rem; }
     /* Layout gallery in the intro dialog: wireframe + name + when to use it */
     .info-layouts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; margin: 0.2rem 0 0.9rem; }
@@ -271,7 +272,7 @@
       border: 1.5px solid var(--gray-border); border-radius: 8px; background: var(--gray-bg); }
     .info-card .lp-wire { width: 100%; height: auto; aspect-ratio: 48 / 27; flex: none; }
     .info-card .ic-name { font-size: 0.8rem; font-weight: 700; line-height: 1.25; }
-    .info-card .ic-use { font-size: 0.72rem; line-height: 1.4; color: #6B7688; }
+    .info-card .ic-use { font-size: 0.72rem; line-height: 1.4; color: var(--gray-text); }
     @media (max-width: 480px) { .info-layouts { grid-template-columns: 1fr; } }
 
     /* Added-locations chips (stack inside the panel) */
@@ -326,7 +327,7 @@
     .loc-card .loc-label { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.06em;
       text-transform: uppercase; color: var(--brand-accent); }
     .loc-card .loc-addr { font-size: 0.92rem; font-weight: 700; margin-top: 2px; }
-    .loc-card .loc-meta { font-size: 0.74rem; color: #6B7688; margin-top: 2px; }
+    .loc-card .loc-meta { font-size: 0.74rem; color: var(--gray-text); margin-top: 2px; }
 
     /* Freeze panel controls while an export renders (the active button shows a spinner) */
     body.exporting .freeze { pointer-events: none; opacity: 0.55; }
@@ -345,13 +346,13 @@
     .pv-wrap { display: flex; flex-direction: column; gap: 0.5rem; align-items: center; }
     .pv-wrap img { max-width: 100%; max-height: 62vh; object-fit: contain; background: #fff;
       box-shadow: 0 2px 14px rgba(11,31,65,0.22); border: 1px solid var(--gray-border); }
-    .pv-meta { font-size: 0.74rem; color: #6B7688; }
+    .pv-meta { font-size: 0.74rem; color: var(--gray-text); }
 
     #basinDiv { position: absolute; left: -10000px; top: 0; width: 900px; height: 600px; }
 
     /* Select-parcels toggle on the map (styled like the Esri Home button) */
     .sel-btn calcite-icon { color: inherit; }
-    .sel-btn.active { background: var(--brand-primary) !important; color: #fff !important; }
+    .sel-btn.active { background: var(--brand-fill) !important; color: #fff !important; }
   </style>
 </head>
 <body data-brand="eip">
@@ -362,7 +363,7 @@
       <img id="brandLogo" src="../../assets/eip-logo.png" alt="Lake Tahoe EIP" />
       <div class="htitle">
         <span class="hagency" id="brandAgency">Environmental Improvement Program</span>
-        <span class="hname">Project Locator</span>
+        <h1 class="hname">Project Locator</h1>
       </div>
     </div>
     <div class="hdr-links">
@@ -393,7 +394,7 @@
     </div>
   </header>
 
-  <div id="appBody">
+  <div id="appBody" role="main">
     <!-- ── Left panel: the workflow, grouped like the help steps ── -->
     <aside id="sidePanel" aria-label="Map and export controls">
     <div id="panelScroll">
@@ -498,7 +499,7 @@
         </label>
         <div class="yr-row" id="yearSeg" role="radiogroup" aria-label="Imagery year"></div>
         <label class="cap-toggle" id="labelsRow" title="Place and road labels over the imagery (Esri Hybrid Reference Layer)">
-          <calcite-switch id="labelsSwitch" checked scale="s"></calcite-switch> Labels
+          <calcite-switch label="Labels" id="labelsSwitch" checked scale="s"></calcite-switch> Labels
         </label>
         <label class="field">Detail zoom
           <div class="seg seg-fill" id="scaleSeg" role="radiogroup" aria-label="Detail zoom">
@@ -525,11 +526,11 @@
             <span class="field-help" id="fmtHelp"></span>
           </label>
           <label class="cap-toggle" title="Include the styled caption strip (logo, location details, imagery credit) in the export">
-            <calcite-switch id="capSwitch" checked scale="s"></calcite-switch> Caption
+            <calcite-switch label="Caption" id="capSwitch" checked scale="s"></calcite-switch> Caption
           </label>
           <label class="cap-toggle" id="editableRow" hidden
             title="Build the slide from separate text boxes, images, and shapes you can edit in PowerPoint, instead of one flattened image. Text uses the brand font when installed (PowerPoint substitutes otherwise).">
-            <calcite-switch id="editableSwitch" checked scale="s"></calcite-switch> Editable elements
+            <calcite-switch label="Editable elements" id="editableSwitch" checked scale="s"></calcite-switch> Editable elements
           </label>
         </div>
       </section>
@@ -570,10 +571,10 @@
   <!-- ── Paste GeoJSON (advanced) ── -->
   <calcite-dialog id="geojsonModal" modal heading="Paste GeoJSON" width-scale="s">
     <div class="gj-content">
-      <p class="gj-hint">Paste a GeoJSON <code>FeatureCollection</code>, <code>Feature</code>, or bare
+      <p class="gj-hint" id="geojsonHint">Paste a GeoJSON <code>FeatureCollection</code>, <code>Feature</code>, or bare
         geometry (WGS84 lon/lat). Each feature becomes a numbered location; a
         <code>name</code>-like property is used as its label.</p>
-      <textarea id="geojsonText" spellcheck="false"
+      <textarea id="geojsonText" spellcheck="false" aria-label="GeoJSON to add as locations" aria-describedby="geojsonHint"
         placeholder='{"type":"FeatureCollection","features":[…]}'></textarea>
       <div id="geojsonStatus" class="gj-status"></div>
     </div>
@@ -641,11 +642,11 @@
 
     const BRANDS = {
       eip: { agency: "Environmental Improvement Program", exportName: "Lake Tahoe EIP",
-        exportSub: "Environmental Improvement Program", primary: "#007DC3", accent: "#F16022",
+        exportSub: "Environmental Improvement Program", primary: "#007DC3", fill: "#0079BE", accent: "#F16022",
         dark: "#0B1F41", font: "'Lexend Deca', system-ui, sans-serif",
         logo: "../../assets/eip-logo.png", favicon: "../../assets/favicon.png", pin: "#007DC3", slideLogoH: 100 },
       trpa: { agency: "Tahoe Regional Planning Agency", exportName: "Tahoe Regional Planning Agency",
-        exportSub: "Lake Tahoe Region", primary: "#0072CE", accent: "#E87722",
+        exportSub: "Lake Tahoe Region", primary: "#0072CE", fill: "#0072CE", accent: "#E87722",
         dark: "#003B71", font: "'Open Sans', system-ui, sans-serif",
         logo: "../../assets/trpa-logo.png", favicon: "../../assets/favicon.ico", pin: "#0072CE", slideLogoH: 150 },
     };
@@ -1716,7 +1717,7 @@
     function applyBrand() {
       const b = brand(); document.body.dataset.brand = brandKey;
       const r = document.documentElement.style;
-      r.setProperty("--brand-primary", b.primary); r.setProperty("--brand-accent", b.accent);
+      r.setProperty("--brand-primary", b.primary); r.setProperty("--brand-fill", b.fill); r.setProperty("--brand-accent", b.accent);
       r.setProperty("--brand-dark", b.dark); r.setProperty("--brand-font", b.font);
       const key = brandKey;   // a slow logo load must not overwrite a newer brand's logo
       getLogo().then(im => { if (key === brandKey && im && im._durl) $("brandLogo").src = im._durl; });
