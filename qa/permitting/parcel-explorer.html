@@ -920,12 +920,16 @@
       fontSize: 12, headerFontWeight: 600, headerBackgroundColor: "#F3F6FA", spacing: 5, rowHeight: 30, headerHeight: 32, foregroundColor: "#003B71" }) : undefined;
     function ensureGrid() {
       if (gridApi) return gridApi;
+      const openRow = (r) => { if (!r) return;
+        if (gridMode === "compare") openParcelByApn(r.APN, r.COUNTY);
+        else if (gridMode === "history" && currentBundle) { const yr = r.YEAR; if (YEARS.includes(yr)) setYear(yr); openParcelByApn(currentBundle.apn, currentBundle.county); } };
+      // Keyboard: cell focus stays on so arrow keys move through the rows, Tab leaves the grid, and Enter on a row does what a click does
       gridApi = agGrid.createGrid($("grid"), { theme: gridTheme, columnDefs: [], rowData: [],
         defaultColDef: { sortable: true, filter: true, resizable: true, minWidth: 80 },
-        pagination: true, paginationPageSize: 50, paginationPageSizeSelector: [25, 50, 100, 500], suppressCellFocus: true, animateRows: false,
-        onRowClicked: (e) => { const r = e.data; if (!r) return;
-          if (gridMode === "compare") openParcelByApn(r.APN, r.COUNTY);
-          else if (gridMode === "history" && currentBundle) { const yr = r.YEAR; if (YEARS.includes(yr)) setYear(yr); openParcelByApn(currentBundle.apn, currentBundle.county); } } });
+        pagination: true, paginationPageSize: 50, paginationPageSizeSelector: [25, 50, 100, 500], ensureDomOrder: true, tabToNextCell: () => false, animateRows: false,
+        onRowClicked: (e) => openRow(e.data),
+        onCellKeyDown: (e) => { if (e.event && e.event.key === "Enter") openRow(e.data); },
+        onGridReady: () => { const g = $("grid").querySelector('[role="grid"]'); if (g) g.setAttribute("aria-labelledby", "drTitle"); } });
       return gridApi;
     }
     const numCol = (field, headerName, extra = {}) => ({ field, headerName, type: "rightAligned", filter: "agNumberColumnFilter", valueFormatter: (p) => p.value == null ? "" : fmtInt(p.value), ...extra });
