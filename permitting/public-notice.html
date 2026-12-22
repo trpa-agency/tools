@@ -349,7 +349,7 @@
       </div>
       <div id="drawer" hidden>
         <div class="drawer-head">
-          <h3>Notice list</h3>
+          <h3 id="gridTitle">Notice list</h3>
           <span class="d-count" id="drawerCount"></span>
           <span class="spacer"></span>
           <div id="drawerTools">
@@ -861,8 +861,9 @@
         if (r.dupOf) b.push(`<span class="badge dup" title="Same mailing address as APN ${escHtml(r.dupOf)}">Same as ${escHtml(r.dupOf)}</span>`);
         return b.join("");
       };
+      // Keyboard: cell focus stays on so arrow keys move through the rows, Tab leaves the grid, and Enter on a row does what a click does
       gridApi = agGrid.createGrid($("grid"), {
-        theme, rowData: [], getRowId: (p) => p.data.apn, animateRows: false, suppressCellFocus: true,
+        theme, rowData: [], getRowId: (p) => p.data.apn, animateRows: false, ensureDomOrder: true, tabToNextCell: () => false,
         rowClassRules: { "row-excluded": (p) => !p.data.include, "row-subject": (p) => p.data.isSubject },
         defaultColDef: { sortable: true, resizable: true, filter: false, suppressMovable: true },
         columnDefs: [
@@ -883,15 +884,17 @@
           const r = rows.find(x => x.apn === e.data.apn); if (!r) return;
           r.include = !!e.newValue; markDuplicates(); renderResults();
         },
-        onRowClicked: (e) => {
-          if (e.event && e.event.target.closest("a, .ag-cell[col-id='include']")) return;
-          const r = rows.find(x => x.apn === e.data.apn); if (!r) return;
-          highlightLayer.removeAll();
-          highlightLayer.add(new window._Graphic({ geometry: r.geometry, symbol: SYM.highlight }));
-          view.goTo(r.geometry.extent.expand(2.5), { duration: 400 }).catch(() => {});
-          clearTimeout(ensureGrid._hl); ensureGrid._hl = setTimeout(() => highlightLayer.removeAll(), 2500);
-        },
+        onRowClicked: (e) => { if (!(e.event && e.event.target.closest("a, .ag-cell[col-id='include']"))) showRowOnMap(e.data.apn); },
+        onCellKeyDown: (e) => { if (e.data && e.event && e.event.key === "Enter" && !e.event.target.closest("a, .ag-cell[col-id='include']")) showRowOnMap(e.data.apn); },
+        onGridReady: () => { const g = $("grid").querySelector('[role="grid"]'); if (g) g.setAttribute("aria-labelledby", "gridTitle"); },
       });
+    }
+    function showRowOnMap(apn) {
+      const r = rows.find(x => x.apn === apn); if (!r) return;
+      highlightLayer.removeAll();
+      highlightLayer.add(new window._Graphic({ geometry: r.geometry, symbol: SYM.highlight }));
+      view.goTo(r.geometry.extent.expand(2.5), { duration: 400 }).catch(() => {});
+      clearTimeout(ensureGrid._hl); ensureGrid._hl = setTimeout(() => highlightLayer.removeAll(), 2500);
     }
     $("quickFilter").addEventListener("input", (e) => gridApi && gridApi.setGridOption("quickFilterText", e.target.value));
     $("includeAllBtn").addEventListener("click", () => { rows.forEach(r => r.include = true); markDuplicates(); renderResults(); });

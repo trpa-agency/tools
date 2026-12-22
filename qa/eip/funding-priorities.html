@@ -421,8 +421,9 @@
     function initGrid() {
       const theme = agGrid.themeQuartz.withParams({ accentColor: "#007DC3", fontFamily: "Lexend Deca, system-ui, sans-serif", fontSize: 12, headerFontSize: 11, headerFontWeight: 700, rowHeight: 36, headerHeight: 32, borderColor: "#E1E5EC", foregroundColor: "#0B1F41" });
       const pinL = (window.innerWidth || 1024) > 700 ? "left" : null;
+      // Keyboard: cell focus stays on so arrow keys move through the rows, Tab leaves the grid, and Enter on a row does what a click does
       gridApi = agGrid.createGrid($("grid"), {
-        theme, rowData: [], getRowId: (p) => p.data.id, animateRows: false, suppressCellFocus: true, tooltipShowDelay: 300, tooltipInteraction: true,
+        theme, rowData: [], getRowId: (p) => p.data.id, animateRows: false, ensureDomOrder: true, tabToNextCell: () => false, tooltipShowDelay: 300, tooltipInteraction: true,
         overlayNoRowsTemplate: '<span style="padding:1rem;color:#5F6B7E">Nothing on this list yet. Search above to add a project.</span>',
         rowClassRules: { "row-selected-proj": (p) => p.data.id === selectedId },
         defaultColDef: { sortable: true, filter: true, resizable: true, suppressMovable: true, wrapHeaderText: true, autoHeaderHeight: true, tooltipValueGetter: (p) => p.valueFormatted ?? p.value },
@@ -442,6 +443,8 @@
             cellRenderer: (p) => p.data.lists.map(r => `<span style="white-space:nowrap">${escHtml(wgShort(r.wg))} ${tierBadge(r.tier)}${r.request != null ? ` ${fmtUSD(r.request)}` : ""}</span>`).join(" &nbsp;") },
         ],
         onCellClicked: (e) => { if (!e.event.target.closest("a")) selectProject(e.data.id); },
+        onCellKeyDown: (e) => { if (e.data && e.event && e.event.key === "Enter" && !e.event.target.closest("a, button")) selectProject(e.data.id); },
+        onGridReady: () => { const g = $("grid").querySelector('[role="grid"]'); if (g) g.setAttribute("aria-labelledby", "tableTitle"); },
         onFilterChanged: () => renderCount(),
       });
       $("quickFilter").addEventListener("input", () => gridApi.setGridOption("quickFilterText", $("quickFilter").value));
