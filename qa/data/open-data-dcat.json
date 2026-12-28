@@ -1785,8 +1785,7 @@
      "format": "Esri REST",
      "accessURL": "https://maps.trpa.org/server/rest/services/LTinfo_Climate_Resilience_Dashboard/MapServer/17"
     }
-   ],
-   "spatial": "-120.28045,38.72006,-119.81897,39.33991"
+   ]
   },
   {
    "@type": "dcat:Dataset",
