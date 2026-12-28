@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-24T12:37:58+00:00",
+ "generated_at": "2026-12-28T14:26:36+00:00",
  "window": {
-  "start": "2026-11-24",
-  "end": "2026-12-24"
+  "start": "2026-11-28",
+  "end": "2026-12-28"
  },
  "meeting_window": {
-  "start": "2026-11-24",
-  "end": "2027-01-23"
+  "start": "2026-11-28",
+  "end": "2027-01-27"
  },
  "sources": [
   {
@@ -21,7 +21,7 @@
    "name": "Bing News",
    "kind": "press",
    "platform": "Bing News search",
-   "hits": 20,
+   "hits": 21,
    "ok": true,
    "error": ""
   },
@@ -29,7 +29,7 @@
    "name": "Tahoe Daily Tribune",
    "kind": "press",
    "platform": "RSS feed",
-   "hits": 1,
+   "hits": 0,
    "ok": true,
    "error": ""
   },
@@ -37,7 +37,7 @@
    "name": "Sierra Sun",
    "kind": "press",
    "platform": "RSS feed",
-   "hits": 1,
+   "hits": 0,
    "ok": true,
    "error": ""
   },
@@ -53,7 +53,7 @@
    "name": "South Tahoe Now",
    "kind": "press",
    "platform": "RSS feed",
-   "hits": 1,
+   "hits": 0,
    "ok": true,
    "error": ""
   },
@@ -65,7 +65,7 @@
    "ok": false,
    "error": "RetryError: HTTPSConnectionPool(host='thetahoeweekly.com', port=443): Max retries exceeded with url: /feed/ (Caused by ResponseError('too many 429 error responses'))",
    "carried_over": 0,
-   "previous_run": "2026-12-21T13:22:10+00:00"
+   "previous_run": "2026-12-24T12:37:58+00:00"
   },
   {
    "name": "Sierra Nevada Ally",
@@ -87,11 +87,11 @@
    "name": "El Dorado County",
    "kind": "meetings",
    "platform": "Legistar",
-   "hits": 21,
+   "hits": 19,
    "ok": true,
    "error": "",
-   "docs_scanned": 568,
-   "docs_unreadable": 50
+   "docs_scanned": 567,
+   "docs_unreadable": 59
   },
   {
    "name": "Washoe County",
@@ -111,16 +111,16 @@
    "ok": false,
    "error": "HTTPError: 403 for url: https://www.placer.ca.gov/AgendaCenter",
    "carried_over": 0,
-   "previous_run": "2026-12-21T13:22:10+00:00"
+   "previous_run": "2026-12-24T12:37:58+00:00"
   },
   {
    "name": "Douglas County",
    "kind": "meetings",
    "platform": "Granicus",
-   "hits": 8,
+   "hits": 7,
    "ok": true,
    "error": "",
-   "docs_scanned": 42,
+   "docs_scanned": 40,
    "docs_unreadable": 0
   },
   {
@@ -141,7 +141,7 @@
    "ok": false,
    "error": "HTTPError: 403 Client Error: Forbidden for url: https://meetings.municode.com/api/publicMeetings/list",
    "carried_over": 0,
-   "previous_run": "2026-12-21T13:22:10+00:00"
+   "previous_run": "2026-12-24T12:37:58+00:00"
   },
   {
    "name": "Tahoe City Public Utility District",
@@ -454,20 +454,48 @@
   },
   {
    "category": "press",
-   "source": "South Tahoe Now",
+   "source": "Google News",
+   "title": "Top Real Estate Agents in Lake Tahoe, Team Blair Tahoe, Update Their Guide to Relocating to Lake Tahoe From the Bay Area for 2027",
+   "date": "2026-12-27",
+   "url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxNb1VXbkgxaWJvN1l3cTJ6TmtkS0I3ckhPZXFmYTBNWS1FQ3FiX1hkd3MwenRmdnQ0eDBZVFB1TUxSbEIxZGphTklvMkhNY2l0Uy1EUlhabTE2S3BLTW1JRG55eE1iRVJCQnFqakM2c3k1c1Mtc2FGVi1mV0lDZ3BONTA5WEpkN3Jaa1VycDhfRXVfZWlZUzVHZWFnOUI2U0JqbGRpZUh3UjZoY3BJOXRZbEU0RFdpR1ZZUEFhMmlNVnAtd194N0kwbEgyZ3FETUwxWWJQX0V1UTZldjV3eEdhSlJXU2EtbUc2WFlUcVRoeXo0Q3pGM1NCVHhGck50TEZBQnVsbFlQaWtQYkdUM0x6VmJDc2FObWJmLUx4bDRXVWZBUU9SM09nNHFn?oc=5",
+   "hit_count": 0,
+   "snippets": [
+    "Top Real Estate Agents in Lake Tahoe, Team Blair Tahoe, Update Their Guide to Relocating to Lake Tahoe From the Bay Area for 2027 - Sweetwater Reporter"
+   ],
+   "detail": "Sweetwater Reporter",
+   "verified": false,
+   "contexts": [],
+   "keywords": {},
+   "outside_basin": false
+  },
+  {
+   "category": "press",
+   "source": "Google News",
    "title": "Letter: An update on glyphosate",
    "date": "2026-12-24",
-   "url": "https://southtahoenow.com/12/23/2026/letter-an-update-on-glyphosate",
-   "hit_count": 15,
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1CcU9PYmw1SnlfRXJCR1gwZmtLMk92QzlfVHpNQlVXUXFIVFBycHhONmRreG9UWENmclk1YklyUHBkT29DTWM1anl5amRmRHlfcE9NT0J6Q3J0cmdsRTc0MnE0V2YzM05jQmNKQjh1ZWpDZHJLT2c?oc=5",
+   "hit_count": 0,
    "snippets": [
-    "Letter: An update on glyphosate In August, the Forest Service told TRPA it “does not anticipate” starting the phase of the Caldor restoration project in which herbicides could be sprayed in the forest above Meyers until at least Oc...",
-    "...es Tahoe residents live under some of the strictest environmental rules in the country. We often need permits for small decks, patios, and other yard projects. TRPA’s Code is just as strict on pesticides, which include herbicides: “no detectable concentration of any pesticide shall be allowed to enter any stream environmen...",
-    "...include herbicides: “no detectable concentration of any pesticide shall be allowed to enter any stream environment zone, surface water, or ground water unless TRPA finds” the application necessary to meet the Basin’s environmental standards. However, I haven’t found any record of TRPA making the finding that herbicide use...",
-    "...making the finding that herbicide use across up to 3,600 acres of the Tahoe watershed is necessary. That acreage is more than twice the size of Meyers itself. TRPA’s own BMP Handbook, its guide for property owners and contractors, says “All other weed control methods should be considered and eliminated before chemical app...",
-    "...for the Caldor project. Is a place as environmentally sensitive as the Tahoe Basin somewhere that evaluating non-chemical alternatives should be skipped? While TRPA regulates land use throughout the Basin, its current position is that the herbicide plan is exempt under its agreements with the Forest Service. However, I’ve..."
+    "Letter: An update on glyphosate - South Tahoe Now"
    ],
    "detail": "South Tahoe Now",
-   "verified": true,
+   "verified": false,
+   "contexts": [],
+   "keywords": {},
+   "outside_basin": false
+  },
+  {
+   "category": "press",
+   "source": "Google News",
+   "title": "Letter: City Councilmember addresses public safety matters",
+   "date": "2026-12-22",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOSzBEcjJDQTNXSUhVR0t3TGRFNUowdVBtSS1FUXJLc3psV29DR3JkUmoxckt1R3g1Zk1yWVZqM3BDN1VwUVlGT0xteldUc3NqQXI3LVp4U1NWc1pFSXVoMXh0cl9qMmJ6aVJVWWpac0ZVNU4zZHhGLV90QlQzNXpmV0gxRThrQ3hYVHE5TVZwUlpIQmVPbFZzVEd3?oc=5",
+   "hit_count": 0,
+   "snippets": [
+    "Letter: City Councilmember addresses public safety matters - South Tahoe Now"
+   ],
+   "detail": "South Tahoe Now",
+   "verified": false,
    "contexts": [],
    "keywords": {},
    "outside_basin": false
@@ -483,22 +511,6 @@
     "...orest ecosystem, many of the institute’s projects coincide with forest health. Tied to that concept is the institute’s Trees to Transit in partnership with the Tahoe Regional Planning Agency. Trees to Transit uses wood from forest health projects to build bus shelters. The program partners with South Tahoe High School to build the shelter as part o..."
    ],
    "detail": "Sierra Sun",
-   "verified": true,
-   "contexts": [],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "press",
-   "source": "Bing News",
-   "title": "Water Resources Development Act passes, securing Nevada water project wins",
-   "date": "2026-12-21",
-   "url": "https://www.tahoedailytribune.com/news/water-resources-development-act-passes-securing-nevada-water-project-wins/",
-   "hit_count": 1,
-   "snippets": [
-    "...y giving regional officials the authority over the area that was previously reserved for the U.S. Army Corps of Engineers Authorizes additional funding for the Tahoe Regional Planning Agency to reduce aquatic invasive species in Lake Tahoe Ensures the federal government will share more of the costs for necessary Western Rural Water Projects in low-..."
-   ],
-   "detail": "Tahoe Daily Tribune",
    "verified": true,
    "contexts": [],
    "keywords": {},
@@ -843,6 +855,22 @@
      "in_title": false
     }
    ],
+   "keywords": {},
+   "outside_basin": false
+  },
+  {
+   "category": "press",
+   "source": "Google News",
+   "title": "Early Snowfall Boosts Tahoe Tourism, Fuels Conservation Efforts",
+   "date": "2026-12-16",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOOTE4ZjJXZjE5SEJzaDJqQ05yemFiNTByMV94b3ZVN200Y0pPQjZRbjVDYTFxNENyYTZRYldwaWZGaFRFa2ttakVwUjMwYUtoZ2xiRkUwdzJ6OVc3UmRiOG54N1MtbFJEekVvOVNmRlhzbkVsdkVSU0JzaXZlMjZRdW1tbGhWVjlnOGpCaS1vb1JtUnNEUWVBR0l0Rkx4Nnl4Ni1QTy1nV0htMWFVSDBaOA?oc=5",
+   "hit_count": 0,
+   "snippets": [
+    "Early Snowfall Boosts Tahoe Tourism, Fuels Conservation Efforts - The Placer Sentinel |"
+   ],
+   "detail": "The Placer Sentinel |",
+   "verified": false,
+   "contexts": [],
    "keywords": {},
    "outside_basin": false
   },
@@ -1465,42 +1493,6 @@
    "source": "El Dorado County",
    "title": "Board of Supervisors",
    "date": "2026-12-15",
-   "url": "https://eldorado.legistar1.com/eldorado/attachments/20fb1c2e-bb3a-497a-9a71-bb27a5323adc.pdf",
-   "hit_count": 2,
-   "snippets": [
-    "p.26: ...3. TAHOE EMPLOYMENT DIFFERENTIAL In recognition of limited choices of health care plans, providers, and associated costs in the Tahoe Basin (defined as the Tahoe Regional Planning Agency jurisdiction boundary around Lake Tahoe), full-time Administrative Management and Confidential Employees (other than Elected Department Heads and Appointed D...",
-    "p.26: ...gned hours in a pay period. 1204. GEOGRAPHIC DIFFERENTIAL Regular full-time Employees whose primary work location is in the Tahoe Basin (defined as the Tahoe Regional Planning Agency jurisdiction boundary around Lake Tahoe) and who reside in the zip codes listed below shall receive two hundred dollars ($200.00), paid twenty-four (24) pay..."
-   ],
-   "detail": "Attachment: B - REVISED Salary and Benefits Reso Unrep Employees CLEAN 12-8-2026 REVISED",
-   "verified": true,
-   "contexts": [
-    {
-     "type": "Agenda item",
-     "title": "In recognition of limited choices of health care plans, providers, and associated costs in the Tahoe Basin (defined as the Tahoe Regional Planning Agency jurisdiction boundary around Lake Tahoe),…",
-     "pages": [
-      26
-     ],
-     "count": 1,
-     "in_title": true
-    },
-    {
-     "type": "Agenda item",
-     "title": "Regular full-time Employees whose primary work location is in the Tahoe Basin (defined as the Tahoe Regional Planning Agency jurisdiction boundary around Lake Tahoe) and who reside in the zip codes…",
-     "pages": [
-      26
-     ],
-     "count": 1,
-     "in_title": true
-    }
-   ],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "meeting",
-   "source": "El Dorado County",
-   "title": "Board of Supervisors",
-   "date": "2026-12-15",
    "url": "https://eldorado.legistar1.com/eldorado/attachments/148cf352-8740-4b18-b08d-f60f0756a78f.pdf",
    "hit_count": 2,
    "snippets": [
@@ -1527,33 +1519,6 @@
      ],
      "count": 1,
      "in_title": true
-    }
-   ],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "meeting",
-   "source": "El Dorado County",
-   "title": "Board of Supervisors",
-   "date": "2026-12-15",
-   "url": "https://eldorado.legistar1.com/eldorado/attachments/3a33f6ef-d865-47d7-92f9-bfae77a9e9c6.pdf",
-   "hit_count": 2,
-   "snippets": [
-    "p.26: ...base salary 15.0% of base salary In recognition of limited choices of health care plans, providers, and associated costs in the Tahoe Basin (defined as the Tahoe Regional Planning Agency jurisdiction boundary around Lake Tahoe), full-time Administrative Management and Confidential Employees (other than Elected Department Heads and Appointed D...",
-    "p.26: ...assigned hours in a pay period. 1204. GEOGRAPHIC DIFFERENTIAL Regular full-time Employees whose primary work location is in the Tahoe Basin (defined as the Tahoe Regional Planning Agency jurisdiction boundary around Lake Tahoe) and who reside in the zip codes listed below shall receive two hundred dollars ($200.00), paid twenty-four (24) pay..."
-   ],
-   "detail": "Attachment: Executed Resolution 209-2026.pdf",
-   "verified": true,
-   "contexts": [
-    {
-     "type": "Agenda item",
-     "title": "1202. POST CERTIFICATE PAY The Undersheriff shall receive POST certificate pay based upon the most advanced certificate they possess. POST certificate pay is not cumulative. Intermediate POST…",
-     "pages": [
-      26
-     ],
-     "count": 2,
-     "in_title": false
     }
    ],
    "keywords": {},
@@ -1706,22 +1671,6 @@
   },
   {
    "category": "press",
-   "source": "Google News",
-   "title": "Progress with Purpose",
-   "date": "2026-12-13",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBYQm13dDV0eDZXNW16eXRyNGx2b2RWTXVUQzNsQS1hbGpXRWk0T1FVWVV3aXFJLWFtT0ZUMXBmdVZVb1cyTTdNVHFaX0FDeWFSb2RfN3NEbW9hMjJMREpRaWMyVVV3VExRdERSbGZ3?oc=5",
-   "hit_count": 0,
-   "snippets": [
-    "Progress with Purpose - Tahoe Daily Tribune"
-   ],
-   "detail": "Tahoe Daily Tribune",
-   "verified": false,
-   "contexts": [],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "press",
    "source": "Bing News",
    "title": "Its future once in peril, Tahoe's Homewood ski resort opens with new gondola",
    "date": "2026-12-13",
@@ -1731,6 +1680,22 @@
     "A $30 million gondola marks a new era for Tahoe's Homewood Mountain Resort."
    ],
    "detail": "SFGATE on MSN",
+   "verified": false,
+   "contexts": [],
+   "keywords": {},
+   "outside_basin": false
+  },
+  {
+   "category": "press",
+   "source": "Google News",
+   "title": "Homewood Mountain Resort, CA, Enters New Era With Opening of $30 Million Gondola",
+   "date": "2026-12-12",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9nbUtGVU9HZXRJMFFaRWpUR25vLTJ6SXpBT2FWaVRHdUpWd1VRSF9mUkg4akJHY3VjVldlOUE1V1pwVzIwWUg1ZDB4WS16aTVZcHV1a1pCZ2U4akQ1YlE1LUF2VGxQU2xZeFFHaU1oR0xCanFhWXZhaDVncw?oc=5",
+   "hit_count": 0,
+   "snippets": [
+    "Homewood Mountain Resort, CA, Enters New Era With Opening of $30 Million Gondola - SnowBrains"
+   ],
+   "detail": "SnowBrains",
    "verified": false,
    "contexts": [],
    "keywords": {},
@@ -1969,6 +1934,22 @@
      "in_title": false
     }
    ],
+   "keywords": {},
+   "outside_basin": false
+  },
+  {
+   "category": "press",
+   "source": "Google News",
+   "title": "Column: Progress with Purpose",
+   "date": "2026-12-10",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBJNFdWeXVjcXJ3czA2bC1DNlE0VDlmRW9fY3lrY0g3eTRnLVFnZ2RlcHRtS3ZwT1lnZ0x6TkR0VGNYdmVlYVNXaFdiQXo5VGFMZEl0dXZLTHdIWlhKX2FIVFk0VW43Q0ozS0d3SGF0MEpVMUk?oc=5",
+   "hit_count": 0,
+   "snippets": [
+    "Column: Progress with Purpose - South Tahoe Now"
+   ],
+   "detail": "South Tahoe Now",
+   "verified": false,
+   "contexts": [],
    "keywords": {},
    "outside_basin": false
   },
@@ -2782,6 +2763,38 @@
   },
   {
    "category": "press",
+   "source": "Google News",
+   "title": "Letter: Fireworks at odds with the mission to protect the lake and the Tahoe Basin; time to move to drones",
+   "date": "2026-12-01",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxORG9VU3FVYnQzQ3lSYjlkYkJ6VUhLcDVqaFRYSzVIN2tVVFljUnZFODhQT0dILTZCQVVxaGZfNDFQdGloSG8xQWs2VDFrMlgtaXJOaXpTQWdLaHNsSkRPalRIMWdMZm1jaTJSaG5OVGJBbGlvWUJ2STFWTlN6RVlBXzRkQVBDWmE3UGowa19DczBxOVB5QTk3SWQ4bmxxaGxudjRWT292SXR1ekRMOXNBTUFOelY1QUluejRfM0JqZEtFNzU5STN3aHJKMGlxRlcwSWM3NEJkTXo?oc=5",
+   "hit_count": 0,
+   "snippets": [
+    "Letter: Fireworks at odds with the mission to protect the lake and the Tahoe Basin; time to move to drones - South Tahoe Now"
+   ],
+   "detail": "South Tahoe Now",
+   "verified": false,
+   "contexts": [],
+   "keywords": {},
+   "outside_basin": false
+  },
+  {
+   "category": "press",
+   "source": "Bing News",
+   "title": "Top Realtors Team Blair Tahoe, Named #1 Real Estate Agents in Tahoe City by RealTrends* | Best Lakefront Realtors 2026",
+   "date": "2026-11-30",
+   "url": "https://www.usatoday.com/press-release/story/61109/top-realtors-team-blair-tahoe-named-1-real-estate-agents-in-tahoe-city-by-realtrends-best-lakefront-realtors-2026/",
+   "hit_count": 0,
+   "snippets": [
+    "Team Blair Tahoe of Compass, led by Jamison and Nicole Blair, is ranked the #1 Medium Team in Tahoe City by sales ..."
+   ],
+   "detail": "USA TODAY",
+   "verified": false,
+   "contexts": [],
+   "keywords": {},
+   "outside_basin": false
+  },
+  {
+   "category": "press",
    "source": "California Tahoe Conservancy (news)",
    "title": "November 2026 Conservancy Newsletter",
    "date": "2026-11-30",
@@ -2794,64 +2807,6 @@
    "detail": "California Tahoe Conservancy (news)",
    "verified": true,
    "contexts": [],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "press",
-   "source": "Google News",
-   "title": "Norman C. Woods",
-   "date": "2026-11-28",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE4ydnNxT0NHWkY0cUJDUjFiQUE0WVFSSk04WmE1bG5qc3hXMEl0X1RGRHVFQjc5c0poelF5ZjJqRmx1RzBiLTNSLUVrdE5qTkQ4dnd1SjJkel8tYjFBOXZRekpuYVUwTlVlSTJZ?oc=5",
-   "hit_count": 0,
-   "snippets": [
-    "Norman C. Woods - The Press Democrat"
-   ],
-   "detail": "The Press Democrat",
-   "verified": false,
-   "contexts": [],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "press",
-   "source": "Google News",
-   "title": "TRPA Best in Basin Awards celebrate Tahoe stewardship",
-   "date": "2026-11-27",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxORVVhak45RzI2bWE2X0M1cTBtVXpjZktJQ3BEMS1TT3Z5anp6MXlPXzJSWGZJYlplcDRFNHg0bmY2LTF0Q21ybmRCY2RnNURmZGZwRU9jdjBsLUlSQkJSa2ZYNUtrV25lVnpsQWdpeE9fU1VkbDNUQzJaYS1yTEtMUC1PbXdGSzk5clhNbXhjWkNMMVYzWW0tSkYxMFcyTEJKRjlRMW5fcFEyYlUwdFFYazBYS1VMbXVHOWpXQ25QaVM2NDJwcmg1Y25xY3EtZ2Vk?oc=5",
-   "hit_count": 1,
-   "snippets": [
-    "TRPA Best in Basin Awards celebrate Tahoe stewardship - Mountain Democrat"
-   ],
-   "detail": "Mountain Democrat",
-   "verified": true,
-   "contexts": [],
-   "keywords": {},
-   "outside_basin": false
-  },
-  {
-   "category": "meeting",
-   "source": "Douglas County",
-   "title": "Meeting Name, Library Board of Trustees - Supplemental",
-   "date": "2026-11-24",
-   "url": "https://douglascountynv.granicus.com/AgendaViewer.php?view_id=1&clip_id=2001",
-   "hit_count": 1,
-   "snippets": [
-    "p.76: ...sk Force, Friends of the Truckee Library, 2024- 2025 Co-Chair, Tahoe Truckee Child Abuse Prevention Council. 2024-2025 Member, Tahoe Living Working Group, Tahoe Regional Planning Agency, 2025 Housing Representative, TOT Committee, North Tahoe Community Alliance, 2023 VOLUNTEER ACTIVITIES Mentor, SOS Outreach. 2024-Present Core Team, Hike..."
-   ],
-   "detail": "Agenda",
-   "verified": true,
-   "contexts": [
-    {
-     "type": "Agenda item",
-     "title": "Bachelor of Arts in Sociology University of Wisconsin, Madison, WI PROFESSIONAL EXPERIENCE Associate, Agnew::Beck. 2026-Present COMMITTEE ROLES Truckee Library Advisory Task Force, Friends of the…",
-     "pages": [
-      76
-     ],
-     "count": 1,
-     "in_title": false
-    }
-   ],
    "keywords": {},
    "outside_basin": false
   }
