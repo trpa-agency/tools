@@ -447,7 +447,7 @@
         <tr><td><b>Tokens</b></td><td>Raw palettes, semantic brand tokens, status colors, chart colorways, shape and shadow, and the Calcite variable mapping. Four brand layers scoped by <code>data-brand</code>.</td><td><code>assets/trpa-tokens.css</code></td></tr>
         <tr><td><b>Shell</b></td><td>Header, side panel, map, drawer, footer. The structural chrome is always agency blue even when the content inside carries a sub-brand.</td><td>This page, section <a href="#shell">App shell</a></td></tr>
         <tr><td><b>Custom components</b></td><td>The few things Calcite does not cover: segmented controls, filter pills, KPI tiles, panel sections, search with suggestions, app cards. Documented here with CSS written against the tokens.</td><td>This page, sections 07 to 14</td></tr>
-        <tr><td><b>Skills</b></td><td>The same rules in a form Claude Code can read: <code>trpa-brand</code>, <code>trpa-eip-brand</code>, <code>tahoe-living-brand</code>, <code>trpa-dashboard-stack</code>.</td><td>Claude skill library</td></tr>
+        <tr><td><b>Skills</b></td><td>The same rules in a form Claude Code can read: <code>trpa-brand</code>, <code>trpa-eip-brand</code>, <code>tahoe-living-brand</code>, <code>trpa-connecting-tahoe-brand</code>, <code>trpa-dashboard-stack</code>.</td><td>Claude skill library</td></tr>
       </table>
       <h3>Required stack</h3>
       <ul>
@@ -1394,7 +1394,7 @@ const BUFFER  = { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: "#
         <tr><td>A tool for trpa.gov, tools.trpa.gov, or internal staff use</td><td><code>trpa-brand</code> + <code>trpa-dashboard-stack</code></td><td>Agency palette, Open Sans, writing rules; the four required libraries and page template</td></tr>
         <tr><td>An EIP, Forest Health, AIS, or Stormwater tool or report</td><td><code>trpa-eip-brand</code> + <code>trpa-dashboard-stack</code></td><td>EIP Pantone palette, Lexend Deca, logo variants, priority ramp</td></tr>
         <tr><td>A Tahoe Living or housing engagement page</td><td><code>tahoe-living-brand</code> + <code>trpa-dashboard-stack</code></td><td>Sage and terracotta, Montserrat, warm neutrals, bilingual notes</td></tr>
-        <tr><td>A Connecting Tahoe transportation outreach page</td><td><code>trpa-brand</code> + <code>trpa-dashboard-stack</code>, then <code>data-brand="connecting-tahoe"</code></td><td>No Connecting Tahoe skill yet. The token layer and this page carry its palette, logo, and text steps; the TSMO Plan site is the reference build</td></tr>
+        <tr><td>A Connecting Tahoe transportation plan or outreach site</td><td><code>trpa-connecting-tahoe-brand</code> + <code>trpa-dashboard-stack</code></td><td>Teal and lake blue palette with text steps, Open Sans with 800 headings, the white header with both logos, a schedule pattern, and a starter page; the TSMO Plan site is the reference build</td></tr>
         <tr><td>A chart, map, or dashboard that laketahoeinfo.org will embed</td><td><code>ltinfo-platform</code> + the dashboard's skill (<code>trpa-threshold-dashboard</code>, <code>trpa-monitoring-dashboard</code>, <code>trpa-transportation-tracker</code>, or <code>trpa-climate-dashboard</code>) + <code>trpa-dashboard-stack</code></td><td>Platform tokens and embed contract; that site's framework, page anatomy, API routes, and file conventions</td></tr>
         <tr><td>Anything about to go live</td><td>add <code>trpa-dashboard-qa</code></td><td>Pre-deploy checklist: data, brand, stack, accessibility, mobile, copy</td></tr>
         <tr><td>Data pulls from TRPA services or LT Info</td><td><code>trpa-data-services</code>, <code>trpa-zoning-services</code></td><td>Endpoints, schemas, token handling</td></tr>
@@ -1403,6 +1403,7 @@ const BUFFER  = { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: "#
         <div class="res"><b>trpa-brand</b>Agency palette, Open Sans, logo rules, TRPA Style Guide writing rules, Plotly layout, locked data category colors.</div>
         <div class="res"><b>trpa-eip-brand</b>EIP Pantone palette, Lexend Deca, logo variants including Forest Health, the four-color chart cycle, priority ramp.</div>
         <div class="res"><b>tahoe-living-brand</b>Sage and terracotta palette, Montserrat, warm neutrals, housing semantic colors, bilingual notes.</div>
+        <div class="res"><b>trpa-connecting-tahoe-brand</b>Connecting Tahoe palette with text steps and contrast ratios, Open Sans 800 headings, the white header, page and schedule patterns, chart colorway, both logos, and a starter page template.</div>
         <div class="res"><b>trpa-dashboard-stack</b>Calcite, ArcGIS SDK, Plotly, AG Grid: load order, page template, fetch pagination, conventions.</div>
         <div class="res"><b>trpa-dashboard-qa</b>Pre-deploy checklist: data, brand, stack, accessibility, mobile, and copy checks before a tool goes live.</div>
         <div class="res"><b>ltinfo-platform</b>Lake Tahoe Info shell, tokens sampled from the live site, embed contract, and API conventions. LT Info embeds use the platform's styling, not this page's brands; the <code>ltinfo</code> token layer mirrors it. See <a href="#ltinfo">Lake Tahoe Info embeds</a> and <a href="#ltinfo-monitoring">LT Info Monitoring Dashboard</a>.</div>
@@ -1416,10 +1417,19 @@ const BUFFER  = { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: "#
       </ul>
       <pre><code><span class="cmt"># once, in Claude Code</span>
 /plugin marketplace add trpa-agency/trpa-claude-skills
-<span class="cmt"># the design bundle</span>
-/plugin install trpa-brand@trpa-claude-skills trpa-eip-brand@trpa-claude-skills tahoe-living-brand@trpa-claude-skills trpa-dashboard-stack@trpa-claude-skills trpa-dashboard-qa@trpa-claude-skills
+<span class="cmt"># the design bundle, one plugin per command</span>
+/plugin install trpa-brand@trpa-claude-skills
+/plugin install trpa-eip-brand@trpa-claude-skills
+/plugin install tahoe-living-brand@trpa-claude-skills
+/plugin install trpa-connecting-tahoe-brand@trpa-claude-skills
+/plugin install trpa-dashboard-stack@trpa-claude-skills
+/plugin install trpa-dashboard-qa@trpa-claude-skills
 <span class="cmt"># the Lake Tahoe Info bundle</span>
-/plugin install ltinfo-platform@trpa-claude-skills trpa-threshold-dashboard@trpa-claude-skills trpa-monitoring-dashboard@trpa-claude-skills trpa-transportation-tracker@trpa-claude-skills trpa-climate-dashboard@trpa-claude-skills
+/plugin install ltinfo-platform@trpa-claude-skills
+/plugin install trpa-threshold-dashboard@trpa-claude-skills
+/plugin install trpa-monitoring-dashboard@trpa-claude-skills
+/plugin install trpa-transportation-tracker@trpa-claude-skills
+/plugin install trpa-climate-dashboard@trpa-claude-skills
 <span class="cmt"># later, to pull changes</span>
 /plugin marketplace update trpa-claude-skills</code></pre>
       <h4>Example prompts</h4>

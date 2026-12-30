@@ -10,8 +10,8 @@
      3. Calcite mapping  --calcite-*                 (so Calcite components follow the brand)
 
    Reference page: /qa/data/design-system.html
-   Skill counterparts: trpa-brand, trpa-eip-brand, tahoe-living-brand, trpa-dashboard-stack
-   (Connecting Tahoe has no skill yet; this file and the reference page are its source) */
+   Skill counterparts: trpa-brand, trpa-eip-brand, tahoe-living-brand,
+   trpa-connecting-tahoe-brand, trpa-dashboard-stack */
 
 :root {
   /* ── 1. Raw palette: TRPA agency (Pantone conversions) ── */
